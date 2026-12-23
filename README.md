@@ -1,10 +1,12 @@
 # Tracker de preços do Paraguai
 
+**Site:** https://1gords.github.io/PY-PRICES/
+
 Site que mostra o menor preço de cada produto nas lojas do Paraguai, em dólar e em real, com histórico e avisos.
-Os preços vêm do [Compras Paraguai](https://www.comprasparaguai.com.br). Depois de publicado, o GitHub faz tudo sozinho e de graça: lê os preços a cada 6 horas, salva e atualiza o site.
+Os preços vêm do [Compras Paraguai](https://www.comprasparaguai.com.br). O GitHub faz tudo sozinho e de graça: lê os preços a cada 6 horas, salva e atualiza o site.
 
 ## As duas abas
-- **Catálogo:** todos os produtos das categorias escolhidas (perfumes, celulares, TVs, tablets, periféricos, peças de PC, roupas, tênis e acessórios). Lido 1 vez por dia; a leitura completa leva umas 4 horas, porque o robô respeita o limite de velocidade do site. Se parar no meio, continua de onde estava. Mostra o **menor preço** de cada produto; para ver todas as lojas, clique no nome.
+- **Catálogo:** todos os produtos das categorias escolhidas (perfumes, celulares, TVs, tablets, periféricos, peças de PC, roupas, tênis e acessórios). Lido 1 vez por dia; a leitura completa leva entre 1 e 5 horas, porque o robô respeita o limite de velocidade do site. Se parar no meio, continua de onde estava. Mostra o **menor preço** de cada produto; para ver todas as lojas, clique no nome.
 - **Acompanhados:** poucos produtos escolhidos por você, com todas as lojas, gráfico e avisos. Lidos a cada 6 horas.
 
 ## Usar no PC
@@ -34,14 +36,16 @@ Regras importantes:
 
 As estrelas e o "Meu alvo" da tela ficam só no seu navegador. O robô que manda avisos **não enxerga** esses dois; ele usa o `targets.json`.
 
-## Publicar no GitHub (uma vez só)
-1. Crie um repositório **público** e vazio no GitHub. No plano grátis, o GitHub Pages (hospedagem do site) exige repositório público: qualquer pessoa pode ver sua lista de produtos e alvos.
-2. No repositório: **Settings → Pages → Source → GitHub Actions**. Faça isso antes de enviar os arquivos.
-3. Envie esta pasta, na branch (ramo) `main`.
-4. Abra a aba **Actions** e acompanhe "Acompanhados" e "Catálogo". No fim aparece o endereço do site.
+## Como roda na nuvem
+Já está publicado em https://github.com/1gords/PY-PRICES, em repositório **público** (é o que deixa tudo grátis). Qualquer pessoa pode ver o código, a lista de produtos e os preços-alvo, então nunca escreva senha, chave ou dado pessoal nos arquivos.
 
-Para ler na hora: **Actions → Acompanhados (ou Catálogo) → Run workflow**. O GitHub pode atrasar um pouco os horários automáticos.
-Depois de publicado, não precisa mais deixar o `abrir.bat` ligado: o GitHub faz as leituras. Rode `git pull` antes de editar no PC, porque o robô também salva no repositório.
+- **Acompanhar:** aba [Actions](https://github.com/1gords/PY-PRICES/actions). "Acompanhados" e "Catálogo" rodam sozinhos; o GitHub pode atrasar um pouco os horários.
+- **Ler agora:** Actions → Acompanhados (ou Catálogo) → **Run workflow**.
+- **Mudar a lista de produtos:** abra `config/targets.json` no site do GitHub, clique no lápis, edite e salve (**Commit changes**). A leitura começa sozinha.
+- **Editar no PC:** rode `git pull` antes, porque o robô também salva no repositório. Depois de editar, envie com `git push`.
+- **O ramo principal precisa ser o `main`:** os horários automáticos só funcionam no ramo principal.
+
+Não precisa mais deixar o `abrir.bat` ligado.
 
 ## Avisos no Telegram ou Discord (opcional)
 Em **Settings → Secrets and variables → Actions → New repository secret**, crie (nunca escreva esses valores nos arquivos):
