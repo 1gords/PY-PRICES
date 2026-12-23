@@ -1,0 +1,21 @@
+{
+  "favorite_stores": [],
+  "categories": [
+    { "id": "celulares", "name": "Celulares", "slug": "celulares" },
+    { "id": "videogames", "name": "Videogames", "slug": "videogames" },
+    { "id": "informatica", "name": "Informática", "slug": "informatica" },
+    { "id": "perfumes", "name": "Perfumes", "slug": "perfumes" },
+    { "id": "drones", "name": "Drones", "slug": "drones" }
+  ],
+  "targets": [
+    { "category_id": "celulares", "search_term": "iphone 17 pro 256gb", "target_usd": 1000 },
+    { "category_id": "celulares", "search_term": "iphone 17 256gb" },
+    { "category_id": "celulares", "search_term": "xiaomi redmi note 15 pro 256gb 5g ram 8gb" },
+    { "category_id": "videogames", "search_term": "playstation 5 pro 2tb" },
+    { "category_id": "videogames", "search_term": "nintendo switch 2 256gb" },
+    { "category_id": "informatica", "search_term": "geforce rtx5070 12gb" },
+    { "category_id": "perfumes", "search_term": "lattafa asad 100ml" },
+    { "category_id": "perfumes", "search_term": "lancome la vie est belle 100ml" },
+    { "category_id": "drones", "category_url": "https://www.comprasparaguai.com.br/drone/", "limit": 3 }
+  ]
+}

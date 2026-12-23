@@ -1,0 +1,27 @@
+{
+  "Perfumes": { "perfume": "Perfumes" },
+  "Celulares": { "celular": "Celulares" },
+  "TVs": { "tv": "TVs" },
+  "Tablets": { "tablet": "Tablets" },
+  "Periféricos": {
+    "mouse": "Mouse", "mouse-pad": "Mouse pad", "teclado": "Teclado", "fone-de-ouvido-headset": "Fone e headset",
+    "monitor": "Monitor", "webcam": "Webcam", "joystick": "Joystick", "hub-usb": "Hub USB",
+    "microfone-gamer-streaming": "Microfone gamer"
+  },
+  "Peças de PC": {
+    "processador": "Processador", "placa-de-video": "Placa de vídeo", "placa-mae": "Placa-mãe", "memoria-ram": "Memória RAM",
+    "hd-ssd": "HD e SSD", "fonte": "Fonte", "gabinete-kit": "Gabinete", "cooler": "Cooler", "pasta-termica": "Pasta térmica",
+    "placa-de-rede-ethernet": "Placa de rede"
+  },
+  "Roupas": {
+    "camisetas-e-blusas": "Camisetas e blusas", "calcas-e-bermudas": "Calças e bermudas", "roupas-de-frio": "Roupas de frio",
+    "conjunto": "Conjunto", "saias-e-vestidos": "Saias e vestidos", "roupas-de-banho": "Roupas de banho",
+    "roupa-intima": "Roupa íntima", "meia": "Meia", "pijama": "Pijama", "macacao": "Macacão", "terno-blazer": "Terno e blazer"
+  },
+  "Tênis": { "tenis-e-calcados": "Tênis e calçados" },
+  "Acessórios": {
+    "bone": "Boné", "chapeu": "Chapéu", "cinto": "Cinto", "oculos": "Óculos", "relogio": "Relógio",
+    "bolsa-feminina": "Bolsa feminina", "carteira": "Carteira", "mochilas-bolsas": "Mochilas e bolsas",
+    "pulseira": "Pulseira", "colar": "Colar", "brinco": "Brinco", "anel": "Anel", "gravata": "Gravata"
+  }
+}

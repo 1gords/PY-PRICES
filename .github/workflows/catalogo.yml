@@ -1,0 +1,49 @@
+name: Catálogo
+
+on:
+  schedule:
+    # O catálogo inteiro leva umas 4 horas. Cada rodada pula o que já foi lido hoje e continua o que faltou.
+    - cron: "47 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [catalogo.py, config/catalogo.json]
+
+permissions: {}
+
+concurrency:
+  group: catalogo
+  cancel-in-progress: false
+
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350 # o GitHub corta em 360
+    permissions:
+      contents: write # salvar o ramo "dados"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python test_catalogo.py
+      - run: bash buscar_catalogo.sh
+      - name: Ler catálogo
+        run: python catalogo.py
+        timeout-minutes: 320
+        continue-on-error: true # se o tempo acabar, o que já foi lido é salvo logo abaixo
+      - name: Salvar o catálogo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash salvar_catalogo.sh
+
+  publicar:
+    needs: ler
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publicar.yml

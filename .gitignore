@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+# vai para o ramo "dados" (salvar_catalogo.sh)
+public/data/catalogo/
+*.tmp
+# senhas e chaves nunca vão para o repositório
+.env*
+*.pem
+*.key

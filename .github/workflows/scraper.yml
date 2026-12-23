@@ -1,0 +1,51 @@
+name: Acompanhados
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # a cada 6 horas (horário UTC), fora da hora cheia, que é mais disputada
+  workflow_dispatch: # botão "Run workflow" na aba Actions
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency: # nunca duas leituras ao mesmo tempo
+  group: acompanhados
+  cancel-in-progress: false
+
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # salvar o database.json no repositório
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python test_scraper.py && python test_catalogo.py && node test_tela.js
+      - name: Ler preços
+        run: python scraper.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/database.json
+          git commit -m "Atualiza preços"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+  publicar:
+    needs: ler
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publicar.yml

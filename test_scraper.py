@@ -1,0 +1,156 @@
+"""Testes sem internet. Uso: python test_scraper.py"""
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import httpx
+
+import scraper as s
+
+D1, D2 = "2026-01-10T12:00:00+00:00", "2026-01-11T12:00:00+00:00"
+CONFIG = {"categories": [], "targets": [{"category_id": "c", "search_term": "fone x", "target_usd": 90}]}
+
+
+def oferta(loja, preco):
+    return f'''<div class="promocao-produtos-item tem-linha-de-acoes"><div class="promocao-item-nome">
+      <a href="/o__{loja}1/">o</a></div><div class="promocao-item-preco-oferta"><strong>{preco}</strong></div>
+      <a href="/lojas/{loja}/"><img alt="{loja.upper()}"></a></div>'''
+
+
+def pagina(*ofertas):
+    return ('<h1 class="content-title">Fone X</h1><canvas id="grafico-modelo" data-historico="'
+            "[{'y': 5.0, 'x': '11/2025'}, {'y': 120.0, 'x': '12/2025'}, {'y': 110.0, 'x': '01/2026'}]\"></canvas>" + "".join(ofertas))
+
+
+BUSCA = '''<h1 class="content-title">x</h1><div class="promocao-produtos-item col-sm-12">
+  <div class="promocao-item-nome"><a href="/fone-x-max_2/">a</a></div></div>
+  <div class="promocao-produtos-item col-sm-12"><div class="promocao-item-nome"><a href="/fone-x_1/">b</a></div></div>'''
+
+
+class Testes(unittest.TestCase):
+    def rodada(self, html, banco=None, agora=D1, status=200, envio=(True, [])):
+        def responder(pedido):
+            if "awesomeapi" in pedido.url.host:
+                return httpx.Response(200, json={"USDBRL": {"ask": "5.5"}, "USDBRLT": {"ask": "5.8"}})
+            if pedido.url.path == "/busca/":
+                return httpx.Response(200, text=BUSCA)
+            return httpx.Response(status, text=html)
+
+        with patch.object(s, "RITMO", s.Ritmo(0)), patch.object(s, "enviar", return_value=envio) as self.enviar, \
+                httpx.Client(transport=httpx.MockTransport(responder)) as cliente, patch("builtins.print"):
+            return s.rodar(CONFIG, copy.deepcopy(banco or {}), cliente, agora)
+
+    def test_preco(self):
+        self.assertEqual(s.ler_preco("US$\xa01.225,50"), 1225.5)
+        for texto in ("Sob consulta", "US$ 0,00", "", None):
+            self.assertIsNone(s.ler_preco(texto))
+
+    def test_escolhe_modelo_certo(self):
+        links = ["/iphone-17-pro-max-256gb_2/", "/iphone-17-pro-256gb_1/"]
+        self.assertEqual(s.escolher_resultado("iphone 17 pro 256gb", links), links[1])
+        self.assertIsNone(s.escolher_resultado("galaxy", links))
+
+    def test_primeira_leitura(self):
+        p = self.rodada(pagina(oferta("a", "US$ 105,00"), oferta("a", "US$ 100,00"), oferta("b", "Sob consulta")))["products"][0]
+        self.assertEqual((p["id"], p["lowest_usd"], len(p["offers"])), ("1", 100, 2))
+        self.assertFalse(p["offers"][1]["in_stock"])
+        self.assertEqual([h["min_usd"] for h in p["history"]], [120, 110, 100])
+        self.assertTrue(p["is_all_time_low"])
+        self.enviar.assert_not_called()
+
+    def test_ignora_produto_misturado(self):
+        ofertas = [oferta("a", "US$ 20,00"), oferta("a", "US$ 101,00"), oferta("b", "US$ 100,00"), oferta("c", "US$ 99,00")]
+        p = self.rodada(pagina(*ofertas))["products"][0]
+        self.assertEqual([o["price_usd"] for o in p["offers"]], [99, 100, 101])
+
+    def test_queda_alerta_uma_vez(self):
+        b1 = self.rodada(pagina(oferta("a", "US$ 100,00")))
+        b2 = self.rodada(pagina(oferta("a", "US$ 80,00")), b1, D2)
+        p = b2["products"][0]
+        self.assertEqual((p["delta_usd"], p["delta_pct"], p["last_alert_price"]), (-20, -20, 80))
+        self.enviar.assert_called_once()
+        self.rodada(pagina(oferta("a", "US$ 80,00")), b2, D2)
+        self.enviar.assert_not_called()
+
+    def test_alvo_tenta_de_novo_se_envio_falhar(self):
+        b = self.rodada(pagina(oferta("a", "US$ 80,00")), envio=(False, ["Discord: ConnectError"]))
+        self.assertEqual(b["meta"]["status"], "partial")
+        self.rodada(pagina(oferta("a", "US$ 80,00")), b, D2)
+        self.enviar.assert_called_once()
+
+    def test_alvo_avisa_mesmo_depois_de_aviso_mais_barato(self):
+        b = self.rodada(pagina(oferta("a", "US$ 100,00")))
+        b["products"][0].update(last_alert_price=80, last_alert_at=D1)
+        b = self.rodada(pagina(oferta("a", "US$ 85,00")), b, D2)
+        self.enviar.assert_called_once()
+        self.assertIn("alvo", self.enviar.call_args[0][0])
+        self.assertNotIn("30 dias", self.enviar.call_args[0][0])
+        self.rodada(pagina(oferta("a", "US$ 85,00")), b, D2)
+        self.enviar.assert_not_called()
+
+    def test_aviso_que_falhou_vai_na_rodada_seguinte(self):
+        a, b_ = oferta("a", "US$ 100,00"), oferta("b", "US$ 120,00")
+        banco = self.rodada(pagina(a), self.rodada(pagina(a, b_)), D2)
+        banco = self.rodada(pagina(a, b_), banco, D2, envio=(False, ["Discord: ConnectError"]))
+        banco = self.rodada(pagina(a, b_), banco, D2)
+        self.assertIn("Voltou ao estoque: B", self.enviar.call_args[0][0])
+        self.rodada(pagina(a, b_), banco, D2)
+        self.enviar.assert_not_called()
+
+    def test_gravar_espera_o_windows_soltar_o_arquivo(self):
+        with tempfile.TemporaryDirectory() as pasta, patch.object(s.time, "sleep"):
+            caminho, original, falhas = Path(pasta) / "x.json", Path.replace, [PermissionError, PermissionError]
+
+            def replace(self_, destino):
+                if falhas:
+                    raise falhas.pop()
+                return original(self_, destino)
+            with patch.object(Path, "replace", replace):
+                s.gravar(caminho, {"a": 1})
+            self.assertEqual(caminho.read_text(), '{"a":1}')
+
+    def test_voltou_ao_estoque(self):
+        a, b = oferta("a", "US$ 100,00"), oferta("b", "US$ 120,00")
+        banco = self.rodada(pagina(a, b))
+        banco = self.rodada(pagina(a), banco, D2)
+        self.assertEqual([o["in_stock"] for o in banco["products"][0]["offers"]], [True, False])
+        banco = self.rodada(pagina(a, b), banco, D2)
+        self.assertTrue(banco["products"][0]["back_in_stock"])
+        self.enviar.assert_called_once()
+        banco = self.rodada(pagina(a, b), banco, D2)
+        self.assertFalse(banco["products"][0]["back_in_stock"])
+        self.enviar.assert_not_called()
+
+    def test_dia_de_brasilia(self):
+        b = self.rodada(pagina(oferta("a", "US$ 100,00")), agora="2026-01-11T02:00:00+00:00")
+        self.assertEqual(b["products"][0]["history"][-1]["date"], "2026-01-10")
+
+    def test_anti_wipe(self):
+        antes = self.rodada(pagina(oferta("a", "US$ 100,00")))
+        for html, status in ((pagina(), 200), (pagina(oferta("a", "Sob consulta")), 200), ("", 403)):
+            b = self.rodada(html, antes, D2, status)
+            p = b["products"][0]
+            self.assertEqual((p["lowest_usd"], p["stale"], b["meta"]["status"]), (100, True, "error"))
+            self.assertEqual(p["offers"], antes["products"][0]["offers"])
+            self.assertTrue(b["meta"]["errors"])
+
+    def test_espera_quando_o_site_pede(self):
+        respostas = [httpx.Response(429, headers={"Retry-After": "7"}), httpx.Response(200, text="ok")]
+        ritmo = s.Ritmo(1)
+        with httpx.Client(transport=httpx.MockTransport(lambda _: respostas.pop(0))) as cliente, patch.object(s.time, "sleep") as dormir:
+            self.assertEqual(s.pedir(cliente, "https://x/", ritmo), "ok")
+        self.assertGreater(dormir.call_args[0][0], 6)
+        self.assertGreater(ritmo.intervalo, 1.2)
+
+    def test_token_nao_vaza_no_erro(self):
+        with patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "SEGREDO", "TELEGRAM_CHAT_ID": "1", "DISCORD_WEBHOOK_URL": ""}), \
+                patch.object(s.httpx, "post", side_effect=httpx.ConnectError("falhou em botSEGREDO")):
+            enviado, falhas = s.enviar("oi")
+        self.assertFalse(enviado)
+        self.assertNotIn("SEGREDO", str(falhas))
+
+
+if __name__ == "__main__":
+    unittest.main()

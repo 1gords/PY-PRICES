@@ -1,0 +1,28 @@
+name: Publicar
+
+# Usado pelos outros dois: junta os acompanhados e o catálogo mais novos e atualiza o site.
+on:
+  workflow_call:
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.enviar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main # a versão de agora, não a de quando a leitura começou
+      - run: bash buscar_catalogo.sh --exclude='*.parcial.json' # rascunhos do robô não vão para o site
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: enviar
+        uses: actions/deploy-pages@v5

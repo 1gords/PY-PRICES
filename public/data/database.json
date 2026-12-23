@@ -1,0 +1,3114 @@
+{
+ "meta": {
+  "last_run_utc": "2026-12-23T02:33:29+00:00",
+  "status": "ok",
+  "errors": [],
+  "exchange_rate": {
+   "commercial_brl": 5.6599,
+   "tourism_brl": 6.056,
+   "updated_at": "2026-12-23T02:33:29+00:00"
+  }
+ },
+ "categories": [
+  {
+   "id": "celulares",
+   "name": "Celulares",
+   "slug": "celulares"
+  },
+  {
+   "id": "videogames",
+   "name": "Videogames",
+   "slug": "videogames"
+  },
+  {
+   "id": "informatica",
+   "name": "Informática",
+   "slug": "informatica"
+  },
+  {
+   "id": "perfumes",
+   "name": "Perfumes",
+   "slug": "perfumes"
+  },
+  {
+   "id": "drones",
+   "name": "Drones",
+   "slug": "drones"
+  }
+ ],
+ "stores": [
+  {
+   "id": "agatres",
+   "name": "Agatres"
+  },
+  {
+   "id": "alborada",
+   "name": "Alborada"
+  },
+  {
+   "id": "aroma-store-sa",
+   "name": "Aroma Store S.A"
+  },
+  {
+   "id": "asia-store",
+   "name": "Asia Store"
+  },
+  {
+   "id": "asm-group",
+   "name": "ASM Group"
+  },
+  {
+   "id": "atacado-connect",
+   "name": "Atacado Connect"
+  },
+  {
+   "id": "atlantico-shop",
+   "name": "Atlantico Shop"
+  },
+  {
+   "id": "avanza",
+   "name": "Avanza"
+  },
+  {
+   "id": "babilonia",
+   "name": "Babilônia"
+  },
+  {
+   "id": "best-shop-paraguai",
+   "name": "Best Shop Paraguai"
+  },
+  {
+   "id": "bigs",
+   "name": "Bigs"
+  },
+  {
+   "id": "bnt-global",
+   "name": "BNT Global"
+  },
+  {
+   "id": "boxi-importados",
+   "name": "Boxi Importados"
+  },
+  {
+   "id": "brands-importados",
+   "name": "Brands Importados"
+  },
+  {
+   "id": "cellshop",
+   "name": "Cellshop"
+  },
+  {
+   "id": "connect-imports",
+   "name": "Connect Imports"
+  },
+  {
+   "id": "digital-center",
+   "name": "Digital Center"
+  },
+  {
+   "id": "elegancia-company",
+   "name": "Elegancia Company"
+  },
+  {
+   "id": "empire-shop",
+   "name": "Empire Shop"
+  },
+  {
+   "id": "extra-shop",
+   "name": "Extra Shop"
+  },
+  {
+   "id": "genove",
+   "name": "Genove"
+  },
+  {
+   "id": "genz-atacado",
+   "name": "GenZ Atacado"
+  },
+  {
+   "id": "go-shop",
+   "name": "Go Shop"
+  },
+  {
+   "id": "hb-import",
+   "name": "HB Import"
+  },
+  {
+   "id": "icompy",
+   "name": "Icompy"
+  },
+  {
+   "id": "intershop-importados",
+   "name": "Intershop Importados"
+  },
+  {
+   "id": "iss-group",
+   "name": "ISS Group"
+  },
+  {
+   "id": "la-petisquera",
+   "name": "La Petisquera"
+  },
+  {
+   "id": "lg-importados",
+   "name": "LG Importados"
+  },
+  {
+   "id": "macedonia",
+   "name": "Macedonia"
+  },
+  {
+   "id": "madrid-center",
+   "name": "Madrid Center"
+  },
+  {
+   "id": "majestic-group",
+   "name": "Majestic Group"
+  },
+  {
+   "id": "mario-cell",
+   "name": "Mario Cell"
+  },
+  {
+   "id": "matrix-importados",
+   "name": "Matrix Importados"
+  },
+  {
+   "id": "mega-eletro",
+   "name": "Mega Eletro"
+  },
+  {
+   "id": "mega-eletronicos",
+   "name": "Mega Eletrônicos"
+  },
+  {
+   "id": "melody",
+   "name": "Melody"
+  },
+  {
+   "id": "mestre",
+   "name": "Mestre"
+  },
+  {
+   "id": "mini-carlos",
+   "name": "Mini Carlos"
+  },
+  {
+   "id": "multipass",
+   "name": "MultiPass"
+  },
+  {
+   "id": "mundo-do-celular",
+   "name": "Mundo do Celular"
+  },
+  {
+   "id": "new-zone",
+   "name": "New Zone"
+  },
+  {
+   "id": "ngp-farma",
+   "name": "NGP Farma"
+  },
+  {
+   "id": "nissei",
+   "name": "Nissei"
+  },
+  {
+   "id": "one-click",
+   "name": "One Click"
+  },
+  {
+   "id": "open-eletronicos",
+   "name": "Open Eletrônicos"
+  },
+  {
+   "id": "orbe-import",
+   "name": "Orbe Import"
+  },
+  {
+   "id": "originatti",
+   "name": "Originatti"
+  },
+  {
+   "id": "paraguay-comunicaciones",
+   "name": "Paraguay Comunicaciones"
+  },
+  {
+   "id": "paris-store",
+   "name": "Paris Store"
+  },
+  {
+   "id": "play-box",
+   "name": "Play Box"
+  },
+  {
+   "id": "pontocom",
+   "name": "Pontocom"
+  },
+  {
+   "id": "prime-shop",
+   "name": "Prime Shop"
+  },
+  {
+   "id": "roma-shopping",
+   "name": "Roma Shopping"
+  },
+  {
+   "id": "shopping-china",
+   "name": "Shopping China"
+  },
+  {
+   "id": "star-company",
+   "name": "Star Company"
+  },
+  {
+   "id": "star-games",
+   "name": "Star Games"
+  },
+  {
+   "id": "super-games",
+   "name": "Super Games"
+  },
+  {
+   "id": "swap-store",
+   "name": "Swap Store"
+  },
+  {
+   "id": "tellecon-cell",
+   "name": "Tellecon Cell"
+  },
+  {
+   "id": "terra-nova",
+   "name": "Terra Nova"
+  },
+  {
+   "id": "topdek-informatica",
+   "name": "Topdek Informática"
+  },
+  {
+   "id": "total-shop",
+   "name": "Total Shop"
+  },
+  {
+   "id": "twin-shop",
+   "name": "Twin Shop"
+  },
+  {
+   "id": "visaovip",
+   "name": "Visãovip"
+  },
+  {
+   "id": "wb-shop",
+   "name": "WB Shop"
+  },
+  {
+   "id": "zm-shop",
+   "name": "ZM Shop"
+  }
+ ],
+ "products": [
+  {
+   "id": "63989",
+   "name": "Celular Apple iPhone 17 Pro 256GB",
+   "source_url": "https://www.comprasparaguai.com.br/celular-apple-iphone-17-pro-256gb_63989/",
+   "image_url": "https://us-ord-10.linodeobjects.com/bucket-prod/site/media/fotos/modelos/celular_apple_iphone_17_pro_256gb_193041_9706ef96-5177-4886-bfb3-ce1f324d8755.big.webp",
+   "history": [
+    {
+     "date": "2025-09-01",
+     "min_usd": 1290.0
+    },
+    {
+     "date": "2025-10-01",
+     "min_usd": 1240.0
+    },
+    {
+     "date": "2025-11-01",
+     "min_usd": 1150.0
+    },
+    {
+     "date": "2025-12-01",
+     "min_usd": 1175.0
+    },
+    {
+     "date": "2026-01-01",
+     "min_usd": 1175.0
+    },
+    {
+     "date": "2026-02-01",
+     "min_usd": 1230.0
+    },
+    {
+     "date": "2026-03-01",
+     "min_usd": 1235.0
+    },
+    {
+     "date": "2026-04-01",
+     "min_usd": 1258.0
+    },
+    {
+     "date": "2026-05-01",
+     "min_usd": 1160.0
+    },
+    {
+     "date": "2026-06-01",
+     "min_usd": 1058.0
+    },
+    {
+     "date": "2026-07-01",
+     "min_usd": 1103.0
+    },
+    {
+     "date": "2026-08-01",
+     "min_usd": 1110.0
+    },
+    {
+     "date": "2026-09-01",
+     "min_usd": 1130.0
+    },
+    {
+     "date": "2026-10-01",
+     "min_usd": 1135.0
+    },
+    {
+     "date": "2026-11-01",
+     "min_usd": 1040.0
+    },
+    {
+     "date": "2026-12-01",
+     "min_usd": 1040.0
+    },
+    {
+     "date": "2026-12-22",
+     "min_usd": 1040.0
+    }
+   ],
+   "offers": [
+    {
+     "store_id": "mundo-do-celular",
+     "store_name": "Mundo do Celular",
+     "price_usd": 1040.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/iphone-17-pro-256gb-orange-nactivado-lla__5798185/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "tellecon-cell",
+     "store_name": "Tellecon Cell",
+     "price_usd": 1040.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-pro-256gb-lla-e-sim-deep-blue-as-is__5338687/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "genz-atacado",
+     "store_name": "GenZ Atacado",
+     "price_usd": 1140.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-pro-aha3522-256gb-48-48-4818mp-ios-cosmic-orange-esim__5801261/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "shopping-china",
+     "store_name": "Shopping China",
+     "price_usd": 1140.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/celular-apple-iphone-17-pro-mg874ja-256gb-deep-blue__5203640/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "best-shop-paraguai",
+     "store_name": "Best Shop Paraguai",
+     "price_usd": 1140.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/iphone-17-pro-256gb-a3522-aha-cosmic-orange__5674859/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "prime-shop",
+     "store_name": "Prime Shop",
+     "price_usd": 1150.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/celular-apple-iphone-17-pro-256gb12gb-ram-de-63-484848mp18mp-silver__5016479/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "cellshop",
+     "store_name": "Cellshop",
+     "price_usd": 1160.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-pro-256gb-cosmic-orange-mg864ah-esim__5840040/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "alborada",
+     "store_name": "Alborada",
+     "price_usd": 1160.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-pro-256gb-laranja-esim-a3256-ll__5408167/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "atacado-connect",
+     "store_name": "Atacado Connect",
+     "price_usd": 1160.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-pro-a3256-ll-256gb-12gb-ram-esim-tela-63-laranja-cosmico__5016505/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "atlantico-shop",
+     "store_name": "Atlantico Shop",
+     "price_usd": 1165.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-pro-aha3522-63-256gb-cosmic-orange__5802999/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "melody",
+     "store_name": "Melody",
+     "price_usd": 1185.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-pro-256gb-ahksa-silver__5674662/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "twin-shop",
+     "store_name": "Twin Shop",
+     "price_usd": 1185.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-pro-256-gb-cosmic-orange-mg8h4be-nanoesim-anatel__5622246/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "roma-shopping",
+     "store_name": "Roma Shopping",
+     "price_usd": 1215.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/cel-apple-iphone-17-pro-256gb-usa-cosmic-orange-mg7l4lla__5836079/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "nissei",
+     "store_name": "Nissei",
+     "price_usd": 1225.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-pro-a3523-dual-256-gb-mg8h4bea-cosmic-orange__5277385/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "swap-store",
+     "store_name": "Swap Store",
+     "price_usd": 1240.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/iphone-17-pro-256gb-cosmic-orange-lla-americano__5197334/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "avanza",
+     "store_name": "Avanza",
+     "price_usd": 1249.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-pro-256gb-mg8h4bea-cosmic-orange-anatel-a3523__5602959/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    }
+   ],
+   "lowest_usd": 1040.0,
+   "previous_lowest_usd": 1040.0,
+   "delta_usd": 0.0,
+   "delta_pct": 0.0,
+   "min_30d_usd": 1040.0,
+   "is_all_time_low": true,
+   "back_in_stock": false,
+   "stale": false,
+   "target_alerted": false,
+   "last_alert_price": null,
+   "last_alert_at": null,
+   "category_id": "celulares",
+   "search_term": "iphone 17 pro 256gb",
+   "target_usd": 1000
+  },
+  {
+   "id": "63988",
+   "name": "Celular Apple iPhone 17 256GB",
+   "source_url": "https://www.comprasparaguai.com.br/celular-apple-iphone-17-256gb_63988/",
+   "image_url": "https://us-ord-10.linodeobjects.com/bucket-prod/site/media/fotos/modelos/celular_apple_iphone_17_256gb_193039_e78757a2-8cea-43bc-9876-3bce90dcb1ac.big.webp",
+   "history": [
+    {
+     "date": "2025-09-01",
+     "min_usd": 1120.0
+    },
+    {
+     "date": "2025-10-01",
+     "min_usd": 915.0
+    },
+    {
+     "date": "2025-11-01",
+     "min_usd": 925.0
+    },
+    {
+     "date": "2025-12-01",
+     "min_usd": 889.0
+    },
+    {
+     "date": "2026-01-01",
+     "min_usd": 880.0
+    },
+    {
+     "date": "2026-02-01",
+     "min_usd": 875.0
+    },
+    {
+     "date": "2026-03-01",
+     "min_usd": 855.0
+    },
+    {
+     "date": "2026-04-01",
+     "min_usd": 809.0
+    },
+    {
+     "date": "2026-05-01",
+     "min_usd": 750.0
+    },
+    {
+     "date": "2026-06-01",
+     "min_usd": 776.0
+    },
+    {
+     "date": "2026-07-01",
+     "min_usd": 840.0
+    },
+    {
+     "date": "2026-08-01",
+     "min_usd": 780.0
+    },
+    {
+     "date": "2026-09-01",
+     "min_usd": 875.0
+    },
+    {
+     "date": "2026-10-01",
+     "min_usd": 899.0
+    },
+    {
+     "date": "2026-12-01",
+     "min_usd": 800.0
+    },
+    {
+     "date": "2026-12-22",
+     "min_usd": 854.99
+    }
+   ],
+   "offers": [
+    {
+     "store_id": "prime-shop",
+     "store_name": "Prime Shop",
+     "price_usd": 854.99,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/celular-apple-iphone-17-esim-256gb8gb-ram-de-63-4848mp18mp-blue__5014986/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "mario-cell",
+     "store_name": "Mario Cell",
+     "price_usd": 855.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/celular-apple-iphone-17-ativado-256gb-india-preto__5650861/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "empire-shop",
+     "store_name": "Empire Shop",
+     "price_usd": 875.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/iphone-17-256-gb-blue-jp__5506871/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "go-shop",
+     "store_name": "Go Shop",
+     "price_usd": 880.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/cel-iphone-17-256gb-lavander-modelo-a3258__5653021/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "lg-importados",
+     "store_name": "LG Importados",
+     "price_usd": 880.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/cel-apple-new-iphone-17-256gb-a-3520-sage-hna__5516739/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "mestre",
+     "store_name": "Mestre",
+     "price_usd": 886.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-256gb-hong-kong-com-chip-sage__5659733/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "star-games",
+     "store_name": "Star Games",
+     "price_usd": 887.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/iphone-17-256gb-blue-a3520-hn-cchip__5453187/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "melody",
+     "store_name": "Melody",
+     "price_usd": 890.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/iphone-17-256gb-jp-esim-green__5063491/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "mini-carlos",
+     "store_name": "Mini Carlos",
+     "price_usd": 890.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/cel-iphone-17-256gb-preto-hn__5814449/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "zm-shop",
+     "store_name": "ZM Shop",
+     "price_usd": 890.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/iphone-17-256gb-blue__5645613/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "paraguay-comunicaciones",
+     "store_name": "Paraguay Comunicaciones",
+     "price_usd": 890.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-esim-256-gb-e-8-gb-de-ram-sage__5647278/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "mega-eletronicos",
+     "store_name": "Mega Eletrônicos",
+     "price_usd": 895.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-a3520-nano-esim-256gb8gb-ram-de-63-4848mp18mp-black__5167864/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "best-shop-paraguai",
+     "store_name": "Best Shop Paraguai",
+     "price_usd": 895.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/iphone-17-256gb-a3519-vca-esim-sage__5624160/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "mega-eletro",
+     "store_name": "Mega Eletro",
+     "price_usd": 895.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-a3520-nano-esim-256gb8gb-ram-de-63-4848mp18mp-black__5167851/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "orbe-import",
+     "store_name": "Orbe Import",
+     "price_usd": 895.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/iphone-17-esim-256gb-black__5351846/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "shopping-china",
+     "store_name": "Shopping China",
+     "price_usd": 900.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/celular-apple-iphone-17-256gb-blue-ejp__5203627/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "intershop-importados",
+     "store_name": "Intershop Importados",
+     "price_usd": 900.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-apple-256gb-a3258-esim__5062383/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "nissei",
+     "store_name": "Nissei",
+     "price_usd": 905.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-a3520-dual-256-gb-sage__5161235/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "multipass",
+     "store_name": "MultiPass",
+     "price_usd": 905.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/celular-apple-iphone-17-256gb-mist-blue-lacrado-lla__5169025/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "topdek-informatica",
+     "store_name": "Topdek Informática",
+     "price_usd": 905.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-256gb-mg6a4ja-lavender-a3519-mg6a4ja__5550322/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "matrix-importados",
+     "store_name": "Matrix Importados",
+     "price_usd": 910.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-256gb-esim-jp-mist-blue__5438822/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "alborada",
+     "store_name": "Alborada",
+     "price_usd": 910.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-256gb-preto-chip-a3520-hn-apple__5424106/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "swap-store",
+     "store_name": "Swap Store",
+     "price_usd": 920.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-a3520-256gb-sage__5173177/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "avanza",
+     "store_name": "Avanza",
+     "price_usd": 927.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-256gb-sage-sim-card-esim-a3520-hn__5789144/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "digital-center",
+     "store_name": "Digital Center",
+     "price_usd": 935.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/apple-iphone-17-256gb-white__5217602/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "iss-group",
+     "store_name": "ISS Group",
+     "price_usd": 1115.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/cell-iphone-17-a3256-lla-esim-comic-orange__5469824/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    }
+   ],
+   "lowest_usd": 854.99,
+   "previous_lowest_usd": 854.99,
+   "delta_usd": 0.0,
+   "delta_pct": 0.0,
+   "min_30d_usd": 800.0,
+   "is_all_time_low": false,
+   "back_in_stock": false,
+   "stale": false,
+   "target_alerted": false,
+   "last_alert_price": null,
+   "last_alert_at": null,
+   "category_id": "celulares",
+   "search_term": "iphone 17 256gb",
+   "target_usd": null
+  },
+  {
+   "id": "66042",
+   "name": "Celular Xiaomi Redmi Note 15 Pro Dual Chip 256GB 5G - RAM 8GB Global",
+   "source_url": "https://www.comprasparaguai.com.br/celular-xiaomi-redmi-note-15-pro-dual-chip-256gb-5g-ram-8gb-global_66042/",
+   "image_url": "https://us-ord-10.linodeobjects.com/bucket-prod/site/media/fotos/modelos/celular_xiaomi_redmi_note_15_pro_dual_chip_256gb_5g_global_196084_eb56a4b7-7e87-41aa-bfdd-7c22b8e3f28a.big.avif",
+   "history": [
+    {
+     "date": "2026-01-01",
+     "min_usd": 278.0
+    },
+    {
+     "date": "2026-02-01",
+     "min_usd": 279.0
+    },
+    {
+     "date": "2026-03-01",
+     "min_usd": 274.99
+    },
+    {
+     "date": "2026-04-01",
+     "min_usd": 272.3
+    },
+    {
+     "date": "2026-05-01",
+     "min_usd": 277.0
+    },
+    {
+     "date": "2026-06-01",
+     "min_usd": 238.75
+    },
+    {
+     "date": "2026-07-01",
+     "min_usd": 244.0
+    },
+    {
+     "date": "2026-08-01",
+     "min_usd": 295.0
+    },
+    {
+     "date": "2026-09-01",
+     "min_usd": 290.0
+    },
+    {
+     "date": "2026-10-01",
+     "min_usd": 297.0
+    },
+    {
+     "date": "2026-12-22",
+     "min_usd": 265.0
+    }
+   ],
+   "offers": [
+    {
+     "store_id": "lg-importados",
+     "store_name": "LG Importados",
+     "price_usd": 265.0,
+     "in_stock": true,
+     "prev_in_stock": null,
+     "offer_url": "https://www.comprasparaguai.com.br/cel-xiaomi-redmi-note-15-pro-5g-8gb256gb-global-white__5619250/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "zm-shop",
+     "store_name": "ZM Shop",
+     "price_usd": 297.5,
+     "in_stock": true,
+     "prev_in_stock": null,
+     "offer_url": "https://www.comprasparaguai.com.br/smartphone-xiaomi-note-15-pro-5g-8gb-ram-256gb-black__5621799/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "super-games",
+     "store_name": "Super Games",
+     "price_usd": 298.0,
+     "in_stock": true,
+     "prev_in_stock": null,
+     "offer_url": "https://www.comprasparaguai.com.br/celular-xiaomi-redmi-note-15-pro-5g-256gb-8gb-ram-dual-sim-tela-683-preto-global__5140431/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "topdek-informatica",
+     "store_name": "Topdek Informática",
+     "price_usd": 299.0,
+     "in_stock": true,
+     "prev_in_stock": null,
+     "offer_url": "https://www.comprasparaguai.com.br/cel-xiaomi-redmi-note-15-pro-ds-5g-8256gb-preto__5843101/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "asia-store",
+     "store_name": "Asia Store",
+     "price_usd": 299.0,
+     "in_stock": true,
+     "prev_in_stock": null,
+     "offer_url": "https://www.comprasparaguai.com.br/redmi-note-15-pro-5g-8gb256gb-blue__5488978/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "play-box",
+     "store_name": "Play Box",
+     "price_usd": 299.0,
+     "in_stock": true,
+     "prev_in_stock": null,
+     "offer_url": "https://www.comprasparaguai.com.br/redmi-note-15-pro-5g-8256-gb-preto__5799203/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "mini-carlos",
+     "store_name": "Mini Carlos",
+     "price_usd": 300.0,
+     "in_stock": true,
+     "prev_in_stock": null,
+     "offer_url": "https://www.comprasparaguai.com.br/cel-xiaomi-redmi-note-15-pro-2568gb-5g-lilas__5544942/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "tellecon-cell",
+     "store_name": "Tellecon Cell",
+     "price_usd": 300.0,
+     "in_stock": true,
+     "prev_in_stock": null,
+     "offer_url": "https://www.comprasparaguai.com.br/smartphone-xiaomi-redmi-note-15-pro-5g-256gb-8gb-ram-ds-black-global__5338566/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "iss-group",
+     "store_name": "ISS Group",
+     "price_usd": 300.0,
+     "in_stock": true,
+     "prev_in_stock": null,
+     "offer_url": "https://www.comprasparaguai.com.br/xiaomi-note-15-pro-256gb-8ram-5g-black-global__5647209/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "prime-shop",
+     "store_name": "Prime Shop",
+     "price_usd": 301.99,
+     "in_stock": true,
+     "prev_in_stock": null,
+     "offer_url": "https://www.comprasparaguai.com.br/celular-xiaomi-redmi-note-15-pro-5g-dual-sim-de-256gb8gb-ram-de-683-2008mp20mp-preto-global__5141115/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "best-shop-paraguai",
+     "store_name": "Best Shop Paraguai",
+     "price_usd": 302.0,
+     "in_stock": true,
+     "prev_in_stock": null,
+     "offer_url": "https://www.comprasparaguai.com.br/smartphone-xiaomi-redmi-note-15-pro-256gb-8ram-5g-black__5133253/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "alborada",
+     "store_name": "Alborada",
+     "price_usd": 304.0,
+     "in_stock": true,
+     "prev_in_stock": null,
+     "offer_url": "https://www.comprasparaguai.com.br/celular-xiaomi-note-15-pro-8256gb-5g-preto__5408737/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    }
+   ],
+   "lowest_usd": 265.0,
+   "previous_lowest_usd": null,
+   "delta_usd": null,
+   "delta_pct": null,
+   "min_30d_usd": 265.0,
+   "is_all_time_low": false,
+   "back_in_stock": false,
+   "stale": false,
+   "target_alerted": false,
+   "last_alert_price": null,
+   "last_alert_at": null,
+   "category_id": "celulares",
+   "search_term": "xiaomi redmi note 15 pro 256gb 5g ram 8gb",
+   "target_usd": null
+  },
+  {
+   "id": "57629",
+   "name": "Sony Playstation 5 Pro 2TB Digital Edition",
+   "source_url": "https://www.comprasparaguai.com.br/sony-playstation-5-pro-2tb-digital-edition_57629/",
+   "image_url": "https://us-ord-10.linodeobjects.com/bucket-prod/site/media/fotos/modelos/sony_playstation_5_pro_2tb_digital_edition_182445.big.jpg",
+   "history": [
+    {
+     "date": "2024-12-01",
+     "min_usd": 800.0
+    },
+    {
+     "date": "2025-01-01",
+     "min_usd": 770.0
+    },
+    {
+     "date": "2025-02-01",
+     "min_usd": 760.0
+    },
+    {
+     "date": "2025-03-01",
+     "min_usd": 732.0
+    },
+    {
+     "date": "2025-04-01",
+     "min_usd": 732.0
+    },
+    {
+     "date": "2025-05-01",
+     "min_usd": 745.0
+    },
+    {
+     "date": "2025-06-01",
+     "min_usd": 731.0
+    },
+    {
+     "date": "2025-07-01",
+     "min_usd": 745.0
+    },
+    {
+     "date": "2025-08-01",
+     "min_usd": 740.0
+    },
+    {
+     "date": "2025-09-01",
+     "min_usd": 752.0
+    },
+    {
+     "date": "2025-10-01",
+     "min_usd": 760.0
+    },
+    {
+     "date": "2025-11-01",
+     "min_usd": 760.0
+    },
+    {
+     "date": "2025-12-01",
+     "min_usd": 740.0
+    },
+    {
+     "date": "2026-01-01",
+     "min_usd": 759.0
+    },
+    {
+     "date": "2026-02-01",
+     "min_usd": 732.0
+    },
+    {
+     "date": "2026-03-01",
+     "min_usd": 750.0
+    },
+    {
+     "date": "2026-04-01",
+     "min_usd": 989.0
+    },
+    {
+     "date": "2026-05-01",
+     "min_usd": 949.0
+    },
+    {
+     "date": "2026-06-01",
+     "min_usd": 980.0
+    },
+    {
+     "date": "2026-07-01",
+     "min_usd": 980.0
+    },
+    {
+     "date": "2026-08-01",
+     "min_usd": 1110.0
+    },
+    {
+     "date": "2026-09-01",
+     "min_usd": 1110.0
+    },
+    {
+     "date": "2026-10-01",
+     "min_usd": 1189.99
+    },
+    {
+     "date": "2026-11-01",
+     "min_usd": 1158.99
+    },
+    {
+     "date": "2026-12-01",
+     "min_usd": 1150.0
+    },
+    {
+     "date": "2026-12-22",
+     "min_usd": 1158.99
+    }
+   ],
+   "offers": [
+    {
+     "store_id": "prime-shop",
+     "store_name": "Prime Shop",
+     "price_usd": 1158.99,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-sony-playstation-5-pro-4k-edicao-digital-2tb-ssd__4615106/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "lg-importados",
+     "store_name": "LG Importados",
+     "price_usd": 1159.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/game-ps5-pro-2tb-eua-cfi-7119-slim-digital-4k-e-8k-branco__5528598/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "mega-eletronicos",
+     "store_name": "Mega Eletrônicos",
+     "price_usd": 1225.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-sony-playstation-5-pro-digital-edition-2tb-cfi-7119-8k-brancopreto__5436906/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "nissei",
+     "store_name": "Nissei",
+     "price_usd": 1225.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-sony-playstation-5-pro-cfi-7020-2-tb-versao-digital-brancopreto__4699339/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "mega-eletro",
+     "store_name": "Mega Eletro",
+     "price_usd": 1225.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-sony-playstation-5-pro-digital-edition-2tb-cfi-7119-8k-brancopreto__5437772/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "avanza",
+     "store_name": "Avanza",
+     "price_usd": 1259.69,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/vj-con-ps5-pro-digital-2tb-cfi-7020-1gta-py-white__5610748/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "new-zone",
+     "store_name": "New Zone",
+     "price_usd": 1577.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/sony-consola-ps5-pro-cfi-711970197020-2tb-digital-white__4572558/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "genz-atacado",
+     "store_name": "GenZ Atacado",
+     "price_usd": 1577.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-sony-playstation-5-pro-cfi-71197019-de-2tb-digital-white__4622511/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    }
+   ],
+   "lowest_usd": 1158.99,
+   "previous_lowest_usd": 1158.99,
+   "delta_usd": 0.0,
+   "delta_pct": 0.0,
+   "min_30d_usd": 1150.0,
+   "is_all_time_low": false,
+   "back_in_stock": false,
+   "stale": false,
+   "target_alerted": false,
+   "last_alert_price": null,
+   "last_alert_at": null,
+   "category_id": "videogames",
+   "search_term": "playstation 5 pro 2tb",
+   "target_usd": null
+  },
+  {
+   "id": "60892",
+   "name": "Nintendo Switch 2 256GB",
+   "source_url": "https://www.comprasparaguai.com.br/nintendo-switch-2-256gb_60892/",
+   "image_url": "https://us-ord-10.linodeobjects.com/bucket-prod/site/media/fotos/modelos/nintendo_switch_2_256gb_188077_fdf0df0f-3ece-47da-be59-186533521b31.big.webp",
+   "history": [
+    {
+     "date": "2025-06-01",
+     "min_usd": 590.0
+    },
+    {
+     "date": "2025-07-01",
+     "min_usd": 535.0
+    },
+    {
+     "date": "2025-08-01",
+     "min_usd": 500.0
+    },
+    {
+     "date": "2025-09-01",
+     "min_usd": 488.0
+    },
+    {
+     "date": "2025-10-01",
+     "min_usd": 488.0
+    },
+    {
+     "date": "2025-11-01",
+     "min_usd": 494.0
+    },
+    {
+     "date": "2025-12-01",
+     "min_usd": 496.0
+    },
+    {
+     "date": "2026-01-01",
+     "min_usd": 492.0
+    },
+    {
+     "date": "2026-02-01",
+     "min_usd": 471.0
+    },
+    {
+     "date": "2026-03-01",
+     "min_usd": 496.0
+    },
+    {
+     "date": "2026-04-01",
+     "min_usd": 527.0
+    },
+    {
+     "date": "2026-05-01",
+     "min_usd": 550.0
+    },
+    {
+     "date": "2026-06-01",
+     "min_usd": 535.0
+    },
+    {
+     "date": "2026-07-01",
+     "min_usd": 528.0
+    },
+    {
+     "date": "2026-08-01",
+     "min_usd": 535.0
+    },
+    {
+     "date": "2026-09-01",
+     "min_usd": 525.0
+    },
+    {
+     "date": "2026-10-01",
+     "min_usd": 529.0
+    },
+    {
+     "date": "2026-11-01",
+     "min_usd": 518.0
+    },
+    {
+     "date": "2026-12-01",
+     "min_usd": 512.0
+    },
+    {
+     "date": "2026-12-22",
+     "min_usd": 522.0
+    }
+   ],
+   "offers": [
+    {
+     "store_id": "prime-shop",
+     "store_name": "Prime Shop",
+     "price_usd": 522.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-256gb-lcd-gray-usa__5625060/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "star-games",
+     "store_name": "Star Games",
+     "price_usd": 528.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-256gb-gray-hkg__5790017/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "one-click",
+     "store_name": "One Click",
+     "price_usd": 528.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-com-256gb-black__4966265/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "best-shop-paraguai",
+     "store_name": "Best Shop Paraguai",
+     "price_usd": 528.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/nintendo-switch-2-256gb-lcd-gray-hkg__5371724/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "atacado-connect",
+     "store_name": "Atacado Connect",
+     "price_usd": 539.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-256gb-uk-cinza__4906159/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "atlantico-shop",
+     "store_name": "Atlantico Shop",
+     "price_usd": 539.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-256gb-gray__5203994/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "mega-eletronicos",
+     "store_name": "Mega Eletrônicos",
+     "price_usd": 539.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-portatil-nintendo-switch-2-bee-001-de-79-com-256gb-vermelhoazul__5500112/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "nissei",
+     "store_name": "Nissei",
+     "price_usd": 539.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-ukhk__4910687/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "shopping-china",
+     "store_name": "Shopping China",
+     "price_usd": 539.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-256gb__4892338/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "cellshop",
+     "store_name": "Cellshop",
+     "price_usd": 539.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-256gb-gray__5410853/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "visaovip",
+     "store_name": "Visãovip",
+     "price_usd": 539.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-256gb-preto-bee-001-usa__5229438/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "genz-atacado",
+     "store_name": "GenZ Atacado",
+     "price_usd": 539.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/consola-nintendo-switch-2-256gb-black-us__5544486/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "mega-eletro",
+     "store_name": "Mega Eletro",
+     "price_usd": 539.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-portatil-nintendo-switch-2-bee-001-de-79-com-256gb-vermelhoazul__5500608/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "star-company",
+     "store_name": "Star Company",
+     "price_usd": 540.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-256-lcd-gray__5834066/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "super-games",
+     "store_name": "Super Games",
+     "price_usd": 540.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-256gb-lcd-hkg-bee-s-kb6aa__5043182/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "madrid-center",
+     "store_name": "Madrid Center",
+     "price_usd": 541.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-256gb-79-usb-c-cinza__5492374/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "hb-import",
+     "store_name": "HB Import",
+     "price_usd": 550.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-256gb-gray__4818937/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "tellecon-cell",
+     "store_name": "Tellecon Cell",
+     "price_usd": 550.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-256gb-hkg-gray-3-pinos__5409446/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "avanza",
+     "store_name": "Avanza",
+     "price_usd": 551.05,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/vj-con-nintendo-switch2-ukhk-sin-juego__5610739/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "iss-group",
+     "store_name": "ISS Group",
+     "price_usd": 555.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nentendo-swith2-256gb-bee-001-usapreto__5618589/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "orbe-import",
+     "store_name": "Orbe Import",
+     "price_usd": 610.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/nintendo-switch-2-256gb-choose-your-game-bundle__5485164/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "matrix-importados",
+     "store_name": "Matrix Importados",
+     "price_usd": 618.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/nintendo-switch-2-bundle-escolha-1-jogo-mario-kart-worlddonkey-kong-bananzapokemon-pokopia__5481391/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "paris-store",
+     "store_name": "Paris Store",
+     "price_usd": 620.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/nintendo-switch-vj-2-mario-kart-hk-digittal__5139875/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "new-zone",
+     "store_name": "New Zone",
+     "price_usd": 625.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/nintendo-consola-switch-2-256gb-choose-your-game-bundle__5372959/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "topdek-informatica",
+     "store_name": "Topdek Informática",
+     "price_usd": 640.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-256gb-mario-kart-world-vermelhoazul-bee-001__5612766/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "alborada",
+     "store_name": "Alborada",
+     "price_usd": 685.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/console-nintendo-switch-2-the-legend-of-zelda-40th-anniversary-edition-256gb-lcd-79-pretoverde__5789486/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    }
+   ],
+   "lowest_usd": 522.0,
+   "previous_lowest_usd": 522.0,
+   "delta_usd": 0.0,
+   "delta_pct": 0.0,
+   "min_30d_usd": 512.0,
+   "is_all_time_low": false,
+   "back_in_stock": false,
+   "stale": false,
+   "target_alerted": false,
+   "last_alert_price": null,
+   "last_alert_at": null,
+   "category_id": "videogames",
+   "search_term": "nintendo switch 2 256gb",
+   "target_usd": null
+  },
+  {
+   "id": "65755",
+   "name": "Placa de Vídeo Zotac GeForce RTX5070 Solid 12GB GDDR7 PCI-Express",
+   "source_url": "https://www.comprasparaguai.com.br/placa-de-video-zotac-geforce-rtx5070-solid-12gb-gddr7-pci-express_65755/",
+   "image_url": "https://us-ord-10.linodeobjects.com/bucket-prod/site/media/fotos/modelos/placa_de_video_zotac_geforce_rtx5070_solid_12gb_gddr7_pci_express_195640_5f1b3378-ede7-489e-a3b9-2553fde4d644.big.avif",
+   "history": [
+    {
+     "date": "2025-12-01",
+     "min_usd": 623.0
+    },
+    {
+     "date": "2026-01-01",
+     "min_usd": 623.0
+    },
+    {
+     "date": "2026-02-01",
+     "min_usd": 723.0
+    },
+    {
+     "date": "2026-03-01",
+     "min_usd": 695.0
+    },
+    {
+     "date": "2026-04-01",
+     "min_usd": 692.0
+    },
+    {
+     "date": "2026-05-01",
+     "min_usd": 692.0
+    },
+    {
+     "date": "2026-06-01",
+     "min_usd": 692.0
+    },
+    {
+     "date": "2026-07-01",
+     "min_usd": 692.0
+    },
+    {
+     "date": "2026-08-01",
+     "min_usd": 695.0
+    },
+    {
+     "date": "2026-11-01",
+     "min_usd": 1037.0
+    },
+    {
+     "date": "2026-12-01",
+     "min_usd": 1037.0
+    },
+    {
+     "date": "2026-12-22",
+     "min_usd": 1037.0
+    }
+   ],
+   "offers": [
+    {
+     "store_id": "topdek-informatica",
+     "store_name": "Topdek Informática",
+     "price_usd": 1037.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/vga-rtx5070-12gb-zotac-gaming-solid-zt-b50700d-10p-288-1n764-101z6__5118507/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "visaovip",
+     "store_name": "Visãovip",
+     "price_usd": 1039.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/placa-de-video-zotac-gaming-solid-12gb-geforce-rtx5070-gddr7-zt-b50700d-10p__5108460/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "cellshop",
+     "store_name": "Cellshop",
+     "price_usd": 1039.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/placa-de-video-zotac-geforce-rtx5070-gaming-solid-12gb-gddr7-zt-b50700d-10p__5198125/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "icompy",
+     "store_name": "Icompy",
+     "price_usd": 1039.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/vga-12gb-rtx5070-zotac-gaming-solid-zt-b50700d-10p__5116603/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    }
+   ],
+   "lowest_usd": 1037.0,
+   "previous_lowest_usd": 1037.0,
+   "delta_usd": 0.0,
+   "delta_pct": 0.0,
+   "min_30d_usd": 1037.0,
+   "is_all_time_low": false,
+   "back_in_stock": false,
+   "stale": false,
+   "target_alerted": false,
+   "last_alert_price": null,
+   "last_alert_at": null,
+   "category_id": "informatica",
+   "search_term": "geforce rtx5070 12gb",
+   "target_usd": null
+  },
+  {
+   "id": "52480",
+   "name": "Perfume Lattafa Asad Eau de Parfum Masculino 100ML",
+   "source_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-eau-de-parfum-masculino-100ml_52480/",
+   "image_url": "https://us-ord-10.linodeobjects.com/bucket-prod/site/media/fotos/modelos/perfume_lattafa_asad_eau_de_parfum_masculino_100ml_172788.big.jpg",
+   "history": [
+    {
+     "date": "2024-04-01",
+     "min_usd": 43.5
+    },
+    {
+     "date": "2024-05-01",
+     "min_usd": 40.0
+    },
+    {
+     "date": "2024-06-01",
+     "min_usd": 33.5
+    },
+    {
+     "date": "2024-07-01",
+     "min_usd": 25.0
+    },
+    {
+     "date": "2024-08-01",
+     "min_usd": 20.0
+    },
+    {
+     "date": "2024-09-01",
+     "min_usd": 20.0
+    },
+    {
+     "date": "2024-10-01",
+     "min_usd": 14.0
+    },
+    {
+     "date": "2024-11-01",
+     "min_usd": 13.75
+    },
+    {
+     "date": "2024-12-01",
+     "min_usd": 14.5
+    },
+    {
+     "date": "2025-01-01",
+     "min_usd": 19.5
+    },
+    {
+     "date": "2025-02-01",
+     "min_usd": 16.0
+    },
+    {
+     "date": "2025-03-01",
+     "min_usd": 15.5
+    },
+    {
+     "date": "2025-04-01",
+     "min_usd": 15.0
+    },
+    {
+     "date": "2025-05-01",
+     "min_usd": 11.0
+    },
+    {
+     "date": "2025-07-01",
+     "min_usd": 15.5
+    },
+    {
+     "date": "2025-08-01",
+     "min_usd": 15.5
+    },
+    {
+     "date": "2025-09-01",
+     "min_usd": 15.5
+    },
+    {
+     "date": "2025-10-01",
+     "min_usd": 15.0
+    },
+    {
+     "date": "2025-11-01",
+     "min_usd": 10.04
+    },
+    {
+     "date": "2025-12-01",
+     "min_usd": 15.0
+    },
+    {
+     "date": "2026-01-01",
+     "min_usd": 15.0
+    },
+    {
+     "date": "2026-02-01",
+     "min_usd": 15.5
+    },
+    {
+     "date": "2026-03-01",
+     "min_usd": 18.99
+    },
+    {
+     "date": "2026-04-01",
+     "min_usd": 17.75
+    },
+    {
+     "date": "2026-05-01",
+     "min_usd": 19.0
+    },
+    {
+     "date": "2026-06-01",
+     "min_usd": 19.0
+    },
+    {
+     "date": "2026-07-01",
+     "min_usd": 19.39
+    },
+    {
+     "date": "2026-08-01",
+     "min_usd": 19.0
+    },
+    {
+     "date": "2026-09-01",
+     "min_usd": 20.5
+    },
+    {
+     "date": "2026-10-01",
+     "min_usd": 18.99
+    },
+    {
+     "date": "2026-11-01",
+     "min_usd": 18.82
+    },
+    {
+     "date": "2026-12-01",
+     "min_usd": 18.82
+    },
+    {
+     "date": "2026-12-22",
+     "min_usd": 18.82
+    }
+   ],
+   "offers": [
+    {
+     "store_id": "multipass",
+     "store_name": "MultiPass",
+     "price_usd": 18.82,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-masculino-edp-100ml__4265725/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "connect-imports",
+     "store_name": "Connect Imports",
+     "price_usd": 18.82,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-eau-de-parfum-masculino-100ml__5059763/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "prime-shop",
+     "store_name": "Prime Shop",
+     "price_usd": 18.82,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-100ml-masculino__4337837/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "open-eletronicos",
+     "store_name": "Open Eletrônicos",
+     "price_usd": 18.9,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-masculino-100ml__5659129/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "agatres",
+     "store_name": "Agatres",
+     "price_usd": 19.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-masculino-edp-100ml__5231586/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "genove",
+     "store_name": "Genove",
+     "price_usd": 19.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-m-100ml-atacado__5447343/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "majestic-group",
+     "store_name": "Majestic Group",
+     "price_usd": 19.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lattafa-asad-preto-edp-h-100ml__5325269/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "total-shop",
+     "store_name": "Total Shop",
+     "price_usd": 19.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-eau-de-parfum-masculino-100ml__4592763/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "star-company",
+     "store_name": "Star Company",
+     "price_usd": 19.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perf-masc-lattafa-asad-black-edp-100ml__5385181/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "best-shop-paraguai",
+     "store_name": "Best Shop Paraguai",
+     "price_usd": 19.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-100ml-masculino__4622610/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "bigs",
+     "store_name": "Bigs",
+     "price_usd": 19.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-masc-100ml__5844526/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "empire-shop",
+     "store_name": "Empire Shop",
+     "price_usd": 19.99,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-eau-de-parfum-masculino-100-ml__5279703/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "la-petisquera",
+     "store_name": "La Petisquera",
+     "price_usd": 20.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lattafa-asad-masculino-100-ml__5764105/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "alborada",
+     "store_name": "Alborada",
+     "price_usd": 20.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-masculino-100ml__5406908/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "tellecon-cell",
+     "store_name": "Tellecon Cell",
+     "price_usd": 20.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-eau-de-parfum-masculino-100ml__5471778/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "nissei",
+     "store_name": "Nissei",
+     "price_usd": 20.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-masculino-100ml__4254939/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "paris-store",
+     "store_name": "Paris Store",
+     "price_usd": 20.99,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lattafa-asad-mas-edp-100ml__4286095/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "shopping-china",
+     "store_name": "Shopping China",
+     "price_usd": 21.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-eau-de-parfum-100ml__4264798/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "go-shop",
+     "store_name": "Go Shop",
+     "price_usd": 21.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-arabe-lattafa-asad-100ml-mus__4256257/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "intershop-importados",
+     "store_name": "Intershop Importados",
+     "price_usd": 21.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-masculino-eau-de-parfum-100ml__4079061/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "bnt-global",
+     "store_name": "BNT Global",
+     "price_usd": 21.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-preto-edp-100ml__5804863/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "asm-group",
+     "store_name": "ASM Group",
+     "price_usd": 21.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/plattafa-asad-black-m-edp-100ml-5411__4053399/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "babilonia",
+     "store_name": "Babilônia",
+     "price_usd": 21.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lattafa-asad-100ml__5143226/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "orbe-import",
+     "store_name": "Orbe Import",
+     "price_usd": 21.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-100ml__5351984/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "new-zone",
+     "store_name": "New Zone",
+     "price_usd": 21.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lattafa-perfume-asad-m-eau-de-parfum-100ml__4576066/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "genz-atacado",
+     "store_name": "GenZ Atacado",
+     "price_usd": 21.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-unisex-100ml__4277653/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "atlantico-shop",
+     "store_name": "Atlantico Shop",
+     "price_usd": 21.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-masculino-100ml__4321584/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "pontocom",
+     "store_name": "Pontocom",
+     "price_usd": 22.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-masculino-100ml__4282377/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "lg-importados",
+     "store_name": "LG Importados",
+     "price_usd": 22.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lattafa-asad-100ml-men-edp-promo__5842816/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "boxi-importados",
+     "store_name": "Boxi Importados",
+     "price_usd": 22.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/parfume-lattafa-asad-edp-100-ml__5440423/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "madrid-center",
+     "store_name": "Madrid Center",
+     "price_usd": 22.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-eau-de-parfum-masculino-100ml__4320373/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "elegancia-company",
+     "store_name": "Elegancia Company",
+     "price_usd": 23.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lattafa-asad-edp-100ml__4141612/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "aroma-store-sa",
+     "store_name": "Aroma Store S.A",
+     "price_usd": 23.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-eau-de-parfum-masculino-100ml__4410247/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "brands-importados",
+     "store_name": "Brands Importados",
+     "price_usd": 23.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-masculino-lattafa-asad-edp-100ml__5734745/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "extra-shop",
+     "store_name": "Extra Shop",
+     "price_usd": 23.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-preto-100ml__4994335/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "wb-shop",
+     "store_name": "WB Shop",
+     "price_usd": 23.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-preto-m-100ml__5147948/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "iss-group",
+     "store_name": "ISS Group",
+     "price_usd": 23.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-black-masc-100ml-edp__5812596/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "cellshop",
+     "store_name": "Cellshop",
+     "price_usd": 24.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-100ml-masculino__4246116/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "originatti",
+     "store_name": "Originatti",
+     "price_usd": 24.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lattafa-asad-edp-100ml-masculino__5792625/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "ngp-farma",
+     "store_name": "NGP Farma",
+     "price_usd": 25.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lattafa-asad-edp-negro-100ml__5464611/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    }
+   ],
+   "lowest_usd": 18.82,
+   "previous_lowest_usd": 18.82,
+   "delta_usd": 0.0,
+   "delta_pct": 0.0,
+   "min_30d_usd": 18.82,
+   "is_all_time_low": false,
+   "back_in_stock": false,
+   "stale": false,
+   "target_alerted": false,
+   "last_alert_price": null,
+   "last_alert_at": null,
+   "category_id": "perfumes",
+   "search_term": "lattafa asad 100ml",
+   "target_usd": null
+  },
+  {
+   "id": "7965",
+   "name": "Perfume Lancôme La Vie Est Belle Eau de Parfum Feminino 100ML",
+   "source_url": "https://www.comprasparaguai.com.br/perfume-lancome-la-vie-est-belle-eau-de-parfum-feminino-100ml_7965/",
+   "image_url": "https://us-ord-10.linodeobjects.com/bucket-prod/site/media/fotos/modelos/perfume_lancome_la_vie_est_belle_eau_de_parfum_feminino_100ml_129265.big.png",
+   "history": [
+    {
+     "date": "2018-03-01",
+     "min_usd": 90.5
+    },
+    {
+     "date": "2018-04-01",
+     "min_usd": 89.0
+    },
+    {
+     "date": "2018-05-01",
+     "min_usd": 70.4
+    },
+    {
+     "date": "2018-06-01",
+     "min_usd": 90.0
+    },
+    {
+     "date": "2018-07-01",
+     "min_usd": 90.0
+    },
+    {
+     "date": "2018-08-01",
+     "min_usd": 89.0
+    },
+    {
+     "date": "2018-09-01",
+     "min_usd": 85.0
+    },
+    {
+     "date": "2018-10-01",
+     "min_usd": 83.0
+    },
+    {
+     "date": "2018-11-01",
+     "min_usd": 82.0
+    },
+    {
+     "date": "2018-12-01",
+     "min_usd": 80.0
+    },
+    {
+     "date": "2019-01-01",
+     "min_usd": 78.5
+    },
+    {
+     "date": "2019-02-01",
+     "min_usd": 75.0
+    },
+    {
+     "date": "2019-03-01",
+     "min_usd": 74.5
+    },
+    {
+     "date": "2019-04-01",
+     "min_usd": 72.75
+    },
+    {
+     "date": "2019-05-01",
+     "min_usd": 71.75
+    },
+    {
+     "date": "2019-06-01",
+     "min_usd": 68.5
+    },
+    {
+     "date": "2019-07-01",
+     "min_usd": 67.0
+    },
+    {
+     "date": "2019-08-01",
+     "min_usd": 72.0
+    },
+    {
+     "date": "2019-09-01",
+     "min_usd": 69.5
+    },
+    {
+     "date": "2019-10-01",
+     "min_usd": 72.0
+    },
+    {
+     "date": "2019-11-01",
+     "min_usd": 68.99
+    },
+    {
+     "date": "2019-12-01",
+     "min_usd": 69.0
+    },
+    {
+     "date": "2020-01-01",
+     "min_usd": 70.0
+    },
+    {
+     "date": "2020-02-01",
+     "min_usd": 69.0
+    },
+    {
+     "date": "2020-03-01",
+     "min_usd": 66.0
+    },
+    {
+     "date": "2020-04-01",
+     "min_usd": 66.0
+    },
+    {
+     "date": "2020-05-01",
+     "min_usd": 66.0
+    },
+    {
+     "date": "2020-06-01",
+     "min_usd": 66.0
+    },
+    {
+     "date": "2020-07-01",
+     "min_usd": 68.0
+    },
+    {
+     "date": "2020-08-01",
+     "min_usd": 68.0
+    },
+    {
+     "date": "2020-09-01",
+     "min_usd": 68.0
+    },
+    {
+     "date": "2020-10-01",
+     "min_usd": 66.0
+    },
+    {
+     "date": "2020-11-01",
+     "min_usd": 66.0
+    },
+    {
+     "date": "2020-12-01",
+     "min_usd": 66.99
+    },
+    {
+     "date": "2021-01-01",
+     "min_usd": 66.99
+    },
+    {
+     "date": "2021-02-01",
+     "min_usd": 68.0
+    },
+    {
+     "date": "2021-03-01",
+     "min_usd": 68.0
+    },
+    {
+     "date": "2021-04-01",
+     "min_usd": 64.99
+    },
+    {
+     "date": "2021-05-01",
+     "min_usd": 64.99
+    },
+    {
+     "date": "2021-06-01",
+     "min_usd": 55.0
+    },
+    {
+     "date": "2021-07-01",
+     "min_usd": 70.0
+    },
+    {
+     "date": "2021-08-01",
+     "min_usd": 67.18
+    },
+    {
+     "date": "2021-09-01",
+     "min_usd": 69.1
+    },
+    {
+     "date": "2021-10-01",
+     "min_usd": 68.9
+    },
+    {
+     "date": "2021-11-01",
+     "min_usd": 67.99
+    },
+    {
+     "date": "2021-12-01",
+     "min_usd": 66.99
+    },
+    {
+     "date": "2022-01-01",
+     "min_usd": 67.75
+    },
+    {
+     "date": "2022-02-01",
+     "min_usd": 67.0
+    },
+    {
+     "date": "2022-03-01",
+     "min_usd": 67.0
+    },
+    {
+     "date": "2022-04-01",
+     "min_usd": 64.5
+    },
+    {
+     "date": "2022-05-01",
+     "min_usd": 68.0
+    },
+    {
+     "date": "2022-06-01",
+     "min_usd": 68.0
+    },
+    {
+     "date": "2022-07-01",
+     "min_usd": 75.0
+    },
+    {
+     "date": "2022-08-01",
+     "min_usd": 73.75
+    },
+    {
+     "date": "2022-09-01",
+     "min_usd": 73.0
+    },
+    {
+     "date": "2022-10-01",
+     "min_usd": 70.0
+    },
+    {
+     "date": "2022-11-01",
+     "min_usd": 69.0
+    },
+    {
+     "date": "2022-12-01",
+     "min_usd": 68.5
+    },
+    {
+     "date": "2023-01-01",
+     "min_usd": 68.5
+    },
+    {
+     "date": "2023-02-01",
+     "min_usd": 69.0
+    },
+    {
+     "date": "2023-03-01",
+     "min_usd": 68.75
+    },
+    {
+     "date": "2023-04-01",
+     "min_usd": 67.99
+    },
+    {
+     "date": "2023-05-01",
+     "min_usd": 67.99
+    },
+    {
+     "date": "2023-07-01",
+     "min_usd": 71.0
+    },
+    {
+     "date": "2023-08-01",
+     "min_usd": 70.0
+    },
+    {
+     "date": "2023-09-01",
+     "min_usd": 71.0
+    },
+    {
+     "date": "2023-10-01",
+     "min_usd": 71.0
+    },
+    {
+     "date": "2023-11-01",
+     "min_usd": 69.0
+    },
+    {
+     "date": "2023-12-01",
+     "min_usd": 69.5
+    },
+    {
+     "date": "2024-01-01",
+     "min_usd": 71.0
+    },
+    {
+     "date": "2024-02-01",
+     "min_usd": 70.0
+    },
+    {
+     "date": "2024-03-01",
+     "min_usd": 69.0
+    },
+    {
+     "date": "2024-04-01",
+     "min_usd": 69.8
+    },
+    {
+     "date": "2024-05-01",
+     "min_usd": 70.0
+    },
+    {
+     "date": "2024-06-01",
+     "min_usd": 68.9
+    },
+    {
+     "date": "2024-07-01",
+     "min_usd": 70.99
+    },
+    {
+     "date": "2024-08-01",
+     "min_usd": 71.0
+    },
+    {
+     "date": "2024-09-01",
+     "min_usd": 71.0
+    },
+    {
+     "date": "2024-10-01",
+     "min_usd": 70.0
+    },
+    {
+     "date": "2024-11-01",
+     "min_usd": 68.0
+    },
+    {
+     "date": "2024-12-01",
+     "min_usd": 39.0
+    },
+    {
+     "date": "2025-01-01",
+     "min_usd": 39.0
+    },
+    {
+     "date": "2025-02-01",
+     "min_usd": 39.0
+    },
+    {
+     "date": "2025-03-01",
+     "min_usd": 39.0
+    },
+    {
+     "date": "2025-04-01",
+     "min_usd": 72.0
+    },
+    {
+     "date": "2025-05-01",
+     "min_usd": 60.0
+    },
+    {
+     "date": "2025-06-01",
+     "min_usd": 60.0
+    },
+    {
+     "date": "2025-07-01",
+     "min_usd": 69.99
+    },
+    {
+     "date": "2025-08-01",
+     "min_usd": 69.0
+    },
+    {
+     "date": "2025-09-01",
+     "min_usd": 68.0
+    },
+    {
+     "date": "2025-10-01",
+     "min_usd": 67.99
+    },
+    {
+     "date": "2025-11-01",
+     "min_usd": 69.0
+    },
+    {
+     "date": "2025-12-01",
+     "min_usd": 70.5
+    },
+    {
+     "date": "2026-01-01",
+     "min_usd": 72.0
+    },
+    {
+     "date": "2026-02-01",
+     "min_usd": 71.4
+    },
+    {
+     "date": "2026-03-01",
+     "min_usd": 70.5
+    },
+    {
+     "date": "2026-04-01",
+     "min_usd": 69.5
+    },
+    {
+     "date": "2026-05-01",
+     "min_usd": 64.99
+    },
+    {
+     "date": "2026-06-01",
+     "min_usd": 69.49
+    },
+    {
+     "date": "2026-07-01",
+     "min_usd": 70.49
+    },
+    {
+     "date": "2026-08-01",
+     "min_usd": 72.0
+    },
+    {
+     "date": "2026-09-01",
+     "min_usd": 73.99
+    },
+    {
+     "date": "2026-10-01",
+     "min_usd": 73.99
+    },
+    {
+     "date": "2026-11-01",
+     "min_usd": 59.19
+    },
+    {
+     "date": "2026-12-01",
+     "min_usd": 73.99
+    },
+    {
+     "date": "2026-12-22",
+     "min_usd": 76.99
+    }
+   ],
+   "offers": [
+    {
+     "store_id": "empire-shop",
+     "store_name": "Empire Shop",
+     "price_usd": 76.99,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perf-lancome-la-vie-est-belle-reafil-edp-100ml__5455950/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "prime-shop",
+     "store_name": "Prime Shop",
+     "price_usd": 79.99,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lancome-la-vie-est-belle-edp-100ml-feminino__4367594/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "alborada",
+     "store_name": "Alborada",
+     "price_usd": 80.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lancome-la-vie-est-belle-edp-100-ml__5406400/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "nissei",
+     "store_name": "Nissei",
+     "price_usd": 82.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lancome-la-vie-est-belle-edp-feminino-100ml__3446826/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "new-zone",
+     "store_name": "New Zone",
+     "price_usd": 82.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lancome-perfume-la-vie-est-belle-f-eau-de-parfum-100ml__4659796/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "genz-atacado",
+     "store_name": "GenZ Atacado",
+     "price_usd": 82.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lancome-la-vie-est-belle-edp-feminino-100ml__3707531/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "atlantico-shop",
+     "store_name": "Atlantico Shop",
+     "price_usd": 82.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lancome-la-vie-est-belle-leau-de-parfum-feminino-100ml__4611542/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "iss-group",
+     "store_name": "ISS Group",
+     "price_usd": 82.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lancome-la-vie-est-belle-eau-de-parfum-feminino-100ml__4940855/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "star-company",
+     "store_name": "Star Company",
+     "price_usd": 85.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perf-fem-lancome-la-vie-est-belle-edp-refillable-100ml__5385377/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "macedonia",
+     "store_name": "Macedonia",
+     "price_usd": 85.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/la-vie-est-belle-fem-100ml-edp__4451485/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "elegancia-company",
+     "store_name": "Elegancia Company",
+     "price_usd": 90.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lancome-la-vie-est-belle-edp-f-100ml__4304189/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "cellshop",
+     "store_name": "Cellshop",
+     "price_usd": 90.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lancome-la-vie-est-belle-edp-100ml-feminino__4002311/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "shopping-china",
+     "store_name": "Shopping China",
+     "price_usd": 92.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lancome-la-vie-est-belle-eau-de-parfum-100ml__2899300/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "brands-importados",
+     "store_name": "Brands Importados",
+     "price_usd": 92.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-femenino-lancome-la-vie-est-belle-edp-100ml__5745994/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "paris-store",
+     "store_name": "Paris Store",
+     "price_usd": 95.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lancome-la-vie-est-belle-edp-100ml__4226998/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "mega-eletronicos",
+     "store_name": "Mega Eletrônicos",
+     "price_usd": 95.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-feminino-lancome-la-vie-est-belle-edp-recarregavel-100ml__4949662/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "mega-eletro",
+     "store_name": "Mega Eletro",
+     "price_usd": 95.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-feminino-lancome-la-vie-est-belle-edp-recarregavel-100ml__4950053/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "orbe-import",
+     "store_name": "Orbe Import",
+     "price_usd": 95.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/perfume-lancome-la-vie-est-belle-fem-100ml__5497127/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "matrix-importados",
+     "store_name": "Matrix Importados",
+     "price_usd": 114.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lancome-la-vie-est-belle-100ml-edp__5394648/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "terra-nova",
+     "store_name": "Terra Nova",
+     "price_usd": 118.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/lancome-la-vie-est-belle-edp-100ml__4204152/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    }
+   ],
+   "lowest_usd": 76.99,
+   "previous_lowest_usd": 76.99,
+   "delta_usd": 0.0,
+   "delta_pct": 0.0,
+   "min_30d_usd": 73.99,
+   "is_all_time_low": false,
+   "back_in_stock": false,
+   "stale": false,
+   "target_alerted": false,
+   "last_alert_price": null,
+   "last_alert_at": null,
+   "category_id": "perfumes",
+   "search_term": "lancome la vie est belle 100ml",
+   "target_usd": null
+  },
+  {
+   "id": "70155",
+   "name": "Drone Smartfy DRO02 4K",
+   "source_url": "https://www.comprasparaguai.com.br/drone-smartfy-dro02-4k_70155/",
+   "image_url": "https://us-ord-10.linodeobjects.com/bucket-prod/site/media/fotos/modelos/drone_smartfy_dro02_4k_202399_1dab5d5a-b432-4f97-98a5-691d6f633e03.big.avif",
+   "history": [
+    {
+     "date": "2026-08-01",
+     "min_usd": 35.0
+    },
+    {
+     "date": "2026-09-01",
+     "min_usd": 35.0
+    },
+    {
+     "date": "2026-10-01",
+     "min_usd": 35.0
+    },
+    {
+     "date": "2026-11-01",
+     "min_usd": 32.0
+    },
+    {
+     "date": "2026-12-01",
+     "min_usd": 30.5
+    },
+    {
+     "date": "2026-12-22",
+     "min_usd": 30.5
+    }
+   ],
+   "offers": [
+    {
+     "store_id": "new-zone",
+     "store_name": "New Zone",
+     "price_usd": 30.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/smartfy-drone-dro02b-wifi-uhd-4k-alcancefpv-1km-negroazul__5485914/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "genz-atacado",
+     "store_name": "GenZ Atacado",
+     "price_usd": 30.5,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/drone-smartfy-dro02b-wifi-uhd-4k-alcance-1km-fpv-pretoazul__5836156/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "shopping-china",
+     "store_name": "Shopping China",
+     "price_usd": 32.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/drone-smartfy-dro02b__5620998/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "intershop-importados",
+     "store_name": "Intershop Importados",
+     "price_usd": 35.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/smartfy-drone-dro02b-camwifi4k1km-blackblue__5480672/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "madrid-center",
+     "store_name": "Madrid Center",
+     "price_usd": 35.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/drone-smartfy-dro02b-hd-com-controle-wi-fi-azul__5473153/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "topdek-informatica",
+     "store_name": "Topdek Informática",
+     "price_usd": 35.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/drone-smartfy-dr002b-blueblack__5601951/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    }
+   ],
+   "lowest_usd": 30.5,
+   "previous_lowest_usd": 30.5,
+   "delta_usd": 0.0,
+   "delta_pct": 0.0,
+   "min_30d_usd": 30.5,
+   "is_all_time_low": true,
+   "back_in_stock": false,
+   "stale": false,
+   "target_alerted": false,
+   "last_alert_price": null,
+   "last_alert_at": null,
+   "category_id": "drones",
+   "search_term": "https://www.comprasparaguai.com.br/drone/",
+   "target_usd": null
+  },
+  {
+   "id": "70156",
+   "name": "Drone Smartfy DRO03 4K",
+   "source_url": "https://www.comprasparaguai.com.br/drone-smartfy-dro03-4k_70156/",
+   "image_url": "https://us-ord-10.linodeobjects.com/bucket-prod/site/media/fotos/modelos/drone_smartfy_dro03_4k_202401_64211199-4b5b-4b4b-a287-f41e573a864d.big.avif",
+   "history": [
+    {
+     "date": "2026-08-01",
+     "min_usd": 29.0
+    },
+    {
+     "date": "2026-09-01",
+     "min_usd": 29.0
+    },
+    {
+     "date": "2026-10-01",
+     "min_usd": 29.0
+    },
+    {
+     "date": "2026-11-01",
+     "min_usd": 29.0
+    },
+    {
+     "date": "2026-12-01",
+     "min_usd": 26.0
+    },
+    {
+     "date": "2026-12-22",
+     "min_usd": 26.0
+    }
+   ],
+   "offers": [
+    {
+     "store_id": "new-zone",
+     "store_name": "New Zone",
+     "price_usd": 26.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/smartfy-drone-dro03b-wifi-uhd-4k-alcancefpv-1km-negroazul__5485913/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "shopping-china",
+     "store_name": "Shopping China",
+     "price_usd": 29.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/drone-smartfy-dro03b__5621661/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "intershop-importados",
+     "store_name": "Intershop Importados",
+     "price_usd": 29.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/smartfy-drone-dro03b-camwifi4k1km-blackblue__5480674/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "madrid-center",
+     "store_name": "Madrid Center",
+     "price_usd": 29.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/drone-smartfy-dro03o-com-controle-laranja__5473152/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "topdek-informatica",
+     "store_name": "Topdek Informática",
+     "price_usd": 29.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/drone-smartfy-dr003b-wifi-blueblack__5601953/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    }
+   ],
+   "lowest_usd": 26.0,
+   "previous_lowest_usd": 26.0,
+   "delta_usd": 0.0,
+   "delta_pct": 0.0,
+   "min_30d_usd": 26.0,
+   "is_all_time_low": true,
+   "back_in_stock": false,
+   "stale": false,
+   "target_alerted": false,
+   "last_alert_price": null,
+   "last_alert_at": null,
+   "category_id": "drones",
+   "search_term": "https://www.comprasparaguai.com.br/drone/",
+   "target_usd": null
+  },
+  {
+   "id": "70160",
+   "name": "Drone Smartfy DRO11B 4K",
+   "source_url": "https://www.comprasparaguai.com.br/drone-smartfy-dro11b-4k_70160/",
+   "image_url": "https://us-ord-10.linodeobjects.com/bucket-prod/site/media/fotos/modelos/drone_smartfy_dro11b_4k_202406_6b2f98c5-f715-4fb0-80a0-f25a7db5c4b7.big.avif",
+   "history": [
+    {
+     "date": "2026-08-01",
+     "min_usd": 44.0
+    },
+    {
+     "date": "2026-09-01",
+     "min_usd": 44.0
+    },
+    {
+     "date": "2026-10-01",
+     "min_usd": 44.0
+    },
+    {
+     "date": "2026-11-01",
+     "min_usd": 44.0
+    },
+    {
+     "date": "2026-12-01",
+     "min_usd": 44.0
+    },
+    {
+     "date": "2026-12-22",
+     "min_usd": 44.0
+    }
+   ],
+   "offers": [
+    {
+     "store_id": "intershop-importados",
+     "store_name": "Intershop Importados",
+     "price_usd": 44.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/smartfy-drone-dro11b-camwifihd100-black__5480679/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "topdek-informatica",
+     "store_name": "Topdek Informática",
+     "price_usd": 44.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/drone-smartfy-dr011b-shadow-wifi-black__5601962/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "madrid-center",
+     "store_name": "Madrid Center",
+     "price_usd": 45.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/drone-smartfy-shadow-dro11b-hd-com-controle-wi-fi-preto__5473164/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    },
+    {
+     "store_id": "shopping-china",
+     "store_name": "Shopping China",
+     "price_usd": 49.0,
+     "in_stock": true,
+     "prev_in_stock": true,
+     "offer_url": "https://www.comprasparaguai.com.br/drone-smartfy-dro11b__5622123/",
+     "last_seen_utc": "2026-12-23T02:33:29+00:00"
+    }
+   ],
+   "lowest_usd": 44.0,
+   "previous_lowest_usd": 44.0,
+   "delta_usd": 0.0,
+   "delta_pct": 0.0,
+   "min_30d_usd": 44.0,
+   "is_all_time_low": false,
+   "back_in_stock": false,
+   "stale": false,
+   "target_alerted": false,
+   "last_alert_price": null,
+   "last_alert_at": null,
+   "category_id": "drones",
+   "search_term": "https://www.comprasparaguai.com.br/drone/",
+   "target_usd": null
+  }
+ ]
+}
