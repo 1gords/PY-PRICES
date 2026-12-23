@@ -123,6 +123,14 @@ class Testes(unittest.TestCase):
         self.assertFalse(banco["products"][0]["back_in_stock"])
         self.enviar.assert_not_called()
 
+    def test_dolar_reserva_do_banco_central(self):
+        def site(pedido):
+            return httpx.Response(429) if "awesomeapi" in pedido.url.host else httpx.Response(200, json=[{"data": "09/01/2026", "valor": "5.6635"}])
+        antes = {"commercial_brl": 5, "tourism_brl": 6, "updated_at": D1}
+        with httpx.Client(transport=httpx.MockTransport(site)) as cliente:
+            self.assertEqual(s.ler_dolar(cliente, antes, D2), {"commercial_brl": 5.6635, "tourism_brl": 6, "updated_at": D2, "tourism_updated_at": D1})
+            self.assertIsNone(s.ler_dolar(cliente, None, D2)["tourism_brl"])
+
     def test_dia_de_brasilia(self):
         b = self.rodada(pagina(oferta("a", "US$ 100,00")), agora="2026-01-11T02:00:00+00:00")
         self.assertEqual(b["products"][0]["history"][-1]["date"], "2026-01-10")

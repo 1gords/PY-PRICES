@@ -91,7 +91,10 @@ function desenharDolar() {
   const taxas = banco.meta.exchange_rate;
   for (const [tipo, nome] of [['commercial_brl', 'Comercial'], ['tourism_brl', 'Turismo']]) {
     const v = taxas?.[tipo];
-    $('dolar-tipo').querySelector(`[value=${tipo}]`).textContent = nome + (v ? ` R$ ${v.toFixed(2).replace('.', ',')}` : ' (sem dados)');
+    // O turismo pode ser de outro dia, quando a cotação vem do Banco Central.
+    const quando = taxas?.tourism_updated_at;
+    const velho = tipo === 'tourism_brl' && quando && quando !== taxas.updated_at ? ` (de ${new Date(quando).toLocaleDateString('pt-BR').slice(0, 5)})` : '';
+    $('dolar-tipo').querySelector(`[value=${tipo}]`).textContent = nome + (v ? ` R$ ${v.toFixed(2).replace('.', ',')}${velho}` : ' (sem dados)');
   }
   $('dolar-tipo').value = prefs.dolarTipo;
 }

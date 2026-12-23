@@ -20,6 +20,7 @@ CONFIG = RAIZ / "config" / "targets.json"
 BANCO = RAIZ / "public" / "data" / "database.json"
 SITE = "https://www.comprasparaguai.com.br"
 API_DOLAR = "https://economia.awesomeapi.com.br/json/last/USD-BRL,USD-BRLT"
+API_BANCO_CENTRAL = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/1?formato=json"
 BRASILIA = timezone(timedelta(hours=-3))
 DIAS_SEM_REPETIR_ALERTA = 7
 DIAS_GUARDANDO_LOJA_SUMIDA = 60
@@ -328,15 +329,28 @@ def alertar(p, antes, alvo_usd, favoritas, hoje, agora):
 
 # ---------- Rodada completa ----------
 
-def ler_dolar(cliente, agora):
-    dados = cliente.get(API_DOLAR)
-    dados.raise_for_status()
-    dados = dados.json()
-    return {
-        "commercial_brl": round(float(dados["USDBRL"]["ask"]), 4),
-        "tourism_brl": round(float(dados["USDBRLT"]["ask"]), 4),
-        "updated_at": agora,
-    }
+def ler_dolar(cliente, antes, agora):
+    try:
+        resposta = cliente.get(API_DOLAR)
+        resposta.raise_for_status()
+        dados = resposta.json()
+        return {
+            "commercial_brl": round(float(dados["USDBRL"]["ask"]), 4),
+            "tourism_brl": round(float(dados["USDBRLT"]["ask"]), 4),
+            "updated_at": agora,
+            "tourism_updated_at": agora,
+        }
+    except (httpx.HTTPError, KeyError, ValueError):
+        # Reserva: Banco Central. Só tem o comercial; o turismo fica com o último valor e a data dele.
+        resposta = cliente.get(API_BANCO_CENTRAL)
+        resposta.raise_for_status()
+        antes = antes or {}
+        return {
+            "commercial_brl": round(float(resposta.json()[0]["valor"]), 4),
+            "tourism_brl": antes.get("tourism_brl"),
+            "updated_at": agora,
+            "tourism_updated_at": antes.get("tourism_updated_at") or antes.get("updated_at"),
+        }
 
 
 def resumo_erro(erro):
@@ -352,7 +366,7 @@ def rodar(config, banco, cliente, agora):
     produtos, erros = {}, []
 
     try:
-        dolar = ler_dolar(cliente, agora)
+        dolar = ler_dolar(cliente, banco.get("meta", {}).get("exchange_rate"), agora)
     except Exception as erro:
         dolar = banco.get("meta", {}).get("exchange_rate")
         erros.append(f"Dólar: {resumo_erro(erro)}")
