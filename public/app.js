@@ -5,7 +5,7 @@ const HORAS_ATRASADO = 13; // a rodada é a cada 6 h; duas falhas seguidas já v
 
 // Preferências guardadas só neste navegador (localStorage).
 const prefs = {
-  favoritas: [], produtos: {}, soProdutos: false, alvos: {}, loja: '', dolarTipo: 'commercial_brl', dolarManual: null,
+  favoritas: [], produtos: {}, tirar: [], enviado: [], alvos: {}, loja: '', dolarTipo: 'commercial_brl', dolarManual: null,
   soFavoritos: false, ocultar: true, ordem: 'preco', graficoEmReal: false,
 };
 try { Object.assign(prefs, JSON.parse(localStorage.getItem(CHAVE))); } catch { /* sem dados salvos ou bloqueado */ }
@@ -40,20 +40,56 @@ function avisar(texto) {
   relogioAviso = setTimeout(() => { $('aviso').textContent = ''; }, 2500);
 }
 
-// ---------- Produtos favoritos ----------
-// A chave é o endereço do produto no site, igual nas duas abas. Guarda o básico para mostrar mesmo se ele sair do catálogo.
+// ---------- Escolher os acompanhados ----------
+// A lista de verdade fica no robô. Aqui ficam só as mudanças ainda não aplicadas:
+// prefs.produtos = para entrar, prefs.tirar = para sair. A chave é o endereço do produto no site.
+const REPOSITORIO = 'https://github.com/1gords/PY-PRICES';
 const chaveDe = (p) => new URL(p.source_url).pathname;
-function botaoFavorito(chave, nome) {
-  const fav = chave in prefs.produtos;
-  return `<button type="button" class="estrela favorito" data-produto="${esc(chave)}" aria-pressed="${fav}" aria-label="Favoritar ${esc(nome)}">${fav ? '★' : '☆'}</button>`;
+let doRobo = new Set();
+const acompanhado = (chave) => doRobo.has(chave) ? !prefs.tirar.includes(chave) : chave in prefs.produtos;
+function caixaAcompanhar(chave, nome) {
+  return `<label class="acompanhar"><input type="checkbox" data-acompanhar="${esc(chave)}" ${acompanhado(chave) ? 'checked' : ''} aria-label="Acompanhar ${esc(nome)}"> Acompanhar</label>`;
 }
-function alternarFavorito(botao, dados) {
-  const chave = botao.dataset.produto, fav = !(chave in prefs.produtos);
-  if (fav) prefs.produtos[chave] = dados; else delete prefs.produtos[chave];
+function marcar(chave, dados) {
+  if (doRobo.has(chave)) prefs.tirar = prefs.tirar.includes(chave) ? prefs.tirar.filter((c) => c !== chave) : [...prefs.tirar, chave];
+  else if (chave in prefs.produtos) delete prefs.produtos[chave];
+  else prefs.produtos[chave] = dados;
+  salvar(); desenharEnvio();
+}
+// O que o robô já aplicou deixa de ser mudança pendente.
+function conferirPendentes() {
+  doRobo = new Set(banco.products.map(chaveDe));
+  for (const chave of Object.keys(prefs.produtos)) if (doRobo.has(chave)) delete prefs.produtos[chave];
+  prefs.tirar = prefs.tirar.filter((c) => doRobo.has(c));
   salvar();
-  botao.textContent = fav ? '★' : '☆';
-  botao.setAttribute('aria-pressed', fav);
 }
+// Endereço que abre o pedido já preenchido no GitHub. Ele não aceita endereço muito longo: o que não couber vai no próximo envio.
+function montarPedido(produtos, tirar, repositorio) {
+  const linhas = [...tirar.map((c) => `- ${c}`), ...Object.entries(produtos).map(([c, f]) => `+ ${f.slug || 'outros'} ${c}`)];
+  const endereco = (n) => `${repositorio}/issues/new?title=${encodeURIComponent('Acompanhar: mudar a lista')}&body=${encodeURIComponent(`Clique em Create para enviar. Não mude as linhas abaixo.\n\n${linhas.slice(0, n).join('\n')}`)}`;
+  let n = linhas.length;
+  while (n > 1 && endereco(n).length > 6000) n--;
+  return { url: endereco(n), vao: linhas.slice(0, n), total: linhas.length };
+}
+function desenharEnvio() {
+  const novos = Object.entries(prefs.produtos), { url, vao, total } = montarPedido(prefs.produtos, prefs.tirar, REPOSITORIO);
+  const enviado = total > 0 && vao.every((l) => prefs.enviado.includes(l));
+  $('envio').hidden = !total;
+  $('envio-texto').textContent = enviado ? 'Enviado? Os produtos aparecem em uns 5 minutos.'
+    : [novos.length && `${novos.length} para acompanhar`, prefs.tirar.length && `${prefs.tirar.length} para tirar`].filter(Boolean).join(' · ')
+      + (vao.length < total ? ` (vão ${vao.length} por vez)` : '');
+  $('envio-botao').href = url;
+  $('envio-botao').textContent = enviado ? 'Enviar de novo' : 'Enviar';
+  $('esperando').innerHTML = novos.length ? `<h2>Esperando o robô</h2>${novos.map(([chave, f]) => `<div class="card item simples">
+    <div><a class="nome" href="https://www.comprasparaguai.com.br${esc(chave)}" target="_blank" rel="noopener">${esc(f.nome)}</a></div>
+    <div class="valores"><div class="usd">${usd(f.preco)}</div>${caixaAcompanhar(chave, f.nome)}</div></div>`).join('')}` : '';
+}
+$('envio-botao').addEventListener('click', () => {
+  prefs.enviado = montarPedido(prefs.produtos, prefs.tirar, REPOSITORIO).vao;
+  salvar();
+  setTimeout(desenharEnvio, 500); // depois de o navegador abrir o link
+});
+$('esperando').addEventListener('change', (e) => marcar(e.target.dataset.acompanhar));
 
 // ---------- Filtros ----------
 // Com "Só dessa loja", o preço do card passa a ser o daquela loja.
@@ -76,7 +112,6 @@ function filtrados() {
     return (!categoria || p.category_id === categoria)
       && ofertas.length
       && (!prefs.ocultar || menor != null)
-      && (!prefs.soProdutos || chaveDe(p) in prefs.produtos)
       && (!prefs.soFavoritos || ofertas.some((o) => prefs.favoritas.includes(o.store_id) && (o.in_stock || !prefs.ocultar)))
       && termos.every((t) => texto.includes(t));
   }).sort(ordens[prefs.ordem] || ordens.preco);
@@ -141,8 +176,7 @@ function htmlCard({ p, menor, lojas }) {
       <div><div class="nome">${esc(p.name)}</div>
         <div class="meta"><span>${esc(nomeCategoria)}</span><span>${lojas} loja${lojas === 1 ? '' : 's'}</span>${selos}</div></div>
       <div class="valores"><div class="usd">${menor == null ? 'Indisponível' : usd(menor)}</div>
-        ${menor == null ? '' : `<div class="brl">${emReal(menor)}</div>`}${variacao(p)}</div>
-      ${botaoFavorito(chaveDe(p), p.name)}
+        ${menor == null ? '' : `<div class="brl">${emReal(menor)}</div>`}${variacao(p)}${caixaAcompanhar(chaveDe(p), p.name)}</div>
     </summary><div class="corpo"></div></details>`;
 }
 function htmlCorpo({ p, ofertas }) {
@@ -251,10 +285,7 @@ $('lista').addEventListener('click', async (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   const card = cardDe(b);
-  if (b.dataset.produto) {
-    const p = produtoDe(b);
-    alternarFavorito(b, { slug: '', nome: p.name, foto: p.image_url, preco: p.lowest_usd });
-  } else if (b.dataset.estrela) {
+  if (b.dataset.estrela) {
     const id = b.dataset.estrela;
     prefs.favoritas = prefs.favoritas.includes(id) ? prefs.favoritas.filter((x) => x !== id) : [...prefs.favoritas, id];
     salvar(); desenharLista();
@@ -273,6 +304,7 @@ $('lista').addEventListener('click', async (e) => {
   }
 });
 $('lista').addEventListener('change', (e) => {
+  if (e.target.matches('[data-acompanhar]')) return marcar(e.target.dataset.acompanhar);
   if (!e.target.matches('[data-alvo]')) return;
   const id = cardDe(e.target).dataset.id, v = numero(e.target.value);
   if (e.target.value.trim() && !v) return avisar('Digite um valor como 950 ou 950,50');
@@ -291,7 +323,7 @@ $('categorias').addEventListener('click', (e) => {
   desenharLista();
 });
 $('busca').addEventListener('input', () => banco && desenharLista());
-for (const [id, pref, campo] of [['loja', 'loja', 'value'], ['ordem', 'ordem', 'value'], ['so-produtos', 'soProdutos', 'checked'], ['so-favoritos', 'soFavoritos', 'checked'], ['ocultar', 'ocultar', 'checked']]) {
+for (const [id, pref, campo] of [['loja', 'loja', 'value'], ['ordem', 'ordem', 'value'], ['so-favoritos', 'soFavoritos', 'checked'], ['ocultar', 'ocultar', 'checked']]) {
   if (id !== 'loja') $(id)[campo] = prefs[pref];
   $(id).addEventListener('change', () => { prefs[pref] = $(id)[campo]; salvar(); if (banco) desenharLista(); });
 }
@@ -317,7 +349,9 @@ async function carregar() {
     const novo = await r.json();
     if (novo.meta.last_run_utc !== banco?.meta.last_run_utc) {
       banco = novo;
-      desenharFiltros(); desenharDolar(); desenharLista();
+      conferirPendentes();
+      desenharFiltros(); desenharDolar(); desenharLista(); desenharEnvio();
+      globalThis.desenharCatalogo?.(true); // as caixas "Acompanhar" dependem da lista do robô
     }
   } catch {
     if (!banco) {

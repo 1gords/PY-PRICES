@@ -81,16 +81,20 @@
             <option value="lojas">Mais lojas</option>
           </select>
         </label>
-        <label class="marcar"><input type="checkbox" id="so-produtos"> Só produtos favoritos</label>
         <label class="marcar"><input type="checkbox" id="so-favoritos"> Só lojas favoritas</label>
         <label class="marcar"><input type="checkbox" id="ocultar" checked> Ocultar indisponíveis</label>
       </div>
     </section>
+    <div id="esperando"></div>
     <p class="contagem" id="contagem" role="status"></p>
     <div id="lista"></div>
     </div>
     <p class="nota">Valores em R$ são só a conversão do dólar, sem imposto nem frete. Fonte: <a href="https://www.comprasparaguai.com.br" target="_blank" rel="noopener">Compras Paraguai</a>. Confirme o preço com a loja.</p>
   </main>
+  <div id="envio" hidden>
+    <span id="envio-texto" role="status"></span>
+    <a id="envio-botao" target="_blank" rel="noopener">Enviar</a>
+  </div>
   <div id="aviso" role="status"></div>
   <noscript>Esta página precisa de JavaScript ativado.</noscript>
   <script src="app.js"></script>

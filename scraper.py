@@ -128,7 +128,14 @@ def links_de_produto(sopa):
     return list(dict.fromkeys(a["href"] for a in achados if LINK_PRODUTO.match(a["href"])))
 
 
+def chave_de(alvo):
+    """O que identifica um item da lista de acompanhados."""
+    return alvo.get("product_url") or alvo.get("search_term") or alvo["category_url"]
+
+
 def achar_produtos(cliente, alvo):
+    if "product_url" in alvo:
+        return [alvo["product_url"]]
     if "category_url" in alvo:
         links = links_de_produto(baixar(cliente, alvo["category_url"]))[: alvo.get("limit", 5)]
     else:
@@ -186,6 +193,26 @@ def ler_ofertas(sopa, agora):
     return list(por_loja.values())
 
 
+def ler_anuncio(sopa, url, agora):
+    """Anúncio de uma loja só ("__123/"): preço e estoque vêm do bloco de dados da página."""
+    blocos = [json.loads(t.string or "null") for t in sopa.select('script[type="application/ld+json"]')]
+    dados = next((b["offers"] for b in blocos if isinstance(b, dict) and b.get("@type") == "Product" and "offers" in b), None)
+    loja = sopa.select_one('a[href^="/lojas/"]:not([href="/lojas/"])')
+    if not dados or not loja or dados.get("priceCurrency") != "USD":
+        raise ValueError("anúncio sem preço em dólar ou sem loja")
+    loja_id = loja["href"].split("/")[2]
+    preco = float(dados.get("price") or 0) or None
+    return [{
+        "store_id": loja_id,
+        "store_name": dados.get("seller", {}).get("name") or loja_id,
+        "price_usd": preco,
+        "in_stock": preco is not None and str(dados.get("availability", "")).endswith("/InStock"),
+        "prev_in_stock": None,
+        "offer_url": url,
+        "last_seen_utc": agora,
+    }]
+
+
 def ler_produto(sopa, url, agora):
     titulo = sopa.select_one("h1")
     if not titulo:
@@ -197,7 +224,7 @@ def ler_produto(sopa, url, agora):
         "source_url": url,
         "image_url": imagem["content"] if imagem else None,
         "history": ler_historico(sopa),
-        "offers": ler_ofertas(sopa, agora),
+        "offers": (ler_anuncio(sopa, url, agora) if "__" in url else ler_ofertas(sopa, agora)),
     }
 
 
@@ -372,7 +399,7 @@ def rodar(config, banco, cliente, agora):
         erros.append(f"Dólar: {resumo_erro(erro)}")
 
     for alvo in config["targets"]:
-        chave = alvo.get("search_term") or alvo["category_url"]
+        chave = chave_de(alvo)
         # Produto já escolhido numa rodada anterior continua o mesmo, para o histórico não misturar.
         urls = [p["source_url"] for p in antigos.values() if p["search_term"] == chave]
         try:
@@ -387,7 +414,7 @@ def rodar(config, banco, cliente, agora):
             antes = antigos.get(id_)
             try:
                 lido = ler_produto(baixar(cliente, url), url, agora)
-                if not any(o["in_stock"] for o in lido["offers"]) and antes and antes["offers"]:
+                if "__" not in url and not any(o["in_stock"] for o in lido["offers"]) and antes and antes["offers"]:
                     raise ValueError("nenhuma oferta válida agora; dados anteriores mantidos")
                 p = juntar(lido, antes, hoje, agora)
                 erros += [f"Alerta de {p['name']}: {f}" for f in alertar(p, antes, alvo.get("target_usd"), favoritas, hoje, agora)]
@@ -402,14 +429,14 @@ def rodar(config, banco, cliente, agora):
 
     # Se nada foi lido nesta rodada, um banco vazio nunca substitui o anterior.
     lista = list(produtos.values())
-    if not lista and antigos:
+    if not lista and antigos and config["targets"]:
         lista = [manter_antigo(p) for p in antigos.values()]
     leu_algo = any(not p["stale"] for p in lista)
     lojas = {o["store_id"]: o["store_name"] for p in lista for o in p["offers"]}
     return {
         "meta": {
             "last_run_utc": agora,
-            "status": "error" if not leu_algo else "partial" if erros else "ok",
+            "status": "error" if config["targets"] and not leu_algo else "partial" if erros else "ok",
             "errors": erros,
             "exchange_rate": dolar,
         },

@@ -1,0 +1,53 @@
+name: Mudar acompanhados
+
+# O botão "Enviar" do site abre um pedido (issue) já preenchido. Aqui ele vira mudança na lista.
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+concurrency:
+  group: mudar-acompanhados
+  cancel-in-progress: false
+
+jobs:
+  mudar:
+    # O repositório é público: qualquer pessoa abre pedidos, mas só os do dono valem.
+    if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Acompanhar')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # salvar o targets.json
+      issues: write # responder e fechar o pedido
+      actions: write # chamar a leitura
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Mudar a lista
+        env:
+          PEDIDO: ${{ github.event.issue.body }} # vai por variável: nunca é executado como comando
+        run: python acompanhar.py | tee "$RUNNER_TEMP/resposta.txt"
+        shell: bash
+      - name: Salvar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/targets.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Muda a lista de acompanhados"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Ler os preços e fechar o pedido
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMERO: ${{ github.event.issue.number }}
+        run: |
+          gh workflow run scraper.yml --ref main
+          gh issue close "$NUMERO" --comment "$(cat "$RUNNER_TEMP/resposta.txt")"

@@ -7,7 +7,7 @@ Os preços vêm do [Compras Paraguai](https://www.comprasparaguai.com.br). O Git
 
 ## As duas abas
 - **Catálogo:** todos os produtos das categorias escolhidas (perfumes, celulares, TVs, tablets, periféricos, peças de PC, roupas, tênis e acessórios). Lido 1 vez por dia; a leitura completa leva entre 1 e 5 horas, porque o robô respeita o limite de velocidade do site. Se parar no meio, continua de onde estava. Mostra o **menor preço** de cada produto; para ver todas as lojas, clique no nome.
-- **Acompanhados:** poucos produtos escolhidos por você, com todas as lojas, gráfico e avisos. Lidos a cada 6 horas.
+- **Acompanhados:** os produtos escolhidos por você, com todas as lojas, gráfico e avisos. Lidos a cada 6 horas.
 
 ## Usar no PC
 - **Ligar:** dois cliques em `abrir.bat`. Ele abre a tela (http://127.0.0.1:5010) e lê os acompanhados a cada 6 horas e o catálogo 1 vez por dia, enquanto a janela preta estiver aberta. Se ficou desligado por mais de 6 horas, lê assim que ligar.
@@ -22,7 +22,19 @@ Instalar do zero em outro PC: `python -m venv .venv` e depois `.venv\Scripts\pyt
 Edite `config/catalogo.json`. Cada categoria é `"endereço": "nome na tela"`. O endereço é o que vem depois de comprasparaguai.com.br na página da categoria (`/drone/` → `"drone"`).
 
 ## Escolher os produtos acompanhados
+1. No site, marque **Acompanhar** nos produtos que quiser. Desmarque para tirar.
+2. Toque em **Enviar**, na barra de baixo. O GitHub abre um pedido já preenchido.
+3. Toque em **Create**. Em uns 5 minutos os produtos aparecem na aba Acompanhados.
+
+- É preciso estar conectado no GitHub com a conta dona do repositório. Pedidos de outras pessoas são ignorados.
+- A lista é uma só, para todos os aparelhos. O que foi marcado e ainda não foi enviado fica só naquele navegador.
+- Tirar um produto apaga o histórico dele. O limite é de 200 itens.
+- Quem faz a mudança é o `acompanhar.py`; a resposta aparece no próprio pedido, na aba Issues.
+
+### Direto no arquivo (para pôr preço-alvo)
 Edite `config/targets.json`. Cada item de `targets` é uma destas formas:
+
+- **Por endereço:** `{ "category_id": "tvs", "product_url": "https://www.comprasparaguai.com.br/...", "target_usd": 300 }` (é o que o site cria)
 
 - **Por busca:** `{ "category_id": "celulares", "search_term": "iphone 17 pro 256gb", "target_usd": 1000 }`
 - **Por categoria do site:** `{ "category_id": "drones", "category_url": "https://www.comprasparaguai.com.br/drone/", "limit": 3 }`
@@ -30,18 +42,16 @@ Edite `config/targets.json`. Cada item de `targets` é uma destas formas:
 Regras importantes:
 - Todas as palavras da busca precisam estar no endereço do produto. Escreva como o site escreve e **confira o nome que apareceu na tela**: "redmi note 15 pro" pode trazer o "Pro Plus".
 - O produto escolhido na primeira leitura fica fixo, para o histórico não misturar modelos. Para trocar, mude o texto da busca.
-- Tirar um item da lista apaga o histórico dele na próxima leitura.
 - `target_usd` (opcional) é o preço que dispara aviso. `category_id` precisa existir em `categories`.
 - `favorite_stores` (opcional): códigos de lojas, por exemplo `["cellshop", "nissei"]`. Com isso preenchido, "voltou ao estoque" só avisa dessas lojas. O código é o fim do endereço da loja no site (`/lojas/cellshop/`).
 
-As estrelas e o "Meu alvo" da tela ficam só no seu navegador. O robô que manda avisos **não enxerga** esses dois; ele usa o `targets.json`.
+As estrelas das lojas e o "Meu alvo" da tela ficam só no seu navegador. O robô que manda avisos **não enxerga** esses dois; ele usa o `targets.json`.
 
 ## Como roda na nuvem
 Já está publicado em https://github.com/1gords/PY-PRICES, em repositório **público** (é o que deixa tudo grátis). Qualquer pessoa pode ver o código, a lista de produtos e os preços-alvo, então nunca escreva senha, chave ou dado pessoal nos arquivos.
 
 - **Acompanhar:** aba [Actions](https://github.com/1gords/PY-PRICES/actions). "Acompanhados" e "Catálogo" rodam sozinhos; o GitHub pode atrasar um pouco os horários.
 - **Ler agora:** Actions → Acompanhados (ou Catálogo) → **Run workflow**.
-- **Mudar a lista de produtos:** abra `config/targets.json` no site do GitHub, clique no lápis, edite e salve (**Commit changes**). A leitura começa sozinha.
 - **Editar no PC:** rode `git pull` antes, porque o robô também salva no repositório. Depois de editar, envie com `git push`.
 - **O ramo principal precisa ser o `main`:** os horários automáticos só funcionam no ramo principal.
 
@@ -63,6 +73,7 @@ Avisa quando: o preço chega no `target_usd`, bate o menor valor em 30 dias, ou 
 |---|---|
 | `scraper.py` | O robô que lê o site, compara com a leitura anterior e avisa |
 | `catalogo.py` | O robô que lê as categorias inteiras |
+| `acompanhar.py` | Muda a lista de acompanhados com o pedido enviado pelo site |
 | `test_scraper.py`, `test_catalogo.py` | Testes dos robôs, sem internet |
 | `config/catalogo.json` | Categorias do catálogo |
 | `config/targets.json` | Sua lista de produtos acompanhados |
@@ -70,7 +81,7 @@ Avisa quando: o preço chega no `target_usd`, bate o menor valor em 30 dias, ou 
 | `public/index.html`, `style.css`, `app.js`, `catalogo.js` | A tela |
 | `test_tela.js` | Testes das contas da tela |
 | `buscar_catalogo.sh`, `salvar_catalogo.sh` | Trazem e enviam o catálogo do ramo `dados` do GitHub |
-| `.github/workflows/` | Os despertadores do GitHub: `scraper.yml` (acompanhados), `catalogo.yml` (catálogo) e `publicar.yml` (atualiza o site) |
+| `.github/workflows/` | Os despertadores do GitHub: `scraper.yml` (acompanhados), `catalogo.yml` (catálogo), `acompanhar.yml` (muda a lista quando você envia) e `publicar.yml` (atualiza o site) |
 | `local.py` | Roda tudo no PC: tela + leitura a cada 6 horas |
 | `abrir.bat` | Atalho que liga o `local.py` e abre a tela |
 
@@ -80,7 +91,7 @@ Avisa quando: o preço chega no `target_usd`, bate o menor valor em 30 dias, ou 
 - Nos campos de preço, `1.200` é mil e duzentos. Em "Meu dólar", `5.659` é cinco reais e sessenta e seis centavos.
 - Se um aviso falhar no envio, ele vai na rodada seguinte.
 - O dólar vem da AwesomeAPI. Se ela falhar, vem do Banco Central, que só tem o comercial; o turismo fica com o último valor e a data ao lado.
-- **Favoritos:** toque na ☆ de qualquer produto, nas duas abas. No Catálogo, o grupo "★ Favoritos" junta todos. Eles ficam só naquele navegador: o celular e o PC têm listas separadas, e limpar os dados do navegador apaga a lista.
+- Muitos produtos do catálogo são anúncio de uma loja só. Eles também podem ser acompanhados, mas mostram só aquela loja e o histórico começa do zero.
 - O catálogo não manda avisos e não tem gráfico: guarda o preço antes da última mudança e o menor já visto.
 - No catálogo, preços muito baixos podem ser erro de cadastro do site; não há filtro para eles ali.
 - Mostra **uma oferta por loja**: a mais barata.

@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import httpx
 
+import acompanhar
 import scraper as s
 
 D1, D2 = "2026-01-10T12:00:00+00:00", "2026-01-11T12:00:00+00:00"
@@ -130,6 +131,38 @@ class Testes(unittest.TestCase):
         with httpx.Client(transport=httpx.MockTransport(site)) as cliente:
             self.assertEqual(s.ler_dolar(cliente, antes, D2), {"commercial_brl": 5.6635, "tourism_brl": 6, "updated_at": D2, "tourism_updated_at": D1})
             self.assertIsNone(s.ler_dolar(cliente, None, D2)["tourism_brl"])
+
+    def test_anuncio_de_uma_loja(self):
+        def html(estoque):
+            return ('<h1>Boné</h1><a href="/lojas/">Lojas</a><a href="/lojas/loja-a/">ver</a><script type="application/ld+json">'
+                    '{"@type":"Product","offers":{"priceCurrency":"USD","price":"12.5","availability":"https://schema.org/%s",'
+                    '"seller":{"name":"Loja A"}}}</script>' % estoque)
+        url = s.SITE + "/bone__77/"
+        config = {"categories": [], "targets": [{"category_id": "c", "product_url": url}]}
+        with patch.dict(CONFIG, config):
+            um = self.rodada(html("InStock"))
+            dois = self.rodada(html("OutOfStock"), um, D2)
+        o = um["products"][0]["offers"][0]
+        self.assertEqual((o["store_id"], o["store_name"], o["price_usd"], o["in_stock"]), ("loja-a", "Loja A", 12.5, True))
+        self.assertEqual((dois["products"][0]["lowest_usd"], dois["products"][0]["stale"]), (None, False))
+
+    def test_lista_vazia_de_proposito(self):
+        um = self.rodada(pagina(oferta("a", "US$ 100,00")))
+        with patch.dict(CONFIG, {"targets": []}):
+            dois = self.rodada("", um, D2)
+        self.assertEqual((dois["products"], dois["meta"]["status"]), ([], "ok"))
+
+    def test_mudar_acompanhados(self):
+        config = {"categories": [{"id": "c", "name": "C"}], "targets": [
+            {"category_id": "c", "search_term": "fone x", "target_usd": 90}, {"category_id": "c", "category_url": "u", "limit": 2}]}
+        produtos = [{"source_url": s.SITE + l, "search_term": t} for l, t in (("/fone-x_1/", "fone x"), ("/d_2/", "u"), ("/d_3/", "u"))]
+        pedido = ("texto\n+ hd-ssd /ssd__9/\n+ hd-ssd /ssd__9/\n+ tv /fone-x_1/\n- /d_2/\n- /nao-tem_8/\n"
+                  "+ tv https://outro.site/x_1/\n+ tv /a_1/ $(rm)\n")
+        self.assertEqual(acompanhar.aplicar(config, produtos, {"Peças de PC": {"hd-ssd": "HD"}}, pedido), (1, 1, 0))
+        self.assertEqual(config["targets"], [
+            {"category_id": "c", "search_term": "fone x", "target_usd": 90}, {"category_id": "c", "product_url": s.SITE + "/d_3/"},
+            {"category_id": "pecas-de-pc", "product_url": s.SITE + "/ssd__9/"}])
+        self.assertEqual(config["categories"][-1], {"id": "pecas-de-pc", "name": "Peças de PC", "slug": "pecas-de-pc"})
 
     def test_dia_de_brasilia(self):
         b = self.rodada(pagina(oferta("a", "US$ 100,00")), agora="2026-01-11T02:00:00+00:00")

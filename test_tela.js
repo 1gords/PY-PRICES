@@ -20,10 +20,10 @@ assert.strictEqual(mudanca({ preco: 80, anterior: 100, mudou_em: '2026-01-15' },
 assert.strictEqual(mudanca({ preco: 80, anterior: 100, mudou_em: '2026-01-02' }, agora), 0);
 assert.strictEqual(mudanca({ preco: 80, anterior: null, mudou_em: null }, agora), 0);
 
-const juntar = pegar('catalogo.js', 'itensFavoritos');
-const favs = { '/a_1/': { slug: 'tv', nome: 'A', preco: 10 }, '/b_2/': { slug: '', nome: 'B', preco: 20 }, '/c_3/': { slug: 'tv', nome: 'C', preco: 30 } };
-const noCatalogo = [{ link: '/a_1/', slug: 'tv', preco: 9 }, { link: '/a_1/', slug: 'monitor', preco: 9 }, { link: '/x_9/', slug: 'tv', preco: 1 }];
-const juntos = juntar(favs, noCatalogo, { '/b_2/': 18 });
-assert.deepStrictEqual(juntos.map((i) => [i.link, i.preco]), [['/a_1/', 9], ['/b_2/', 18], ['/c_3/', 30]]);
-assert.match(juntos[2].loja, /quando você favoritou/);
+const pedido = pegar('app.js', 'montarPedido');
+const um = pedido({ '/ssd__9/': { slug: 'hd-ssd' }, '/x_1/': { slug: '' } }, ['/d_2/'], 'https://site');
+assert.deepStrictEqual(um.vao, ['- /d_2/', '+ hd-ssd /ssd__9/', '+ outros /x_1/']);
+assert.ok(new URL(um.url).searchParams.get('body').endsWith('\n\n' + um.vao.join('\n')));
+const muitos = pedido(Object.fromEntries(Array.from({ length: 300 }, (_, n) => [`/produto-de-nome-comprido_${n}/`, { slug: 'tv' }])), [], 'https://site');
+assert.ok(muitos.url.length <= 6000 && muitos.vao.length > 20 && muitos.total === 300);
 console.log('tela ok');
