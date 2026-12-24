@@ -5,7 +5,7 @@ const HORAS_ATRASADO = 13; // a rodada é a cada 6 h; duas falhas seguidas já v
 
 // Preferências guardadas só neste navegador (localStorage).
 const prefs = {
-  favoritas: [], alvos: {}, loja: '', dolarTipo: 'commercial_brl', dolarManual: null,
+  favoritas: [], produtos: {}, soProdutos: false, alvos: {}, loja: '', dolarTipo: 'commercial_brl', dolarManual: null,
   soFavoritos: false, ocultar: true, ordem: 'preco', graficoEmReal: false,
 };
 try { Object.assign(prefs, JSON.parse(localStorage.getItem(CHAVE))); } catch { /* sem dados salvos ou bloqueado */ }
@@ -40,6 +40,21 @@ function avisar(texto) {
   relogioAviso = setTimeout(() => { $('aviso').textContent = ''; }, 2500);
 }
 
+// ---------- Produtos favoritos ----------
+// A chave é o endereço do produto no site, igual nas duas abas. Guarda o básico para mostrar mesmo se ele sair do catálogo.
+const chaveDe = (p) => new URL(p.source_url).pathname;
+function botaoFavorito(chave, nome) {
+  const fav = chave in prefs.produtos;
+  return `<button type="button" class="estrela favorito" data-produto="${esc(chave)}" aria-pressed="${fav}" aria-label="Favoritar ${esc(nome)}">${fav ? '★' : '☆'}</button>`;
+}
+function alternarFavorito(botao, dados) {
+  const chave = botao.dataset.produto, fav = !(chave in prefs.produtos);
+  if (fav) prefs.produtos[chave] = dados; else delete prefs.produtos[chave];
+  salvar();
+  botao.textContent = fav ? '★' : '☆';
+  botao.setAttribute('aria-pressed', fav);
+}
+
 // ---------- Filtros ----------
 // Com "Só dessa loja", o preço do card passa a ser o daquela loja.
 function visao(p) {
@@ -61,6 +76,7 @@ function filtrados() {
     return (!categoria || p.category_id === categoria)
       && ofertas.length
       && (!prefs.ocultar || menor != null)
+      && (!prefs.soProdutos || chaveDe(p) in prefs.produtos)
       && (!prefs.soFavoritos || ofertas.some((o) => prefs.favoritas.includes(o.store_id) && (o.in_stock || !prefs.ocultar)))
       && termos.every((t) => texto.includes(t));
   }).sort(ordens[prefs.ordem] || ordens.preco);
@@ -126,6 +142,7 @@ function htmlCard({ p, menor, lojas }) {
         <div class="meta"><span>${esc(nomeCategoria)}</span><span>${lojas} loja${lojas === 1 ? '' : 's'}</span>${selos}</div></div>
       <div class="valores"><div class="usd">${menor == null ? 'Indisponível' : usd(menor)}</div>
         ${menor == null ? '' : `<div class="brl">${emReal(menor)}</div>`}${variacao(p)}</div>
+      ${botaoFavorito(chaveDe(p), p.name)}
     </summary><div class="corpo"></div></details>`;
 }
 function htmlCorpo({ p, ofertas }) {
@@ -234,7 +251,10 @@ $('lista').addEventListener('click', async (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   const card = cardDe(b);
-  if (b.dataset.estrela) {
+  if (b.dataset.produto) {
+    const p = produtoDe(b);
+    alternarFavorito(b, { slug: '', nome: p.name, foto: p.image_url, preco: p.lowest_usd });
+  } else if (b.dataset.estrela) {
     const id = b.dataset.estrela;
     prefs.favoritas = prefs.favoritas.includes(id) ? prefs.favoritas.filter((x) => x !== id) : [...prefs.favoritas, id];
     salvar(); desenharLista();
@@ -271,7 +291,7 @@ $('categorias').addEventListener('click', (e) => {
   desenharLista();
 });
 $('busca').addEventListener('input', () => banco && desenharLista());
-for (const [id, pref, campo] of [['loja', 'loja', 'value'], ['ordem', 'ordem', 'value'], ['so-favoritos', 'soFavoritos', 'checked'], ['ocultar', 'ocultar', 'checked']]) {
+for (const [id, pref, campo] of [['loja', 'loja', 'value'], ['ordem', 'ordem', 'value'], ['so-produtos', 'soProdutos', 'checked'], ['so-favoritos', 'soFavoritos', 'checked'], ['ocultar', 'ocultar', 'checked']]) {
   if (id !== 'loja') $(id)[campo] = prefs[pref];
   $(id).addEventListener('change', () => { prefs[pref] = $(id)[campo]; salvar(); if (banco) desenharLista(); });
 }

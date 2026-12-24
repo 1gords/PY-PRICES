@@ -80,6 +80,7 @@ Avisa quando: o preço chega no `target_usd`, bate o menor valor em 30 dias, ou 
 - Nos campos de preço, `1.200` é mil e duzentos. Em "Meu dólar", `5.659` é cinco reais e sessenta e seis centavos.
 - Se um aviso falhar no envio, ele vai na rodada seguinte.
 - O dólar vem da AwesomeAPI. Se ela falhar, vem do Banco Central, que só tem o comercial; o turismo fica com o último valor e a data ao lado.
+- **Favoritos:** toque na ☆ de qualquer produto, nas duas abas. No Catálogo, o grupo "★ Favoritos" junta todos. Eles ficam só naquele navegador: o celular e o PC têm listas separadas, e limpar os dados do navegador apaga a lista.
 - O catálogo não manda avisos e não tem gráfico: guarda o preço antes da última mudança e o menor já visto.
 - No catálogo, preços muito baixos podem ser erro de cadastro do site; não há filtro para eles ali.
 - Mostra **uma oferta por loja**: a mais barata.

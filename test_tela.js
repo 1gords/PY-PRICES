@@ -19,4 +19,11 @@ const agora = Date.parse('2026-01-20T12:00:00Z');
 assert.strictEqual(mudanca({ preco: 80, anterior: 100, mudou_em: '2026-01-15' }, agora), -20);
 assert.strictEqual(mudanca({ preco: 80, anterior: 100, mudou_em: '2026-01-02' }, agora), 0);
 assert.strictEqual(mudanca({ preco: 80, anterior: null, mudou_em: null }, agora), 0);
+
+const juntar = pegar('catalogo.js', 'itensFavoritos');
+const favs = { '/a_1/': { slug: 'tv', nome: 'A', preco: 10 }, '/b_2/': { slug: '', nome: 'B', preco: 20 }, '/c_3/': { slug: 'tv', nome: 'C', preco: 30 } };
+const noCatalogo = [{ link: '/a_1/', slug: 'tv', preco: 9 }, { link: '/a_1/', slug: 'monitor', preco: 9 }, { link: '/x_9/', slug: 'tv', preco: 1 }];
+const juntos = juntar(favs, noCatalogo, { '/b_2/': 18 });
+assert.deepStrictEqual(juntos.map((i) => [i.link, i.preco]), [['/a_1/', 9], ['/b_2/', 18], ['/c_3/', 30]]);
+assert.match(juntos[2].loja, /quando você favoritou/);
 console.log('tela ok');
