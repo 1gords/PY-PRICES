@@ -20,6 +20,12 @@ jobs:
         with:
           ref: main # a versão de agora, não a de quando a leitura começou
       - run: bash buscar_catalogo.sh --exclude='*.parcial.json' # rascunhos do robô não vão para o site
+      - name: Pôr a versão nos arquivos da tela
+        # Sem isto, o navegador pode misturar um arquivo antigo guardado com um novo, e a tela quebra.
+        run: |
+          v=$(cat public/*.js public/*.css | sha256sum | cut -c1-8)
+          sed -i -E "s/(app\.js|catalogo\.js|style\.css)\"/\1?v=$v\"/" public/index.html
+          test "$(grep -c "?v=$v" public/index.html)" = 3
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
