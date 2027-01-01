@@ -440,6 +440,8 @@ $('menu-produtos').addEventListener('click', (e) => {
   desenharFiltros(); irPara('acompanhados');
 });
 desenharMenu();
+// O título grande passa para a barra quando some atrás dela.
+new IntersectionObserver(([t]) => document.body.classList.toggle('rolou', !t.isIntersecting), { rootMargin: '-72px 0px 0px' }).observe($('titulo'));
 
 $('doca').open = prefs.filtrosAbertos ?? matchMedia('(min-width: 900px) and (min-height: 760px)').matches;
 $('doca').querySelector('summary').addEventListener('click', () => { prefs.filtrosAbertos = !$('doca').open; salvar(); });

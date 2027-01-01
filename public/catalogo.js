@@ -100,6 +100,8 @@ async function carregarCatalogo() {
   const total = Object.values(categorias).reduce((s, c) => s + c.itens, 0);
   $('cat-situacao').textContent = `${milhar(total)} ofertas · ${prontas.length} de ${slugs.length} categorias lidas`
     + (erros.length ? ` · ⚠ com erro: ${erros.map((s) => `${s} (${categorias[s].erro})`).join('; ')}` : '');
+  const lojas = Object.keys(catalogo.indice.lojas || {}).length;
+  if (lojas) $('banner-texto').textContent = `${milhar(total)} ofertas de ${milhar(lojas)} lojas do outro lado da ponte.`;
   aprenderLojas(catalogo.indice.lojas || {});
   await abrirGrupo(catalogo.grupo || Object.keys(grupos)[0], Boolean(catalogo.grupo));
 }

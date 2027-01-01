@@ -14,13 +14,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="renda" aria-hidden="true"><img src="icones/nanduti.svg" alt=""><img src="icones/nanduti.svg" alt=""></div>
   <header class="topo vidro">
     <button type="button" class="menu-botao" id="menu-botao" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
     <details class="saude" id="saude">
       <summary id="saude-resumo">Carregando…</summary>
       <div class="painel" id="saude-detalhe"></div>
     </details>
-    <h1>Preços do Paraguai</h1>
+    <span class="titulo-barra" aria-hidden="true">Preços do Paraguai</span>
     <details class="dolar" id="dolar">
       <summary><span class="rotulo">Dólar</span> <span class="numero" id="dolar-resumo">—</span></summary>
       <div class="painel">
@@ -48,6 +49,10 @@
   <div class="veu" id="veu"></div>
 
   <main id="conteudo">
+    <div class="banner">
+      <h1 id="titulo">Preços do Paraguai</h1>
+      <p id="banner-texto">Ofertas das lojas do outro lado da ponte.</p>
+    </div>
     <div id="aba-catalogo" hidden>
       <div class="cabeca">
         <h2>Catálogo</h2>
