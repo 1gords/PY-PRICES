@@ -136,15 +136,16 @@ class Testes(unittest.TestCase):
         self.assertEqual((dois["price_usd"], dois["delta_usd"]), (100, None))
 
     def test_foto_com_problema_nao_derruba(self):
-        lido = {"image_url": None, "offers": [{"image_url": u} for u in ("https://f/boa", "https://f/ruim", "https://f/cai", "http://[quebrado")]}
+        lido = {"image_url": None, "offers": [{"image_url": u} for u in ("https://f/boa", "https://f/ruim", "https://f/cai", "https://[quebrado", "/static/images/sem-imagem.png")]}
 
         def fotos(pedido):
             if "cai" in pedido.url.path:
                 raise httpx.ConnectError("x")
             return httpx.Response(200 if "boa" in pedido.url.path else 403)
-        with httpx.Client(transport=httpx.MockTransport(fotos)) as cliente:
+        # Com cookie guardado (o site manda um), endereço incompleto dá ValueError em vez de erro do httpx.
+        with httpx.Client(transport=httpx.MockTransport(fotos), cookies={"a": "1"}) as cliente:
             s.conferir_imagens(cliente, lido, None)
-        self.assertEqual([i["image_status"] for i in (lido, *lido["offers"])], ["fallback", "ok", "fallback", "fallback", "fallback"])
+        self.assertEqual([i["image_status"] for i in (lido, *lido["offers"])], ["fallback", "ok", "fallback", "fallback", "fallback", "fallback"])
 
     def test_gravar_espera_o_windows_soltar_o_arquivo(self):
         with tempfile.TemporaryDirectory() as pasta, patch.object(s.time, "sleep"):

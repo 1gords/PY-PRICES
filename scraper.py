@@ -239,7 +239,7 @@ def conferir_imagens(cliente, lido, antes):
         if url and not boa:
             try:
                 boa = cliente.head(url, timeout=10).is_success
-            except (httpx.HTTPError, httpx.InvalidURL):
+            except (httpx.HTTPError, httpx.InvalidURL, ValueError):
                 pass  # foto com problema nunca derruba o produto
         item["image_status"] = "ok" if boa else "fallback"
 
