@@ -11,6 +11,11 @@ Os preços vêm do [Compras Paraguai](https://www.comprasparaguai.com.br). O Git
 
 O link de cada oferta abre o anúncio daquela loja no Compras Paraguai, que tem o botão "Ver no site da loja". **Copiar** leva nome, loja, preço e esse link.
 
+## Marcas
+O menu **Marca** mostra só as marcas que existem no grupo ou na categoria aberta, com a quantidade de ofertas. Funciona nas duas abas.
+
+O site não informa a marca de cada anúncio, então ela é achada pelo **nome do produto**. Anúncio sem marca conhecida no nome fica em **Marca não identificada**. Para acrescentar uma marca, edite a lista em `public/marcas.js`.
+
 ## Lojas confiáveis
 - Toque na ☆ ao lado do nome da loja, ou no botão **Lojas confiáveis**, que mostra a lista com busca.
 - As ofertas delas ganham o selo **Loja confiável**. **Filtrar por loja** e **Apenas lojas confiáveis** valem nas duas abas.
@@ -90,6 +95,7 @@ Só avisa de item acompanhado, e só quando o menor preço **cai** em relação 
 | `config/targets.json` | Sua lista de produtos acompanhados |
 | `public/data/` | Os preços guardados (escrito pelos robôs; não editar) |
 | `public/index.html`, `style.css`, `app.js`, `catalogo.js` | A tela |
+| `public/marcas.js` | Lista de marcas e a função que acha a marca pelo nome |
 | `test_tela.js` | Testes das contas da tela |
 | `buscar_catalogo.sh`, `salvar_catalogo.sh` | Trazem e enviam o catálogo do ramo `dados` do GitHub |
 | `.github/workflows/` | Os despertadores do GitHub: `scraper.yml` (acompanhados), `catalogo.yml` (catálogo), `acompanhar.yml` (muda a lista quando você envia) e `publicar.yml` (atualiza o site) |

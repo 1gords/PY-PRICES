@@ -25,6 +25,7 @@ h1 { margin: 0; font-size: 18px; }
 .dolar { display: flex; max-width: 100%; align-items: center; gap: 8px; font-size: 14px; color: var(--fraco); }
 .dolar select, .dolar input { color: var(--texto); }
 .dolar select { min-width: 0; }
+#marca, #cat-marca { width: 200px; }
 .dolar input { width: 76px; }
 .dolar label { white-space: nowrap; }
 .backup { display: flex; gap: 8px; }

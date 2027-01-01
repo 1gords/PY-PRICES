@@ -26,4 +26,11 @@ assert.deepStrictEqual(um.vao, ['- /d_2/', '= 950.5 /e_3/', '= 0 /f_4/', '+ hd-s
 assert.ok(new URL(um.url).searchParams.get('body').endsWith('\n\n' + um.vao.join('\n')));
 const muitos = pedido({ tirar: [], alvos: {}, produtos: Object.fromEntries(Array.from({ length: 300 }, (_, n) => [`/produto-de-nome-comprido_${n}/`, { slug: 'tv' }])) }, 'https://site');
 assert.ok(muitos.url.length <= 6000 && muitos.vao.length > 20 && muitos.total === 300);
+
+const marcaDe = new Function('semAcento', `${fs.readFileSync(`${__dirname}/public/marcas.js`, 'utf8')}; return marcaDe;`)((t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase());
+for (const [nome, marca] of [
+  ['Tênis Nike Air Max', 'Nike'], ["Pijama Carter's 2R517110", "Carter's"], ['Calca Carter s 9M', "Carter's"], ['Perfume Maison Alhambra Salvo 100ML', 'Maison Alhambra'],
+  ['Camiseta Polo Lacoste Masculina', 'Lacoste'], ['U.s Polo Cartera Assn Navy', 'U.S. Polo Assn'], ['Boss Camisa Slim', 'Hugo Boss'], ['Celular Redmi Note 15 Red', 'Xiaomi'],
+  ['Short Pull&Bear XS', 'Pull&Bear'], ['Perfume Brand Collection 123 Versace Eros', 'Brand Collection'], ['Camiseta Classic Red XS', ''], ['Hub USB-C 4 Portas', ''], ['', ''],
+]) assert.strictEqual(marcaDe(nome), marca, nome);
 console.log('tela ok');

@@ -138,7 +138,7 @@ function ofertasDe(p) {
   return p.offers.map((o) => ({
     p, url: o.offer_url, chave: chaveDe(p), nome: o.product_name || p.name, categoria: nomeCategoria(p.category_id),
     lojaId: o.store_id, loja: o.store_name, preco: o.price_usd, anterior: o.previous_price_usd, mudou_em: o.changed_on,
-    estoque: o.in_stock, voltou: o.in_stock && o.prev_in_stock === false, foto: o.image_status === 'fallback' ? '' : o.image_url,
+    marca: marcaDe(o.product_name || p.name), estoque: o.in_stock, voltou: o.in_stock && o.prev_in_stock === false, foto: o.image_status === 'fallback' ? '' : o.image_url,
   }));
 }
 const nomeCategoria = (id) => banco.categories.find((c) => c.id === id)?.name;
@@ -154,9 +154,11 @@ function filtradas() {
     variacao: (a, b) => Math.abs(mudancaRecente(b) && b.preco - b.anterior) - Math.abs(mudancaRecente(a) && a.preco - a.anterior),
     loja: (a, b) => a.loja.localeCompare(b.loja, 'pt-BR'),
   };
-  return banco.products.filter((p) => !categoria || p.category_id === categoria).flatMap(ofertasDe).filter((o) => {
+  const daCategoria = banco.products.filter((p) => !categoria || p.category_id === categoria).flatMap(ofertasDe);
+  desenharMarcas($('marca'), daCategoria);
+  return daCategoria.filter((o) => {
     const texto = semAcento(`${o.p.name} ${o.nome} ${o.loja}`);
-    return lojaPassa(o.lojaId) && (!prefs.ocultar || o.estoque) && termos.every((t) => texto.includes(t));
+    return lojaPassa(o.lojaId) && marcaPassa(o.marca, $('marca').value) && (!prefs.ocultar || o.estoque) && termos.every((t) => texto.includes(t));
   }).sort(ordens.preco).sort(ordens[prefs.ordem]);
 }
 
@@ -373,6 +375,7 @@ $('categorias').addEventListener('click', (e) => {
   mostrar = POR_VEZ;
   desenharLista();
 });
+$('marca').addEventListener('change', () => { mostrar = POR_VEZ; desenharLista(); });
 $('busca').addEventListener('input', () => { mostrar = POR_VEZ; if (banco) desenharLista(); });
 if (!$('ordem').querySelector(`[value="${CSS.escape(prefs.ordem)}"]`)) prefs.ordem = 'preco'; // ordem que não existe mais
 desenharLojas();

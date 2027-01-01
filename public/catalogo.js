@@ -31,6 +31,7 @@ async function baixarCategoria(slug, nome) {
       } else { i.lojaId = i.loja; i.loja = nomesLojas[i.loja] || i.loja; }
       i.texto = semAcento(`${i.nome} ${i.loja} ${nome}`);
       i.queda = mudancaRecente(i);
+      i.marca = marcaDe(i.nome);
       return i;
     }));
     if (Object.keys(antigas).length) aprenderLojas(antigas);
@@ -53,6 +54,7 @@ async function abrirGrupo(grupo, manterQuantidade) {
     if (pedido !== catalogo.pedido) return;
     catalogo.itens = partes.flat();
     catalogo.falhou = false;
+    marcasDaCategoria();
     desenharCatalogo(manterQuantidade);
   } catch {
     if (pedido !== catalogo.pedido) return;
@@ -60,12 +62,13 @@ async function abrirGrupo(grupo, manterQuantidade) {
     $('cat-contagem').textContent = 'Não consegui carregar esta categoria. Vou tentar de novo em 1 minuto.';
   }
 }
+const marcasDaCategoria = () => desenharMarcas($('cat-marca'), catalogo.itens.filter((i) => !$('cat-categoria').value || i.slug === $('cat-categoria').value));
 function desenharCatalogo(manterQuantidade) {
   if (!catalogo.indice) return;
   if (!manterQuantidade) catalogo.mostrar = POR_VEZ;
   const termos = semAcento($('cat-busca').value).split(/\s+/).filter(Boolean);
   const [min, max] = [numero($('cat-min').value) ?? 0, numero($('cat-max').value) ?? Infinity];
-  const slug = $('cat-categoria').value, baixou = $('cat-baixou').checked;
+  const slug = $('cat-categoria').value, baixou = $('cat-baixou').checked, marca = $('cat-marca').value;
   const ordens = {
     menor: (a, b) => a.preco - b.preco,
     maior: (a, b) => b.preco - a.preco,
@@ -73,7 +76,7 @@ function desenharCatalogo(manterQuantidade) {
     nome: (a, b) => a.nome < b.nome ? -1 : a.nome > b.nome ? 1 : a.preco - b.preco,
   };
   const lista = catalogo.itens.filter((i) => (!slug || i.slug === slug) && i.preco >= min && i.preco <= max
-    && (!baixou || i.queda < 0) && lojaPassa(i.lojaId) && termos.every((t) => i.texto.includes(t))).sort(ordens[$('cat-ordem').value]);
+    && (!baixou || i.queda < 0) && lojaPassa(i.lojaId) && marcaPassa(i.marca, marca) && termos.every((t) => i.texto.includes(t))).sort(ordens[$('cat-ordem').value]);
   $('cat-contagem').textContent = `${milhar(lista.length)} oferta${lista.length === 1 ? '' : 's'}`;
   $('cat-lista').innerHTML = lista.slice(0, catalogo.mostrar).map(htmlOferta).join('')
     || `<p class="vazio">${catalogo.itens.length ? nadaEncontrado() : 'Esta parte do catálogo ainda não foi lida.'}</p>`;
@@ -128,7 +131,8 @@ let esperaDigitar;
 for (const id of ['cat-busca', 'cat-min', 'cat-max']) {
   $(id).addEventListener('input', () => { clearTimeout(esperaDigitar); esperaDigitar = setTimeout(() => desenharCatalogo(), 200); });
 }
-for (const id of ['cat-categoria', 'cat-ordem', 'cat-baixou']) $(id).addEventListener('change', () => desenharCatalogo());
+$('cat-categoria').addEventListener('change', marcasDaCategoria); // antes de redesenhar a lista
+for (const id of ['cat-categoria', 'cat-marca', 'cat-ordem', 'cat-baixou']) $(id).addEventListener('change', () => desenharCatalogo());
 $('cat-mais').addEventListener('click', () => { catalogo.mostrar += POR_VEZ; desenharCatalogo(true); });
 $('dolar-tipo').addEventListener('change', () => desenharCatalogo(true));
 $('dolar-manual').addEventListener('input', () => desenharCatalogo(true));
