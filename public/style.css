@@ -26,6 +26,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background:
 .fundo i:nth-child(1) { top: calc(50vh - 25vmax); left: calc(50vw - 25vmax); width: 50vmax; height: 50vmax; background: radial-gradient(closest-side, rgb(160 214 230 / .26), transparent); }
 .fundo i:nth-child(2) { top: -25vmax; left: -15vmax; }
 .fundo i:nth-child(3) { right: -20vmax; bottom: -30vmax; }
+/* Silhueta do Paraguai: fica parada enquanto a lista rola por cima. */
+.fundo img { position: absolute; top: 4vh; right: 3vw; height: 92vh; }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--campo); }
 :focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
 button, select, input { font: inherit; color: inherit; }
@@ -71,14 +73,8 @@ input.chave:checked { background: radial-gradient(circle at 28px 50%, #16232b 9p
 .painel ul { padding-left: 18px; }
 .painel select, .painel input { width: 100%; max-width: none; }
 
-/* ---------- Banner: renda ñandutí atrás do vidro ---------- */
-.renda { position: absolute; inset: 0 0 auto; z-index: -1; height: 400px; overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); }
-.renda img { position: absolute; top: -270px; right: -90px; width: 760px; opacity: .6; -webkit-mask: radial-gradient(circle, #000 var(--tecido), transparent calc(var(--tecido) + 6%)); mask: radial-gradient(circle, #000 var(--tecido), transparent calc(var(--tecido) + 6%)); animation: tecer 1.6s cubic-bezier(.3, .6, .2, 1) both; }
-.renda img + img { top: -80px; right: 640px; width: 330px; opacity: .32; animation-delay: .35s; }
-/* A renda é tecida do centro para fora, uma vez, ao abrir. */
-@property --tecido { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
-@keyframes tecer { from { --tecido: 0%; } to { --tecido: 100%; } }
-/* Placa de vidro: pouco desfoque, para a renda aparecer amolecida por dentro e nítida por fora. */
+/* ---------- Banner ---------- */
+/* Placa de vidro: pouco desfoque, para o mapa aparecer amolecido por dentro e nítido por fora. */
 @property --luz-x { syntax: "<length-percentage>"; inherits: true; initial-value: 72%; }
 @property --luz-y { syntax: "<length-percentage>"; inherits: true; initial-value: 20%; }
 .banner { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 32px; margin-bottom: 28px; padding: 26px 32px 28px; border-radius: 34px; overflow: hidden; background:
@@ -99,8 +95,8 @@ input.chave:checked { background: radial-gradient(circle at 28px 50%, #16232b 9p
 .menu button { border-color: transparent; }
 .menu-item { display: flex; align-items: center; gap: 12px; flex: none; min-height: 50px; padding: 0 9px; background: none; border: 1px solid; border-radius: 14px; text-align: left; white-space: nowrap; }
 .menu .menu-item[aria-pressed=true] { background: rgb(232 243 250 / .13); border-color: var(--borda); font-weight: 500; }
-/* Ícone do Lucas como molde, para pegar a cor do texto. Duas camadas: reforça o traço fino. */
-.icone { flex: none; width: 32px; height: 32px; background: currentColor; -webkit-mask: var(--icone) center / contain no-repeat, var(--icone) center / contain no-repeat; mask: var(--icone) center / contain no-repeat, var(--icone) center / contain no-repeat; }
+/* Ícones do Google (Material Symbols) como molde, para pegar a cor do texto. */
+.icone { flex: none; width: 26px; height: 26px; margin: 0 3px; background: currentColor; -webkit-mask: var(--icone) center / contain no-repeat; mask: var(--icone) center / contain no-repeat; }
 .menu-item span, .menu-produtos, .menu-fim { display: none; }
 .menu-aberto .menu { width: var(--menu); }
 .menu-aberto .menu-item span { display: inline; }
@@ -219,9 +215,7 @@ td { padding: 6px 8px; border-bottom: 1px solid var(--borda); }
   .saude summary { padding: 0; font-size: 12px; }
   .rolou .saude { align-self: end; }
   .rolou .saude summary { min-height: 32px; padding-bottom: 8px; }
-  .renda { height: 330px; }
-  .renda img { top: -150px; right: -210px; width: 520px; opacity: .5; }
-  .renda img + img { display: none; }
+  .fundo img { top: 14vh; right: 50%; height: auto; width: 92vw; translate: 50% 0; }
   .banner { margin-bottom: 20px; padding: 18px 20px 20px; border-radius: 28px; }
   .banner p { max-width: none; margin: 0; font-size: 15px; }
   .banner h1 { font-size: 17.5vw; }
@@ -245,4 +239,4 @@ td { padding: 6px 8px; border-bottom: 1px solid var(--borda); }
   .faixa > label:not(.marcar) { justify-content: space-between; width: 100%; }
   select { max-width: 190px; }
 }
-@media (prefers-reduced-motion: reduce) { *, .renda img, .banner { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, .banner { transition: none !important; animation: none !important; } }

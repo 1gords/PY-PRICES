@@ -6,8 +6,8 @@ Site que mostra as ofertas das lojas do Paraguai, em dólar e em real, com hist�
 Os preços vêm do [Compras Paraguai](https://www.comprasparaguai.com.br). O GitHub faz tudo sozinho e de graça: lê os preços a cada 6 horas, salva e atualiza o site.
 
 ## A tela
-- **Fundo:** uma luz suave segue o mouse. Com "reduzir movimento" ligado no aparelho, só essa luz anda.
-- **Banner:** placa de vidro com o título em letras de vidro, sobre uma renda ñandutí (renda típica do Paraguai), com o total de ofertas e lojas. Ao rolar, o título passa para a barra de cima.
+- **Fundo:** silhueta do mapa do Paraguai e uma luz suave que segue o mouse. Com "reduzir movimento" ligado no aparelho, só essa luz anda.
+- **Banner:** placa de vidro com o título em letras de vidro, com o total de ofertas e lojas. Ao rolar, o título passa para a barra de cima.
 - **Barra de cima:** botão do menu, há quanto tempo os preços foram lidos ("ATT HÁ 3H"; toque para ver detalhes e erros) e o dólar. Toque no dólar para trocar a cotação ou digitar a sua.
 - **Menu lateral:** produtos acompanhados (com o menor preço de cada um), catálogo e backup. No PC ele fica fixo e pode ser recolhido nos ícones; no celular abre por cima.
 - **Filtros:** painel preso embaixo. Recolhido, mostra um resumo do que está filtrado.
@@ -102,8 +102,8 @@ Só avisa de item acompanhado, e só quando o menor preço **cai** em relação 
 | `config/targets.json` | Sua lista de produtos acompanhados |
 | `public/data/` | Os preços guardados (escrito pelos robôs; não editar) |
 | `public/index.html`, `style.css`, `app.js`, `catalogo.js` | A tela |
-| `public/icones/` | Ícones do menu e desenho da renda do banner (`nanduti.svg`) |
-| `scr/` | Ícones originais, em PNG |
+| `public/icones/` | Ícones do menu (Google Material Symbols, licença Apache 2.0) e mapa do Paraguai (Natural Earth, domínio público) |
+| `scr/` | Ícones desenhados pelo Lucas, usados na primeira versão do menu |
 | `public/marcas.js` | Lista de marcas e a função que acha a marca pelo nome |
 | `test_tela.js` | Testes das contas da tela |
 | `buscar_catalogo.sh`, `salvar_catalogo.sh` | Trazem e enviam o catálogo do ramo `dados` do GitHub |

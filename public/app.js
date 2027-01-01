@@ -445,7 +445,7 @@ new IntersectionObserver(([t]) => document.body.classList.toggle('rolou', !t.isI
 
 // O fundo e a luz do banner seguem o mouse com um leve atraso; parado o mouse, a animação também para.
 // Com "reduzir movimento" ligado no aparelho, só a luz segue: as manchas grandes ficam paradas.
-const passos = matchMedia('(prefers-reduced-motion: reduce)').matches ? [[1, 1]] : [[1, 1], [-.12, -.1], [.1, -.14]];
+const passos = matchMedia('(prefers-reduced-motion: reduce)').matches ? [[1, 1]] : [[1, 1], [-.12, -.1], [.1, -.14], [-.025, -.03]];
 const alvo = { x: innerWidth / 2, y: innerHeight / 3 }, luz = { ...alvo };
 let quadro = 0, antes = 0;
 function moverLuz(agora) {
