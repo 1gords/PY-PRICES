@@ -10,10 +10,11 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23f2f2f2'/><path d='M3 5l4 4 2-2 4 4' fill='none' stroke='%23121212' stroke-width='2'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Hanken+Grotesk:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..600&family=Geist+Mono:wght@400;600&family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="fundo" id="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="renda" aria-hidden="true"><img src="icones/nanduti.svg" alt=""><img src="icones/nanduti.svg" alt=""></div>
   <header class="topo vidro">
     <button type="button" class="menu-botao" id="menu-botao" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
@@ -49,8 +50,8 @@
   <div class="veu" id="veu"></div>
 
   <main id="conteudo">
-    <div class="banner">
-      <h1 id="titulo">Preços do Paraguai</h1>
+    <div class="banner vidro" id="banner">
+      <h1 id="titulo"><span>Preços do</span> Paraguai</h1>
       <p id="banner-texto">Ofertas das lojas do outro lado da ponte.</p>
     </div>
     <div id="aba-catalogo" hidden>

@@ -443,6 +443,30 @@ desenharMenu();
 // O título grande passa para a barra quando some atrás dela.
 new IntersectionObserver(([t]) => document.body.classList.toggle('rolou', !t.isIntersecting), { rootMargin: '-72px 0px 0px' }).observe($('titulo'));
 
+// O fundo e a luz do banner seguem o mouse com um leve atraso; parado o mouse, a animação também para.
+// Com "reduzir movimento" ligado no aparelho, só a luz segue: as manchas grandes ficam paradas.
+const passos = matchMedia('(prefers-reduced-motion: reduce)').matches ? [[1, 1]] : [[1, 1], [-.12, -.1], [.1, -.14]];
+const alvo = { x: innerWidth / 2, y: innerHeight / 3 }, luz = { ...alvo };
+let quadro = 0, antes = 0;
+function moverLuz(agora) {
+  const k = 1 - Math.exp(-Math.min(agora - antes, 100) / 200); // pelo tempo: igual em qualquer monitor
+  antes = agora;
+  luz.x += (alvo.x - luz.x) * k; luz.y += (alvo.y - luz.y) * k;
+  const dx = luz.x - innerWidth / 2, dy = luz.y - innerHeight / 2;
+  passos.forEach(([x, y], i) => { $('fundo').children[i].style.transform = `translate3d(${dx * x}px, ${dy * y}px, 0)`; });
+  if (!document.body.classList.contains('rolou')) {
+    const r = $('banner').getBoundingClientRect();
+    $('banner').style.setProperty('--luz-x', `${luz.x - r.left}px`);
+    $('banner').style.setProperty('--luz-y', `${luz.y - r.top}px`);
+  }
+  quadro = Math.hypot(alvo.x - luz.x, alvo.y - luz.y) > .5 ? requestAnimationFrame(moverLuz) : 0;
+}
+addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  alvo.x = e.clientX; alvo.y = e.clientY;
+  if (!quadro) { antes = performance.now(); quadro = requestAnimationFrame(moverLuz); }
+}, { passive: true });
+
 $('doca').open = prefs.filtrosAbertos ?? matchMedia('(min-width: 900px) and (min-height: 760px)').matches;
 $('doca').querySelector('summary').addEventListener('click', () => { prefs.filtrosAbertos = !$('doca').open; salvar(); });
 // Os filtros ficam sempre à mão, então a lista volta ao começo quando um deles muda.
