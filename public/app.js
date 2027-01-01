@@ -5,8 +5,9 @@ const HORAS_ATRASADO = 13; // a rodada é a cada 6 h; duas falhas seguidas já v
 
 // Preferências guardadas só neste navegador (localStorage).
 const prefs = {
-  favoritas: [], produtos: {}, tirar: [], enviado: [], alvos: {}, loja: '', dolarTipo: 'commercial_brl', dolarManual: null,
-  soFavoritos: false, ocultar: true, ordem: 'preco', graficoEmReal: false,
+  favoritas: [], // ids das lojas confiáveis
+  produtos: {}, tirar: [], enviado: [], alvos: {}, loja: '', dolarTipo: 'commercial_brl', dolarManual: null,
+  soConfiaveis: false, ocultar: true, ordem: 'preco', graficoEmReal: false,
 };
 try { Object.assign(prefs, JSON.parse(localStorage.getItem(CHAVE))); } catch { /* sem dados salvos ou bloqueado */ }
 function salvar() {
@@ -15,7 +16,10 @@ function salvar() {
 
 let banco = null;
 let categoria = '';
+const POR_VEZ = 50;
+let mostrar = POR_VEZ;
 const abertos = new Set();
+const vistas = new Map(); // link -> oferta já desenhada, para o botão Copiar
 
 const usd = (v) => v == null ? '—' : 'US$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const emReal = (v) => v == null || !cotacao() ? '—' : (v * cotacao()).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -42,13 +46,13 @@ function avisar(texto) {
 
 // ---------- Escolher os acompanhados ----------
 // A lista de verdade fica no robô. Aqui ficam só as mudanças ainda não aplicadas:
-// prefs.produtos = para entrar, prefs.tirar = para sair. A chave é o endereço do produto no site.
+// prefs.produtos = para entrar, prefs.tirar = para sair, prefs.alvos = preço-alvo novo (0 tira o alvo). A chave é o endereço do produto no site.
 const REPOSITORIO = 'https://github.com/1gords/PY-PRICES';
 const chaveDe = (p) => new URL(p.source_url).pathname;
 let doRobo = new Set();
 const acompanhado = (chave) => doRobo.has(chave) ? !prefs.tirar.includes(chave) : chave in prefs.produtos;
-function caixaAcompanhar(chave, nome) {
-  return `<label class="acompanhar"><input type="checkbox" data-acompanhar="${esc(chave)}" ${acompanhado(chave) ? 'checked' : ''} aria-label="Acompanhar ${esc(nome)}"> Acompanhar</label>`;
+function caixaAcompanhar(chave, nome, texto = 'Acompanhar') {
+  return `<label class="acompanhar"><input type="checkbox" data-acompanhar="${esc(chave)}" ${acompanhado(chave) ? 'checked' : ''} aria-label="${texto} ${esc(nome)}"> ${texto}</label>`;
 }
 function marcar(chave, dados) {
   if (doRobo.has(chave)) prefs.tirar = prefs.tirar.includes(chave) ? prefs.tirar.filter((c) => c !== chave) : [...prefs.tirar, chave];
@@ -60,23 +64,29 @@ function marcar(chave, dados) {
 function conferirPendentes() {
   doRobo = new Set(banco.products.map(chaveDe));
   for (const chave of Object.keys(prefs.produtos)) if (doRobo.has(chave)) delete prefs.produtos[chave];
+  for (const p of banco.products) {
+    const chave = chaveDe(p);
+    if (p.id in prefs.alvos) prefs.alvos[chave] = prefs.alvos[p.id]; // alvos antigos eram guardados pelo número
+    if (prefs.alvos[chave] === (p.target_usd ?? 0)) delete prefs.alvos[chave];
+  }
+  for (const chave of Object.keys(prefs.alvos)) if (!doRobo.has(chave)) delete prefs.alvos[chave];
   prefs.tirar = prefs.tirar.filter((c) => doRobo.has(c));
   salvar();
 }
 // Endereço que abre o pedido já preenchido no GitHub. Ele não aceita endereço muito longo: o que não couber vai no próximo envio.
-function montarPedido(produtos, tirar, repositorio) {
-  const linhas = [...tirar.map((c) => `- ${c}`), ...Object.entries(produtos).map(([c, f]) => `+ ${f.slug || 'outros'} ${c}`)];
+function montarPedido({ produtos, tirar, alvos }, repositorio) {
+  const linhas = [...tirar.map((c) => `- ${c}`), ...Object.entries(alvos).filter(([c]) => !tirar.includes(c)).map(([c, v]) => `= ${Number(v.toFixed(2))} ${c}`), ...Object.entries(produtos).map(([c, f]) => `+ ${f.slug || 'outros'} ${c}`)];
   const endereco = (n) => `${repositorio}/issues/new?title=${encodeURIComponent('Acompanhar: mudar a lista')}&body=${encodeURIComponent(`Clique em Create para enviar. Não mude as linhas abaixo.\n\n${linhas.slice(0, n).join('\n')}`)}`;
   let n = linhas.length;
   while (n > 1 && endereco(n).length > 6000) n--;
   return { url: endereco(n), vao: linhas.slice(0, n), total: linhas.length };
 }
 function desenharEnvio() {
-  const novos = Object.entries(prefs.produtos), { url, vao, total } = montarPedido(prefs.produtos, prefs.tirar, REPOSITORIO);
+  const novos = Object.entries(prefs.produtos), { url, vao, total } = montarPedido(prefs, REPOSITORIO), alvos = Object.keys(prefs.alvos).length;
   const enviado = total > 0 && vao.every((l) => prefs.enviado.includes(l));
   $('envio').hidden = !total;
-  $('envio-texto').textContent = enviado ? 'Enviado? Os produtos aparecem em uns 5 minutos.'
-    : [novos.length && `${novos.length} para acompanhar`, prefs.tirar.length && `${prefs.tirar.length} para tirar`].filter(Boolean).join(' · ')
+  $('envio-texto').textContent = enviado ? 'Enviado? A mudança aparece em uns 5 minutos.'
+    : [novos.length && `${novos.length} para acompanhar`, prefs.tirar.length && `${prefs.tirar.length} para tirar`, alvos && `${alvos} preço${alvos > 1 ? 's' : ''}-alvo`].filter(Boolean).join(' · ')
       + (vao.length < total ? ` (vão ${vao.length} por vez)` : '');
   $('envio-botao').href = url;
   $('envio-botao').textContent = enviado ? 'Enviar de novo' : 'Enviar';
@@ -85,36 +95,69 @@ function desenharEnvio() {
     <div class="valores"><div class="usd">${usd(f.preco)}</div>${caixaAcompanhar(chave, f.nome)}</div></div>`).join('')}` : '';
 }
 $('envio-botao').addEventListener('click', () => {
-  prefs.enviado = montarPedido(prefs.produtos, prefs.tirar, REPOSITORIO).vao;
+  prefs.enviado = montarPedido(prefs, REPOSITORIO).vao;
   salvar();
   setTimeout(desenharEnvio, 500); // depois de o navegador abrir o link
 });
 $('esperando').addEventListener('change', (e) => marcar(e.target.dataset.acompanhar));
 
-// ---------- Filtros ----------
-// Com "Só dessa loja", o preço do card passa a ser o daquela loja.
-function visao(p) {
-  const ofertas = prefs.loja ? p.offers.filter((o) => o.store_id === prefs.loja) : p.offers;
-  const comEstoque = ofertas.filter((o) => o.in_stock);
-  return { p, ofertas, menor: comEstoque[0]?.price_usd ?? null, lojas: p.offers.filter((o) => o.in_stock).length };
+// ---------- Lojas confiáveis ----------
+const nomesLojas = {}; // id -> nome, de tudo o que já foi carregado
+const confiavel = (id) => prefs.favoritas.includes(id);
+function aprenderLojas(novas) {
+  Object.assign(nomesLojas, novas);
+  desenharLojas();
 }
-function filtrados() {
+const redesenhar = () => { if (banco) desenharLista(); globalThis.desenharCatalogo?.(true); };
+function desenharLojas() {
+  // A loja escolhida ou confiável continua na lista mesmo se não tiver ofertas agora.
+  const ids = [...new Set([...Object.keys(nomesLojas), ...prefs.favoritas, prefs.loja])].filter(Boolean);
+  const nome = (id) => nomesLojas[id] || id;
+  ids.sort((a, b) => confiavel(b) - confiavel(a) || nome(a).localeCompare(nome(b), 'pt-BR'));
+  $('loja').innerHTML = '<option value="">Todas as lojas</option>'
+    + ids.map((id) => `<option value="${esc(id)}">${confiavel(id) ? '★ ' : ''}${esc(nome(id))}</option>`).join('');
+  $('loja').value = prefs.loja;
+  $('lojas-abrir').textContent = `Lojas confiáveis (${prefs.favoritas.length})`;
+  const busca = semAcento($('lojas-busca').value);
+  $('lojas-lista').innerHTML = ids.filter((id) => semAcento(nome(id)).includes(busca))
+    .map((id) => `<label><input type="checkbox" data-loja="${esc(id)}" ${confiavel(id) ? 'checked' : ''}> ${esc(nome(id))}</label>`).join('')
+    || '<p class="nota">Nenhuma loja com esse nome.</p>';
+}
+function alternarConfiavel(id) {
+  prefs.favoritas = confiavel(id) ? prefs.favoritas.filter((x) => x !== id) : [...prefs.favoritas, id];
+  salvar(); redesenhar();
+}
+const lojaPassa = (id) => (!prefs.loja || id === prefs.loja) && (!prefs.soConfiaveis || confiavel(id));
+const nadaEncontrado = () => prefs.soConfiaveis && !prefs.favoritas.length
+  ? 'Você ainda não marcou lojas confiáveis.<br>Toque na ☆ ao lado do nome de uma loja.'
+  : 'Nenhuma oferta com esses filtros.<br>Limpe a busca ou desmarque um filtro.';
+
+// ---------- Filtros ----------
+// Uma linha por oferta. As duas abas usam o mesmo formato, desenhado por htmlOferta.
+function ofertasDe(p) {
+  return p.offers.map((o) => ({
+    p, url: o.offer_url, chave: chaveDe(p), nome: o.product_name || p.name, categoria: nomeCategoria(p.category_id),
+    lojaId: o.store_id, loja: o.store_name, preco: o.price_usd, anterior: o.previous_price_usd, mudou_em: o.changed_on,
+    estoque: o.in_stock, voltou: o.in_stock && o.prev_in_stock === false, foto: o.image_status === 'fallback' ? '' : o.image_url,
+  }));
+}
+const nomeCategoria = (id) => banco.categories.find((c) => c.id === id)?.name;
+// Queda ou alta em %, só se o preço mudou há no máximo 7 dias; mudança antiga não é novidade.
+function mudancaRecente(i, agora = Date.now()) {
+  return i.anterior && agora - Date.parse(i.mudou_em) <= 8 * 864e5 ? (i.preco - i.anterior) / i.anterior * 100 : 0;
+}
+function filtradas() {
   const termos = semAcento($('busca').value).split(/\s+/).filter(Boolean);
-  const nulosNoFim = (valor) => (a, b) => (valor(a) ?? Infinity) - (valor(b) ?? Infinity);
   const ordens = {
-    preco: nulosNoFim((v) => v.menor),
-    queda: nulosNoFim((v) => v.p.delta_pct),
-    variacao: nulosNoFim((v) => v.p.delta_usd == null ? null : -Math.abs(v.p.delta_usd)),
-    lojas: (a, b) => b.lojas - a.lojas,
+    preco: (a, b) => (a.preco ?? Infinity) - (b.preco ?? Infinity),
+    queda: (a, b) => mudancaRecente(a) - mudancaRecente(b),
+    variacao: (a, b) => Math.abs(mudancaRecente(b) && b.preco - b.anterior) - Math.abs(mudancaRecente(a) && a.preco - a.anterior),
+    loja: (a, b) => a.loja.localeCompare(b.loja, 'pt-BR'),
   };
-  return banco.products.map(visao).filter(({ p, ofertas, menor }) => {
-    const texto = semAcento([p.name, ...p.offers.map((o) => o.store_name)].join(' '));
-    return (!categoria || p.category_id === categoria)
-      && ofertas.length
-      && (!prefs.ocultar || menor != null)
-      && (!prefs.soFavoritos || ofertas.some((o) => prefs.favoritas.includes(o.store_id) && (o.in_stock || !prefs.ocultar)))
-      && termos.every((t) => texto.includes(t));
-  }).sort(ordens[prefs.ordem] || ordens.preco);
+  return banco.products.filter((p) => !categoria || p.category_id === categoria).flatMap(ofertasDe).filter((o) => {
+    const texto = semAcento(`${o.p.name} ${o.nome} ${o.loja}`);
+    return lojaPassa(o.lojaId) && (!prefs.ocultar || o.estoque) && termos.every((t) => texto.includes(t));
+  }).sort(ordens.preco).sort(ordens[prefs.ordem]);
 }
 
 // ---------- Tela ----------
@@ -128,15 +171,13 @@ function desenharSaude() {
   $('saude-resumo').textContent = `${alerta ? '⚠ ' : ''}Atualizado há ${tempo}` + (errors.length ? ` · ${errors.length} erro${errors.length > 1 ? 's' : ''}` : '');
   $('saude-detalhe').innerHTML = `<p>Última leitura: ${new Date(quando).toLocaleString('pt-BR')}</p>`
     + (atrasado ? '<p>A leitura automática está atrasada.</p>' : '')
-    + (errors.length ? `<ul>${errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : '<p>Sem erros.</p>');
+    + (errors.length ? `<ul>${errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : '<p>Sem erros.</p>')
+    + (banco.alerts_config ? `<p>Avisos: ${Object.entries(banco.alerts_config.channels).map(([c, ligado]) => `${c === 'telegram' ? 'Telegram' : 'Discord'} ${ligado ? 'ligado' : 'sem chave'}`).join(' · ')}</p>` : '');
 }
 function desenharFiltros() {
   $('categorias').innerHTML = [{ id: '', name: 'Todas' }, ...banco.categories]
     .map((c) => `<button type="button" data-categoria="${esc(c.id)}" aria-pressed="${c.id === categoria}">${esc(c.name)}</button>`).join('');
-  if (!banco.stores.some((s) => s.id === prefs.loja)) prefs.loja = '';
-  $('loja').innerHTML = '<option value="">Todas as lojas</option>'
-    + banco.stores.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
-  $('loja').value = prefs.loja;
+  aprenderLojas(Object.fromEntries(banco.stores.map((s) => [s.id, s.name])));
 }
 function desenharDolar() {
   const taxas = banco.meta.exchange_rate;
@@ -149,58 +190,53 @@ function desenharDolar() {
   }
   $('dolar-tipo').value = prefs.dolarTipo;
 }
-function variacao(p) {
-  if (prefs.loja || p.delta_usd == null) return '';
-  if (!p.delta_usd) return '<div class="delta">sem mudança</div>';
-  const caiu = p.delta_usd < 0;
-  return `<div class="delta ${caiu ? 'caiu' : 'subiu'}">${caiu ? '▼' : '▲'} ${usd(Math.abs(p.delta_usd))} (${Math.abs(p.delta_pct).toLocaleString('pt-BR')}%)</div>`;
+function htmlVariacao(o) {
+  const pct = mudancaRecente(o);
+  if (!pct) return '<div class="delta">sem mudança</div>';
+  return `<div class="delta ${pct < 0 ? 'caiu' : 'subiu'}">${pct < 0 ? '▼' : '▲'} ${usd(Math.abs(o.preco - o.anterior))} (${Math.abs(pct).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%) desde ${diaMes(o.mudou_em).slice(0, 5)}</div>`;
 }
+// Foto que falta ou não abre vira este quadro, do mesmo tamanho.
+const SEM_FOTO = '<div class="foto sem-foto" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg></div>';
+const htmlFoto = (url) => /^https:\/\//.test(url || '') ? `<img class="foto" src="${esc(url)}" alt="" loading="lazy" width="64" height="64">` : SEM_FOTO;
+document.addEventListener('error', (e) => { if (e.target.matches?.('img.foto')) e.target.outerHTML = SEM_FOTO; }, true);
 function minimo30(p) {
   // Só vale como selo se o preço já foi maior no período; preço parado não é novidade.
   const inicio = new Date(new Date(banco.meta.last_run_utc) - 30 * 864e5).toISOString().slice(0, 10);
   return p.lowest_usd != null && p.lowest_usd <= p.min_30d_usd
     && p.history.some((h) => h.date >= inicio && h.min_usd > p.lowest_usd);
 }
-function htmlCard({ p, menor, lojas }) {
-  const alvo = prefs.alvos[p.id];
+const alvoDe = (p) => prefs.alvos[chaveDe(p)] ?? p.target_usd ?? 0;
+function htmlOferta(o) {
+  vistas.set(o.url, o);
+  const { p } = o, ok = confiavel(o.lojaId), alvo = p && alvoDe(p);
   const selos = [
-    minimo30(p) && '<span class="selo">MENOR 30D</span>',
-    p.back_in_stock && '<span class="selo">VOLTOU</span>',
-    alvo && menor != null && menor <= alvo && '<span class="selo">NO ALVO</span>',
-    p.stale && '<span class="selo velho">⚠ DADO ANTIGO</span>',
+    ok && '<span class="selo confiavel">Loja confiável</span>',
+    p && o.preco === p.lowest_usd && o.estoque && minimo30(p) && '<span class="selo">MENOR 30D</span>',
+    o.voltou && '<span class="selo">VOLTOU</span>',
+    alvo > 0 && o.estoque && o.preco <= alvo && '<span class="selo">NO ALVO</span>',
+    p?.stale && '<span class="selo velho">⚠ DADO ANTIGO</span>',
   ].filter(Boolean).join('');
-  const nomeCategoria = banco.categories.find((c) => c.id === p.category_id)?.name;
-  return `<details class="card" data-id="${esc(p.id)}" ${abertos.has(p.id) ? 'open' : ''}>
-    <summary>
-      <img class="foto" src="${link(p.image_url)}" alt="" loading="lazy" width="64" height="64">
-      <div><div class="nome">${esc(p.name)}</div>
-        <div class="meta"><span>${esc(nomeCategoria)}</span><span>${lojas} loja${lojas === 1 ? '' : 's'}</span>${selos}</div></div>
-      <div class="valores"><div class="usd">${menor == null ? 'Indisponível' : usd(menor)}</div>
-        ${menor == null ? '' : `<div class="brl">${emReal(menor)}</div>`}${variacao(p)}${caixaAcompanhar(chaveDe(p), p.name)}</div>
-    </summary><div class="corpo"></div></details>`;
+  const miolo = `${htmlFoto(o.foto)}
+    <div><a class="nome" href="${link(o.url)}" target="_blank" rel="noopener">${esc(o.nome)}</a>
+      <div class="meta loja"><button type="button" class="estrela" data-confiavel="${esc(o.lojaId)}" aria-pressed="${ok}" aria-label="Loja confiável: ${esc(o.loja)}">${ok ? '★' : '☆'}</button><strong>${esc(o.loja)}</strong></div>
+      <div class="meta"><span>${esc(o.categoria)}</span><span>${o.estoque ? 'Disponível' : 'Indisponível'}</span>${selos}</div></div>
+    <div class="valores"><div class="usd">${usd(o.preco)}</div><div class="brl">${emReal(o.preco)}</div>${htmlVariacao(o)}
+      <div class="botoes">${caixaAcompanhar(o.chave, o.nome, p?.offers.length > 1 ? 'Acompanhar todas' : 'Acompanhar')}
+        <button type="button" class="copiar" data-copiar aria-label="Copiar resumo e link de ${esc(o.nome)}, ${esc(o.loja)}">Copiar</button></div></div>`;
+  const classe = `card${o.estoque ? '' : ' sem-estoque'}`;
+  return p ? `<details class="${classe}" data-url="${esc(o.url)}" data-id="${esc(p.id)}" ${abertos.has(o.url) ? 'open' : ''}><summary>${miolo}
+      <span class="abrir">Histórico e preço-alvo</span></summary><div class="corpo"></div></details>`
+    : `<div class="${classe} item" data-url="${esc(o.url)}">${miolo}</div>`;
 }
-function htmlCorpo({ p, ofertas }) {
-  const mostrar = prefs.ocultar ? ofertas.filter((o) => o.in_stock) : ofertas;
-  const linhas = mostrar.map((o) => {
-    const fav = prefs.favoritas.includes(o.store_id);
-    const status = !o.in_stock ? 'Indisponível' : o.prev_in_stock === false ? 'Voltou' : 'Disponível';
-    return `<tr class="${o.in_stock ? '' : 'sem-estoque'}">
-      <td><button type="button" class="estrela" data-estrela="${esc(o.store_id)}" aria-pressed="${fav}" aria-label="Favoritar ${esc(o.store_name)}">${fav ? '★' : '☆'}</button></td>
-      <td><a href="${link(o.offer_url)}" target="_blank" rel="noopener">${esc(o.store_name)}</a>${status === 'Disponível' ? '' : `<div class="status-celular">${status}</div>`}</td>
-      <td class="status">${status}</td>
-      <td class="num">${usd(o.price_usd).replace('US$ ', '')}</td><td class="num">${emReal(o.price_usd).replace(/^R\$\s*/, '')}</td>
-      <td><button type="button" class="copiar" data-copiar="${esc(o.store_id)}" aria-label="Copiar resumo e link de ${esc(o.store_name)}">Copiar</button></td></tr>`;
-  }).join('');
-  const alvo = prefs.alvos[p.id];
+function htmlCorpo(p) {
+  const alvo = alvoDe(p);
   return `<div class="acoes">
       <div class="moeda" role="group" aria-label="Moeda do gráfico">
         <button type="button" data-moeda="usd" aria-pressed="${!prefs.graficoEmReal}">US$</button><button type="button" data-moeda="brl" aria-pressed="${prefs.graficoEmReal}">R$</button></div>
       <label>Meu alvo US$ <input data-alvo inputmode="decimal" autocomplete="off" value="${alvo ? String(alvo).replace('.', ',') : ''}"></label>
-      <a href="${link(p.source_url)}" target="_blank" rel="noopener">Ver no Compras Paraguai</a>
     </div>
-    ${htmlGrafico(p)}
-    <div class="rolagem"><table><thead><tr><th><span aria-label="Favorita">★</span></th><th>Loja</th><th class="status">Status</th><th class="num">US$</th><th class="num">R$</th><th>Resumo</th></tr></thead>
-    <tbody>${linhas || '<tr><td colspan="6">Nenhuma loja com estoque.</td></tr>'}</tbody></table></div>`;
+    ${p.offers.length > 1 ? `<p class="nota">${esc(p.name)}: menor preço entre todas as lojas. O alvo vale para todas.</p>` : ''}
+    ${htmlGrafico(p)}`;
 }
 
 // ---------- Gráfico ----------
@@ -243,14 +279,15 @@ function moverMira(svg, clientX) {
 const cardDe = (el) => el.closest('.card');
 const produtoDe = (el) => banco.products.find((p) => p.id === cardDe(el).dataset.id);
 function preencher(card) {
-  card.querySelector('.corpo').innerHTML = htmlCorpo(visao(produtoDe(card)));
+  card.querySelector('.corpo').innerHTML = htmlCorpo(produtoDe(card));
 }
 function desenharLista() {
-  const itens = filtrados();
-  $('contagem').textContent = `${itens.length} produto${itens.length === 1 ? '' : 's'}`;
-  $('lista').innerHTML = itens.map(htmlCard).join('')
-    || '<p class="vazio">Nenhum produto com esses filtros.<br>Limpe a busca ou desmarque um filtro.</p>';
-  document.querySelectorAll('.card[open]').forEach(preencher);
+  const ofertas = filtradas();
+  $('contagem').textContent = `${ofertas.length} oferta${ofertas.length === 1 ? '' : 's'}`;
+  $('lista').innerHTML = ofertas.slice(0, mostrar).map(htmlOferta).join('')
+    || `<p class="vazio">${banco.products.length ? nadaEncontrado() : 'Nenhum produto acompanhado.<br>Marque "Acompanhar" em uma oferta do Catálogo.'}</p>`;
+  $('mais').hidden = ofertas.length <= mostrar;
+  document.querySelectorAll('#lista .card[open]').forEach(preencher);
 }
 
 // ---------- Backup ----------
@@ -268,48 +305,61 @@ function csv() {
     const t = String(v ?? '');
     return `"${(/^[=+\-@\t\r]/.test(t) ? "'" + t : t).replaceAll('"', '""')}"`; // evita virar fórmula no Excel
   };
-  const linhas = banco.products.flatMap((p) => p.offers.map((o) =>
-    [p.name, o.store_name, o.in_stock ? 'Disponível' : 'Indisponível', o.price_usd, cotacao() && o.price_usd ? o.price_usd * cotacao() : null, o.offer_url, o.last_seen_utc]));
-  return '\ufeff' + [['Produto', 'Loja', 'Status', 'US$', 'R$', 'Link', 'Visto em (UTC)'], ...linhas].map((l) => l.map(celula).join(';')).join('\r\n');
+  const linhas = banco.products.flatMap(ofertasDe).map((o) => [o.nome, o.categoria, o.loja, confiavel(o.lojaId) ? 'Sim' : 'Não', o.estoque ? 'Disponível' : 'Indisponível',
+    o.preco, cotacao() && o.preco ? o.preco * cotacao() : null, o.anterior ? o.preco - o.anterior : null, o.anterior ? (o.preco - o.anterior) / o.anterior * 100 : null, o.url]);
+  return '\ufeff' + [['Produto', 'Categoria', 'Loja', 'Loja confiável', 'Status', 'US$', 'R$', 'Variação US$', 'Variação %', 'Link'], ...linhas].map((l) => l.map(celula).join(';')).join('\r\n');
 }
 
 // ---------- Eventos ----------
 $('lista').addEventListener('toggle', (e) => {
   if (!e.target.matches('.card')) return;
   if (e.target.open) {
-    abertos.add(e.target.dataset.id);
+    abertos.add(e.target.dataset.url);
     if (!e.target.querySelector('.corpo').innerHTML) preencher(e.target);
-  } else abertos.delete(e.target.dataset.id);
+  } else abertos.delete(e.target.dataset.url);
 }, true);
-$('lista').addEventListener('click', async (e) => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  const card = cardDe(b);
-  if (b.dataset.estrela) {
-    const id = b.dataset.estrela;
-    prefs.favoritas = prefs.favoritas.includes(id) ? prefs.favoritas.filter((x) => x !== id) : [...prefs.favoritas, id];
-    salvar(); desenharLista();
-    document.querySelector(`.card[data-id="${card.dataset.id}"] [data-estrela="${CSS.escape(id)}"]`)?.focus();
-  } else if (b.dataset.moeda) {
-    prefs.graficoEmReal = b.dataset.moeda === 'brl';
-    salvar();
-    document.querySelectorAll('.card[open]').forEach(preencher);
-    card.querySelector(`[data-moeda=${b.dataset.moeda}]`).focus();
-  } else if (b.dataset.copiar) {
-    const p = produtoDe(b), o = p.offers.find((x) => x.store_id === b.dataset.copiar);
-    try {
-      await navigator.clipboard.writeText(`${p.name}\n${o.store_name}: ${usd(o.price_usd)}${cotacao() ? ` (${emReal(o.price_usd)})` : ''}${o.in_stock ? '' : ' (indisponível)'}\n${o.offer_url}`);
-      avisar('Copiado');
-    } catch { avisar('Não consegui copiar'); }
-  }
+$('lista').addEventListener('click', (e) => {
+  const moeda = e.target.closest('[data-moeda]')?.dataset.moeda;
+  if (!moeda) return;
+  const card = cardDe(e.target);
+  prefs.graficoEmReal = moeda === 'brl';
+  salvar();
+  document.querySelectorAll('#lista .card[open]').forEach(preencher);
+  card.querySelector(`[data-moeda=${moeda}]`).focus();
 });
+// Estrela da loja e Copiar: iguais nas duas abas.
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-confiavel], [data-copiar]');
+  if (!b) return;
+  const { url } = cardDe(b).dataset, aba = b.closest('#lista, #cat-lista').id;
+  if (b.dataset.confiavel) {
+    alternarConfiavel(b.dataset.confiavel);
+    desenharLojas();
+    document.querySelector(`#${aba} .card[data-url="${CSS.escape(url)}"] .estrela`)?.focus();
+    return;
+  }
+  const o = vistas.get(url);
+  try {
+    await navigator.clipboard.writeText(`${o.nome}\n${o.loja}${confiavel(o.lojaId) ? ' (loja confiável)' : ''}: ${usd(o.preco)}${cotacao() ? ` (${emReal(o.preco)})` : ''}${o.estoque ? '' : ' (indisponível)'}\n${o.url}`);
+    avisar('Copiado');
+  } catch { avisar('Não consegui copiar'); }
+});
+$('lojas-abrir').addEventListener('click', () => { $('lojas-busca').value = ''; desenharLojas(); $('lojas').showModal(); });
+$('lojas-busca').addEventListener('input', desenharLojas);
+$('lojas-lista').addEventListener('change', (e) => alternarConfiavel(e.target.dataset.loja)); // a lista só muda de ordem ao reabrir
+$('lojas').addEventListener('close', desenharLojas);
+$('mais').addEventListener('click', () => { mostrar += POR_VEZ; desenharLista(); });
 $('lista').addEventListener('change', (e) => {
-  if (e.target.matches('[data-acompanhar]')) return marcar(e.target.dataset.acompanhar);
+  if (e.target.matches('[data-acompanhar]')) {
+    marcar(e.target.dataset.acompanhar);
+    return desenharLista(); // as outras ofertas do mesmo produto mudam junto
+  }
   if (!e.target.matches('[data-alvo]')) return;
-  const id = cardDe(e.target).dataset.id, v = numero(e.target.value);
+  const p = produtoDe(e.target), chave = chaveDe(p), v = numero(e.target.value);
   if (e.target.value.trim() && !v) return avisar('Digite um valor como 950 ou 950,50');
-  if (v) prefs.alvos[id] = v; else delete prefs.alvos[id];
-  salvar(); desenharLista(); avisar(v ? 'Alvo salvo neste navegador' : 'Alvo removido');
+  if ((v ?? 0) === (p.target_usd ?? 0)) delete prefs.alvos[chave]; else prefs.alvos[chave] = v ?? 0;
+  salvar(); desenharLista(); desenharEnvio();
+  if (chave in prefs.alvos) avisar('Toque em Enviar para o robô usar este alvo');
 });
 $('lista').addEventListener('pointermove', (e) => {
   const svg = e.target.closest('.grafico');
@@ -320,12 +370,15 @@ $('categorias').addEventListener('click', (e) => {
   if (!b) return;
   categoria = b.dataset.categoria;
   for (const x of $('categorias').children) x.setAttribute('aria-pressed', x === b);
+  mostrar = POR_VEZ;
   desenharLista();
 });
-$('busca').addEventListener('input', () => banco && desenharLista());
-for (const [id, pref, campo] of [['loja', 'loja', 'value'], ['ordem', 'ordem', 'value'], ['so-favoritos', 'soFavoritos', 'checked'], ['ocultar', 'ocultar', 'checked']]) {
-  if (id !== 'loja') $(id)[campo] = prefs[pref];
-  $(id).addEventListener('change', () => { prefs[pref] = $(id)[campo]; salvar(); if (banco) desenharLista(); });
+$('busca').addEventListener('input', () => { mostrar = POR_VEZ; if (banco) desenharLista(); });
+if (!$('ordem').querySelector(`[value="${CSS.escape(prefs.ordem)}"]`)) prefs.ordem = 'preco'; // ordem que não existe mais
+desenharLojas();
+for (const [id, pref, campo] of [['loja', 'loja', 'value'], ['ordem', 'ordem', 'value'], ['so-confiaveis', 'soConfiaveis', 'checked'], ['ocultar', 'ocultar', 'checked']]) {
+  $(id)[campo] = prefs[pref];
+  $(id).addEventListener('change', () => { prefs[pref] = $(id)[campo]; mostrar = POR_VEZ; salvar(); if (banco) desenharLista(); if (id === 'loja' || id === 'so-confiaveis') globalThis.desenharCatalogo?.(); });
 }
 $('dolar-manual').value = prefs.dolarManual ? String(prefs.dolarManual).replace('.', ',') : '';
 $('dolar-tipo').addEventListener('change', () => {

@@ -3,7 +3,6 @@
 Uso: python scraper.py
 """
 import json
-import os
 import re
 import threading
 import time
@@ -15,6 +14,8 @@ from urllib.parse import quote_plus, urljoin
 import httpx
 from bs4 import BeautifulSoup
 
+import notifier
+
 RAIZ = Path(__file__).parent
 CONFIG = RAIZ / "config" / "targets.json"
 BANCO = RAIZ / "public" / "data" / "database.json"
@@ -22,7 +23,6 @@ SITE = "https://www.comprasparaguai.com.br"
 API_DOLAR = "https://economia.awesomeapi.com.br/json/last/USD-BRL,USD-BRLT"
 API_BANCO_CENTRAL = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/1?formato=json"
 BRASILIA = timezone(timedelta(hours=-3))
-DIAS_SEM_REPETIR_ALERTA = 7
 DIAS_GUARDANDO_LOJA_SUMIDA = 60
 # Página de produto termina em "_123/"; anúncio de uma loja só termina em "__123/".
 LINK_PRODUTO = re.compile(r"^/[^/]*[^_/]_(\d+)/$")
@@ -158,8 +158,8 @@ def ler_historico(sopa):
 
 
 def ler_ofertas(sopa, agora):
-    """Uma oferta por loja: a mais barata disponível."""
-    lidas = []
+    """Cada anúncio de cada loja, com o próprio nome, foto e link."""
+    lidas = {}
     for item in sopa.select(".promocao-produtos-item.tem-linha-de-acoes"):
         loja = item.select_one('a[href^="/lojas/"]')
         link = item.select_one(".promocao-item-nome a[href]")
@@ -167,30 +167,29 @@ def ler_ofertas(sopa, agora):
             continue
         loja_id = loja["href"].strip("/").split("/")[-1]
         logo = loja.select_one("img[alt]")
+        foto = item.select_one(".promocao-item-img img[data-src]")
         caixa = item.select_one(".promocao-item-preco-oferta")
         texto = caixa.get_text(" ", strip=True) if caixa else ""
         preco = None if re.search(r"indispon|sob consulta|esgotad", texto, re.I) else ler_preco(texto)
-        lidas.append({
+        url = urljoin(SITE, link["href"])
+        if url in lidas and (preco or float("inf")) >= (lidas[url]["price_usd"] or float("inf")):
+            continue
+        lidas[url] = {
             "store_id": loja_id,
             "store_name": (logo["alt"].strip() if logo else "") or loja_id,
+            "product_name": link.get_text(" ", strip=True),
+            "image_url": foto["data-src"] if foto else None,
             "price_usd": preco,
             "in_stock": preco is not None,
             "prev_in_stock": None,
-            "offer_url": urljoin(SITE, link["href"]),
+            "offer_url": url,
             "last_seen_utc": agora,
-        })
+        }
     # O site às vezes mistura outro produto na lista (controle de Xbox entre celulares).
     # shortcut: um preço-bug real abaixo da metade também é ignorado; comparar nomes se isso importar.
-    precos = [o["price_usd"] for o in lidas if o["in_stock"]]
+    precos = [o["price_usd"] for o in lidas.values() if o["in_stock"]]
     minimo = median(precos) / 2 if len(precos) >= 3 else 0
-    por_loja = {}
-    for o in lidas:
-        if o["in_stock"] and o["price_usd"] < minimo:
-            continue
-        atual = por_loja.get(o["store_id"])
-        if atual is None or (o["price_usd"] or float("inf")) < (atual["price_usd"] or float("inf")):
-            por_loja[o["store_id"]] = o
-    return list(por_loja.values())
+    return [o for o in lidas.values() if not o["in_stock"] or o["price_usd"] >= minimo]
 
 
 def ler_anuncio(sopa, url, agora):
@@ -201,10 +200,13 @@ def ler_anuncio(sopa, url, agora):
     if not dados or not loja or dados.get("priceCurrency") != "USD":
         raise ValueError("anúncio sem preço em dólar ou sem loja")
     loja_id = loja["href"].split("/")[2]
+    imagem = sopa.select_one('meta[property="og:image"]')
     preco = float(dados.get("price") or 0) or None
     return [{
         "store_id": loja_id,
         "store_name": dados.get("seller", {}).get("name") or loja_id,
+        "product_name": sopa.select_one("h1").get_text(" ", strip=True),
+        "image_url": imagem["content"] if imagem else None,
         "price_usd": preco,
         "in_stock": preco is not None and str(dados.get("availability", "")).endswith("/InStock"),
         "prev_in_stock": None,
@@ -228,20 +230,41 @@ def ler_produto(sopa, url, agora):
     }
 
 
+def conferir_imagens(cliente, lido, antes):
+    """Marca image_status "ok" ou "fallback" (a tela mostra um ícone). Só testa foto nova ou que falhou antes."""
+    velhas = {i["image_url"] for i in ([antes, *antes["offers"]] if antes else []) if i.get("image_status") == "ok"}
+    for item in (lido, *lido["offers"]):
+        url = item["image_url"]
+        boa = url in velhas
+        if url and not boa:
+            try:
+                boa = cliente.head(url, timeout=10).is_success
+            except (httpx.HTTPError, httpx.InvalidURL):
+                pass  # foto com problema nunca derruba o produto
+        item["image_status"] = "ok" if boa else "fallback"
+
+
 # ---------- Comparação com a leitura anterior ----------
 
 def juntar(lido, antes, hoje, agora):
     """Completa o produto lido agora com o que se sabia dele antes."""
-    lojas_antes = {o["store_id"]: o for o in antes["offers"]} if antes else {}
+    ofertas_antes = {o["offer_url"]: o for o in antes["offers"]} if antes else {}
     ofertas = lido["offers"]
     for o in ofertas:
-        velha = lojas_antes.pop(o["store_id"], None)
-        o["prev_in_stock"] = velha["in_stock"] if velha else None
-        if o["price_usd"] is None and velha:
-            o["price_usd"] = velha["price_usd"]  # último preço conhecido, só para mostrar
-    # Loja que sumiu da página = sem estoque; fica guardada para saber quando voltar.
+        velha = ofertas_antes.pop(o["offer_url"], {})
+        o["prev_in_stock"] = velha.get("in_stock")
+        if o["price_usd"] is None:
+            o["price_usd"] = velha.get("price_usd")  # último preço conhecido, só para mostrar
+        # Variação: o preço antes da última mudança e o dia em que mudou.
+        mudou = velha.get("price_usd") is not None and velha["price_usd"] != o["price_usd"]
+        o["previous_price_usd"] = velha["price_usd"] if mudou else velha.get("previous_price_usd")
+        o["changed_on"] = hoje if mudou else velha.get("changed_on")
+        era = o["previous_price_usd"]
+        o["delta_usd"] = round(o["price_usd"] - era, 2) if era else None
+        o["delta_pct"] = round((o["price_usd"] - era) / era * 100, 2) if era else None
+    # Anúncio que sumiu da página = sem estoque; fica guardada para saber quando voltar.
     limite = (datetime.fromisoformat(agora) - timedelta(days=DIAS_GUARDANDO_LOJA_SUMIDA)).isoformat()
-    for velha in lojas_antes.values():
+    for velha in ofertas_antes.values():
         if velha["last_seen_utc"] >= limite:
             ofertas.append({**velha, "in_stock": False, "prev_in_stock": velha["in_stock"]})
     ofertas.sort(key=lambda o: (not o["in_stock"], o["price_usd"] or float("inf")))
@@ -288,72 +311,6 @@ def manter_antigo(antes):
     return {**antes, "back_in_stock": False, "stale": True}
 
 
-# ---------- Alertas ----------
-
-def motivos_de_alerta(p, antes, alvo_usd, favoritas, hoje, agora):
-    """Devolve (frase do alvo, frase do menor em 30 dias, lojas que voltaram)."""
-    menor, alvo, minimo = p["lowest_usd"], None, None
-    # O alvo tem a própria trava: avisa uma vez e só rearma quando o preço sobe acima dele.
-    if alvo_usd is None or menor is None or menor > alvo_usd:
-        p["target_alerted"] = False
-    elif not p["target_alerted"]:
-        alvo = f"US$ {menor:.2f}: chegou no seu alvo de US$ {alvo_usd:.2f}"
-    minimo_antes = minimo_30d(antes["history"], hoje) if antes else None
-    if menor is not None and minimo_antes is not None and menor < minimo_antes:
-        minimo = f"US$ {menor:.2f}: menor preço em 30 dias (era US$ {minimo_antes:.2f})"
-        # Anti-spam: não repete um preço igual ou maior que o já avisado há poucos dias.
-        if p["last_alert_at"] and menor >= p["last_alert_price"]:
-            passou = datetime.fromisoformat(agora) - datetime.fromisoformat(p["last_alert_at"])
-            if passou < timedelta(days=DIAS_SEM_REPETIR_ALERTA):
-                minimo = None
-
-    voltaram = [o for o in p["offers"] if o["in_stock"] and o["prev_in_stock"] is False]
-    if favoritas:
-        voltaram = [o for o in voltaram if o["store_id"] in favoritas]
-    return alvo, minimo, voltaram
-
-
-def enviar(texto):
-    """Manda para os canais configurados. Devolve True se algum recebeu."""
-    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
-    discord = os.getenv("DISCORD_WEBHOOK_URL")
-    canais = []
-    if token and chat:
-        canais.append(("Telegram", f"https://api.telegram.org/bot{token}/sendMessage", {"chat_id": chat, "text": texto}))
-    if discord:
-        canais.append(("Discord", discord, {"content": texto, "allowed_mentions": {"parse": []}}))
-    enviado, falhas = False, []
-    for nome, url, corpo in canais:
-        try:
-            httpx.post(url, json=corpo, timeout=20).raise_for_status()
-            enviado = True
-        except httpx.HTTPError as erro:
-            # Só o tipo do erro: a mensagem completa traz o endereço com o token secreto.
-            falhas.append(f"{nome}: {type(erro).__name__}")
-    return enviado, falhas
-
-
-def alertar(p, antes, alvo_usd, favoritas, hoje, agora):
-    alvo, minimo, voltaram = motivos_de_alerta(p, antes, alvo_usd, favoritas, hoje, agora)
-    novas = [minimo] if minimo else []
-    if voltaram:
-        novas.append("Voltou ao estoque: " + ", ".join(f"{o['store_name']} (US$ {o['price_usd']:.2f})" for o in voltaram[:5]))
-    linhas = [*p["pending_alerts"], *([alvo] if alvo else []), *novas]
-    if not linhas:
-        return []
-    enviado, falhas = enviar("\n".join([p["name"], *linhas, p["source_url"]]))
-    if enviado:
-        p["pending_alerts"] = []
-        if alvo or minimo:
-            p["last_alert_price"], p["last_alert_at"] = p["lowest_usd"], agora
-        if alvo:
-            p["target_alerted"] = True
-    elif falhas:
-        # Guarda para a próxima rodada. O alvo não precisa: ele se repete até ser enviado.
-        p["pending_alerts"] = (p["pending_alerts"] + [f"(aviso atrasado de {hoje}) {n}" for n in novas])[-5:]
-    return falhas
-
-
 # ---------- Rodada completa ----------
 
 def ler_dolar(cliente, antes, agora):
@@ -389,7 +346,7 @@ def resumo_erro(erro):
 def rodar(config, banco, cliente, agora):
     hoje = datetime.fromisoformat(agora).astimezone(BRASILIA).date().isoformat()
     antigos = {p["id"]: p for p in banco.get("products", [])}
-    favoritas = set(config.get("favorite_stores", []))
+    regras = notifier.alerts_config(config)
     produtos, erros = {}, []
 
     try:
@@ -416,14 +373,16 @@ def rodar(config, banco, cliente, agora):
                 lido = ler_produto(baixar(cliente, url), url, agora)
                 if "__" not in url and not any(o["in_stock"] for o in lido["offers"]) and antes and antes["offers"]:
                     raise ValueError("nenhuma oferta válida agora; dados anteriores mantidos")
+                conferir_imagens(cliente, lido, antes)
                 p = juntar(lido, antes, hoje, agora)
-                erros += [f"Alerta de {p['name']}: {f}" for f in alertar(p, antes, alvo.get("target_usd"), favoritas, hoje, agora)]
+                p.update(watched=alvo.get("watched", True), target_usd=alvo.get("target_usd"))
+                erros += [f"Alerta de {p['name']}: {f}" for f in notifier.avisar(p, antes, regras, hoje, agora)]
             except Exception as erro:
                 erros.append(f"{antes['name'] if antes else url}: {resumo_erro(erro)}")
                 if not antes:
                     continue
                 p = manter_antigo(antes)
-            p.update(category_id=alvo["category_id"], search_term=chave, target_usd=alvo.get("target_usd"))
+            p.update(category_id=alvo["category_id"], search_term=chave, watched=alvo.get("watched", True), target_usd=alvo.get("target_usd"))
             produtos[id_] = p
             print(f"{'antigo' if p['stale'] else 'ok':6} US$ {p['lowest_usd']}  {p['name']}")
 
@@ -440,6 +399,7 @@ def rodar(config, banco, cliente, agora):
             "errors": erros,
             "exchange_rate": dolar,
         },
+        "alerts_config": regras,
         "categories": config["categories"],
         "stores": [{"id": i, "name": n} for i, n in sorted(lojas.items(), key=lambda x: x[1].lower())],
         "products": lista,

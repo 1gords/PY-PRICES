@@ -40,6 +40,12 @@
       <button type="button" data-aba="acompanhados">Acompanhados</button>
     </div>
 
+    <div class="linha lojas-barra" role="group" aria-label="Lojas">
+      <label>Filtrar por loja <select id="loja"></select></label>
+      <label class="marcar"><input type="checkbox" id="so-confiaveis"> Apenas lojas confiáveis</label>
+      <button type="button" class="copiar" id="lojas-abrir">Lojas confiáveis</button>
+    </div>
+
     <div id="aba-catalogo" hidden>
       <section class="filtros" aria-label="Filtros do catálogo">
         <input type="search" id="cat-busca" placeholder="Buscar no catálogo" aria-label="Buscar no catálogo">
@@ -48,10 +54,10 @@
           <label>Categoria <select id="cat-categoria"></select></label>
           <label>Ordenar por
             <select id="cat-ordem">
-              <option value="ofertas">Mais ofertas</option>
               <option value="queda">Maior queda (%)</option>
               <option value="menor">Menor preço</option>
               <option value="maior">Maior preço</option>
+              <option value="nome">Nome (A a Z)</option>
             </select>
           </label>
           <span class="faixa"><label for="cat-min">US$ de</label><input id="cat-min" inputmode="decimal" autocomplete="off">
@@ -61,7 +67,7 @@
       </section>
       <p class="contagem" id="cat-contagem" role="status">Carregando…</p>
       <div id="cat-lista"></div>
-      <button type="button" class="copiar" id="cat-mais" hidden>Mostrar mais</button>
+      <button type="button" class="copiar mais" id="cat-mais" hidden>Mostrar mais</button>
       <p class="nota" id="cat-situacao"></p>
     </div>
 
@@ -70,27 +76,31 @@
       <input type="search" id="busca" placeholder="Buscar produto ou loja" aria-label="Buscar produto ou loja">
       <div class="pills" id="categorias" role="group" aria-label="Categorias"></div>
       <div class="linha">
-        <label>Só dessa loja
-          <select id="loja"></select>
-        </label>
         <label>Ordenar por
           <select id="ordem">
             <option value="preco">Menor preço</option>
             <option value="queda">Maior queda (Δ%)</option>
             <option value="variacao">Maior variação (US$)</option>
-            <option value="lojas">Mais lojas</option>
+            <option value="loja">Nome da loja</option>
           </select>
         </label>
-        <label class="marcar"><input type="checkbox" id="so-favoritos"> Só lojas favoritas</label>
         <label class="marcar"><input type="checkbox" id="ocultar" checked> Ocultar indisponíveis</label>
       </div>
     </section>
     <div id="esperando"></div>
     <p class="contagem" id="contagem" role="status"></p>
     <div id="lista"></div>
+    <button type="button" class="copiar mais" id="mais" hidden>Mostrar mais</button>
     </div>
     <p class="nota">Valores em R$ são só a conversão do dólar, sem imposto nem frete. Fonte: <a href="https://www.comprasparaguai.com.br" target="_blank" rel="noopener">Compras Paraguai</a>. Confirme o preço com a loja.</p>
   </main>
+  <dialog id="lojas" aria-labelledby="lojas-titulo">
+    <h2 id="lojas-titulo">Lojas confiáveis</h2>
+    <p class="nota">Marque as lojas em que você confia. Fica salvo só neste navegador.</p>
+    <input type="search" id="lojas-busca" placeholder="Buscar loja" aria-label="Buscar loja">
+    <div id="lojas-lista"></div>
+    <form method="dialog"><button class="copiar">Fechar</button></form>
+  </dialog>
   <div id="envio" hidden>
     <span id="envio-texto" role="status"></span>
     <a id="envio-botao" target="_blank" rel="noopener">Enviar</a>

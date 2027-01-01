@@ -1,12 +1,7 @@
 'use strict';
 // Aba Catálogo: categorias inteiras do site. Usa as funções de app.js (usd, emReal, esc...).
-const POR_VEZ = 50;
 const catalogo = { indice: null, falhou: false, grupo: null, itens: [], mostrar: POR_VEZ, pedido: 0 };
 const cache = new Map(); // "categoria|data da leitura" -> itens já baixados
-// Queda ou alta em %, só se o preço mudou há no máximo 7 dias; mudança antiga não é novidade.
-function mudancaRecente(i, agora = Date.now()) {
-  return i.anterior && agora - Date.parse(i.mudou_em) <= 8 * 864e5 ? (i.preco - i.anterior) / i.anterior * 100 : 0;
-}
 const milhar = (n) => n.toLocaleString('pt-BR');
 const categoriasDe = (grupo) => grupo === 'Tudo'
   ? Object.assign({}, ...Object.values(catalogo.indice.grupos)) : catalogo.indice.grupos[grupo];
@@ -20,14 +15,25 @@ async function baixarCategoria(slug, nome) {
     if (!r.ok) throw new Error(r.status);
     const { colunas, itens } = await r.json();
     for (const velha of cache.keys()) if (velha.startsWith(slug + '|')) cache.delete(velha);
-    cache.set(chave, itens.map((linha) => {
+    const antigas = {};
+    // Produto que junta várias lojas não entra: cada oferta tem o link da própria loja.
+    cache.set(chave, itens.filter((linha) => linha[0].includes('__')).map((linha) => {
       const i = Object.fromEntries(colunas.map((c, n) => [c, linha[n]]));
       i.slug = slug;
       i.categoria = nome;
+      i.url = catalogo.indice.site + i.link;
+      i.chave = i.link;
+      i.estoque = true; // a listagem do site só traz o que tem preço
+      i.foto = i.foto && catalogo.indice.fotos + i.foto;
+      if (colunas.includes('ofertas')) { // arquivo ainda no formato antigo, com o nome da loja no lugar do código
+        i.lojaId = semAcento(i.loja).replace(/[^a-z0-9]+/g, '-');
+        antigas[i.lojaId] = i.loja;
+      } else { i.lojaId = i.loja; i.loja = nomesLojas[i.loja] || i.loja; }
       i.texto = semAcento(`${i.nome} ${i.loja} ${nome}`);
       i.queda = mudancaRecente(i);
       return i;
     }));
+    if (Object.keys(antigas).length) aprenderLojas(antigas);
   }
   return cache.get(chave);
 }
@@ -61,27 +67,17 @@ function desenharCatalogo(manterQuantidade) {
   const [min, max] = [numero($('cat-min').value) ?? 0, numero($('cat-max').value) ?? Infinity];
   const slug = $('cat-categoria').value, baixou = $('cat-baixou').checked;
   const ordens = {
-    ofertas: (a, b) => b.ofertas - a.ofertas || a.preco - b.preco,
     menor: (a, b) => a.preco - b.preco,
     maior: (a, b) => b.preco - a.preco,
     queda: (a, b) => a.queda - b.queda,
+    nome: (a, b) => a.nome < b.nome ? -1 : a.nome > b.nome ? 1 : a.preco - b.preco,
   };
   const lista = catalogo.itens.filter((i) => (!slug || i.slug === slug) && i.preco >= min && i.preco <= max
-    && (!baixou || i.queda < 0) && termos.every((t) => i.texto.includes(t))).sort(ordens[$('cat-ordem').value]);
-  $('cat-contagem').textContent = `${milhar(lista.length)} produto${lista.length === 1 ? '' : 's'}`;
-  $('cat-lista').innerHTML = lista.slice(0, catalogo.mostrar).map(htmlItem).join('')
-    || `<p class="vazio">${catalogo.itens.length ? 'Nenhum produto com esses filtros.' : 'Esta parte do catálogo ainda não foi lida.'}</p>`;
+    && (!baixou || i.queda < 0) && lojaPassa(i.lojaId) && termos.every((t) => i.texto.includes(t))).sort(ordens[$('cat-ordem').value]);
+  $('cat-contagem').textContent = `${milhar(lista.length)} oferta${lista.length === 1 ? '' : 's'}`;
+  $('cat-lista').innerHTML = lista.slice(0, catalogo.mostrar).map(htmlOferta).join('')
+    || `<p class="vazio">${catalogo.itens.length ? nadaEncontrado() : 'Esta parte do catálogo ainda não foi lida.'}</p>`;
   $('cat-mais').hidden = lista.length <= catalogo.mostrar;
-}
-function htmlItem(i) {
-  const foto = i.foto ? link(catalogo.indice.fotos + i.foto) : '';
-  const mudou = i.queda
-    ? `<div class="delta ${i.queda < 0 ? 'caiu' : 'subiu'}">${i.queda < 0 ? '▼' : '▲'} ${Math.abs(i.queda).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}% desde ${diaMes(i.mudou_em)}</div>` : '';
-  return `<div class="card item">
-    ${foto ? `<img class="foto" src="${foto}" alt="" loading="lazy" width="64" height="64">` : '<div class="foto sem-foto">sem foto</div>'}
-    <div><a class="nome" href="${link(catalogo.indice.site + i.link)}" target="_blank" rel="noopener">${esc(i.nome)}</a>
-      <div class="meta"><span>${esc(i.categoria)}</span><span>${i.loja ? esc(i.loja) : `${i.ofertas} oferta${i.ofertas === 1 ? '' : 's'}`}</span></div></div>
-    <div class="valores"><div class="usd">${usd(i.preco)}</div><div class="brl">${emReal(i.preco)}</div>${mudou}${caixaAcompanhar(i.link, i.nome)}</div></div>`;
 }
 async function carregarCatalogo() {
   try {
@@ -98,8 +94,9 @@ async function carregarCatalogo() {
   const slugs = Object.values(grupos).flatMap(Object.keys), prontas = slugs.filter((s) => categorias[s]?.lido_em);
   const erros = slugs.filter((s) => categorias[s]?.erro);
   const total = Object.values(categorias).reduce((s, c) => s + c.itens, 0);
-  $('cat-situacao').textContent = `${milhar(total)} produtos · ${prontas.length} de ${slugs.length} categorias lidas`
+  $('cat-situacao').textContent = `${milhar(total)} ofertas · ${prontas.length} de ${slugs.length} categorias lidas`
     + (erros.length ? ` · ⚠ com erro: ${erros.map((s) => `${s} (${categorias[s].erro})`).join('; ')}` : '');
+  aprenderLojas(catalogo.indice.lojas || {});
   await abrirGrupo(catalogo.grupo || Object.keys(grupos)[0], Boolean(catalogo.grupo));
 }
 
@@ -124,7 +121,7 @@ $('cat-grupos').addEventListener('click', (e) => {
   if (b) { $('cat-categoria').value = ''; abrirGrupo(b.dataset.grupo); }
 });
 $('cat-lista').addEventListener('change', (e) => {
-  const { slug, nome, preco } = catalogo.itens.find((i) => i.link === e.target.dataset.acompanhar);
+  const { slug, nome, preco } = catalogo.itens.find((i) => i.chave === e.target.dataset.acompanhar);
   marcar(e.target.dataset.acompanhar, { slug, nome, preco });
 });
 let esperaDigitar;

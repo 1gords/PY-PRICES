@@ -2,12 +2,19 @@
 
 **Site:** https://1gords.github.io/PY-PRICES/
 
-Site que mostra o menor preço de cada produto nas lojas do Paraguai, em dólar e em real, com histórico e avisos.
+Site que mostra as ofertas das lojas do Paraguai, em dólar e em real, com histórico e avisos. **Cada card é uma oferta de uma loja só, com o link direto dela.**
 Os preços vêm do [Compras Paraguai](https://www.comprasparaguai.com.br). O GitHub faz tudo sozinho e de graça: lê os preços a cada 6 horas, salva e atualiza o site.
 
 ## As duas abas
-- **Catálogo:** todos os produtos das categorias escolhidas (perfumes, celulares, TVs, tablets, periféricos, peças de PC, roupas, tênis e acessórios). Lido 1 vez por dia; a leitura completa leva entre 1 e 5 horas, porque o robô respeita o limite de velocidade do site. Se parar no meio, continua de onde estava. Mostra o **menor preço** de cada produto; para ver todas as lojas, clique no nome.
-- **Acompanhados:** os produtos escolhidos por você, com todas as lojas, gráfico e avisos. Lidos a cada 6 horas.
+- **Catálogo:** todas as ofertas das categorias escolhidas (perfumes, celulares, TVs, tablets, periféricos, peças de PC, roupas, tênis e acessórios). Lido 1 vez por dia; a leitura completa leva entre 1 e 5 horas, porque o robô respeita o limite de velocidade do site. Se parar no meio, continua de onde estava. O mesmo produto aparece uma vez para cada loja.
+- **Acompanhados:** o que você escolheu, com gráfico, preço-alvo e avisos. Lidos a cada 6 horas.
+
+O link de cada oferta abre o anúncio daquela loja no Compras Paraguai, que tem o botão "Ver no site da loja". **Copiar** leva nome, loja, preço e esse link.
+
+## Lojas confiáveis
+- Toque na ☆ ao lado do nome da loja, ou no botão **Lojas confiáveis**, que mostra a lista com busca.
+- As ofertas delas ganham o selo **Loja confiável**. **Filtrar por loja** e **Apenas lojas confiáveis** valem nas duas abas.
+- A lista fica salva só naquele navegador.
 
 ## Usar no PC
 - **Ligar:** dois cliques em `abrir.bat`. Ele abre a tela (http://127.0.0.1:5010) e lê os acompanhados a cada 6 horas e o catálogo 1 vez por dia, enquanto a janela preta estiver aberta. Se ficou desligado por mais de 6 horas, lê assim que ligar.
@@ -31,7 +38,10 @@ Edite `config/catalogo.json`. Cada categoria é `"endereço": "nome na tela"`. O
 - Tirar um produto apaga o histórico dele. O limite é de 200 itens.
 - Quem faz a mudança é o `acompanhar.py`; a resposta aparece no próprio pedido, na aba Issues.
 
-### Direto no arquivo (para pôr preço-alvo)
+### Preço-alvo
+Na aba Acompanhados, abra **Histórico e preço-alvo**, escreva o valor em **Meu alvo US$** e toque em **Enviar**. Apagar o valor tira o alvo. O robô só usa o alvo depois do envio.
+
+### Direto no arquivo
 Edite `config/targets.json`. Cada item de `targets` é uma destas formas:
 
 - **Por endereço:** `{ "category_id": "tvs", "product_url": "https://www.comprasparaguai.com.br/...", "target_usd": 300 }` (é o que o site cria)
@@ -43,9 +53,9 @@ Regras importantes:
 - Todas as palavras da busca precisam estar no endereço do produto. Escreva como o site escreve e **confira o nome que apareceu na tela**: "redmi note 15 pro" pode trazer o "Pro Plus".
 - O produto escolhido na primeira leitura fica fixo, para o histórico não misturar modelos. Para trocar, mude o texto da busca.
 - `target_usd` (opcional) é o preço que dispara aviso. `category_id` precisa existir em `categories`.
-- `favorite_stores` (opcional): códigos de lojas, por exemplo `["cellshop", "nissei"]`. Com isso preenchido, "voltou ao estoque" só avisa dessas lojas. O código é o fim do endereço da loja no site (`/lojas/cellshop/`).
-
-As estrelas das lojas e o "Meu alvo" da tela ficam só no seu navegador. O robô que manda avisos **não enxerga** esses dois; ele usa o `targets.json`.
+- `"watched": false` (opcional) continua lendo o item, mas sem avisos.
+- Uma busca ou categoria traz o produto com **todas as lojas**; cada loja vira um card, e o alvo vale para o menor preço entre elas.
+- `alerts_config`: liga e desliga os avisos (`enabled`), a queda (`price_drop`) e o alvo (`target_reached`). `cooldown_days` é por quantos dias não repetir um aviso igual ou pior.
 
 ## Como roda na nuvem
 Já está publicado em https://github.com/1gords/PY-PRICES, em repositório **público** (é o que deixa tudo grátis). Qualquer pessoa pode ver o código, a lista de produtos e os preços-alvo, então nunca escreva senha, chave ou dado pessoal nos arquivos.
@@ -66,12 +76,13 @@ Em **Settings → Secrets and variables → Actions → New repository secret**,
 | `TELEGRAM_BOT_TOKEN` | Código que o @BotFather dá ao criar um bot |
 | `TELEGRAM_CHAT_ID` | Número da sua conversa com o bot |
 
-Avisa quando: o preço chega no `target_usd`, bate o menor valor em 30 dias, ou uma loja volta a ter estoque.
+Só avisa de item acompanhado, e só quando o menor preço **cai** em relação à última leitura ou **chega no preço-alvo**. O alvo avisa uma vez, e de novo só se o preço subir e voltar. Em "Atualizado há…", no topo do site, aparece se cada canal está ligado.
 
 ## O que é cada arquivo
 | Arquivo | Para que serve |
 |---|---|
 | `scraper.py` | O robô que lê o site, compara com a leitura anterior e avisa |
+| `notifier.py` | Monta e envia os avisos do Telegram e do Discord |
 | `catalogo.py` | O robô que lê as categorias inteiras |
 | `acompanhar.py` | Muda a lista de acompanhados com o pedido enviado pelo site |
 | `test_scraper.py`, `test_catalogo.py` | Testes dos robôs, sem internet |
@@ -91,12 +102,12 @@ Avisa quando: o preço chega no `target_usd`, bate o menor valor em 30 dias, ou 
 - Nos campos de preço, `1.200` é mil e duzentos. Em "Meu dólar", `5.659` é cinco reais e sessenta e seis centavos.
 - Se um aviso falhar no envio, ele vai na rodada seguinte.
 - O dólar vem da AwesomeAPI. Se ela falhar, vem do Banco Central, que só tem o comercial; o turismo fica com o último valor e a data ao lado.
-- Muitos produtos do catálogo são anúncio de uma loja só. Eles também podem ser acompanhados, mas mostram só aquela loja e o histórico começa do zero.
+- Acompanhar uma oferta do catálogo segue só aquela loja, e o histórico começa do zero.
+- Foto que falta ou não abre vira um ícone, sem atrapalhar o resto.
 - O catálogo não manda avisos e não tem gráfico: guarda o preço antes da última mudança e o menor já visto.
 - No catálogo, preços muito baixos podem ser erro de cadastro do site; não há filtro para eles ali.
-- Mostra **uma oferta por loja**: a mais barata.
-- A variação ▼/▲ compara com a **leitura anterior** (6 horas antes), então na maior parte do tempo mostra "sem mudança".
-- Loja que some da página do produto conta como "indisponível".
+- A variação ▼/▲ é a última mudança de preço daquela oferta, mostrada por 7 dias.
+- Oferta que some da página do produto conta como "indisponível".
 - Se a leitura de um produto falhar, os dados anteriores ficam na tela com o selo **DADO ANTIGO**.
 - Antes do início do acompanhamento, o histórico é o menor preço de cada mês segundo o site. Valores absurdos (menos da metade do normal) são descartados.
 - Às vezes o site mistura outro produto na lista (já apareceu um controle de Xbox entre celulares). Por isso o robô ignora ofertas abaixo da metade do preço típico; uma promoção real tão grande também seria ignorada. Confirme antes de comprar.

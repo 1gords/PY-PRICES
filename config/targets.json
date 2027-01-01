@@ -1,5 +1,5 @@
 {
-  "favorite_stores": [],
+  "alerts_config": { "enabled": true, "price_drop": true, "target_reached": true, "cooldown_days": 7 },
   "categories": [
     {
       "id": "celulares",

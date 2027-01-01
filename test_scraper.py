@@ -8,15 +8,16 @@ from unittest.mock import patch
 import httpx
 
 import acompanhar
+import notifier
 import scraper as s
 
 D1, D2 = "2026-01-10T12:00:00+00:00", "2026-01-11T12:00:00+00:00"
 CONFIG = {"categories": [], "targets": [{"category_id": "c", "search_term": "fone x", "target_usd": 90}]}
 
 
-def oferta(loja, preco):
-    return f'''<div class="promocao-produtos-item tem-linha-de-acoes"><div class="promocao-item-nome">
-      <a href="/o__{loja}1/">o</a></div><div class="promocao-item-preco-oferta"><strong>{preco}</strong></div>
+def oferta(loja, preco, anuncio=1):
+    return f'''<div class="promocao-produtos-item tem-linha-de-acoes"><div class="promocao-item-img"><img data-src="https://fotos/{loja}.webp"></div>
+      <div class="promocao-item-nome"><a href="/o__{loja}{anuncio}/">Fone {loja}</a></div><div class="promocao-item-preco-oferta"><strong>{preco}</strong></div>
       <a href="/lojas/{loja}/"><img alt="{loja.upper()}"></a></div>'''
 
 
@@ -39,7 +40,7 @@ class Testes(unittest.TestCase):
                 return httpx.Response(200, text=BUSCA)
             return httpx.Response(status, text=html)
 
-        with patch.object(s, "RITMO", s.Ritmo(0)), patch.object(s, "enviar", return_value=envio) as self.enviar, \
+        with patch.object(s, "RITMO", s.Ritmo(0)), patch.object(notifier, "enviar", return_value=envio) as self.enviar, \
                 httpx.Client(transport=httpx.MockTransport(responder)) as cliente, patch("builtins.print"):
             return s.rodar(CONFIG, copy.deepcopy(banco or {}), cliente, agora)
 
@@ -62,7 +63,7 @@ class Testes(unittest.TestCase):
         self.enviar.assert_not_called()
 
     def test_ignora_produto_misturado(self):
-        ofertas = [oferta("a", "US$ 20,00"), oferta("a", "US$ 101,00"), oferta("b", "US$ 100,00"), oferta("c", "US$ 99,00")]
+        ofertas = [oferta("a", "US$ 20,00"), oferta("a", "US$ 101,00", 2), oferta("b", "US$ 100,00"), oferta("c", "US$ 99,00")]
         p = self.rodada(pagina(*ofertas))["products"][0]
         self.assertEqual([o["price_usd"] for o in p["offers"]], [99, 100, 101])
 
@@ -87,18 +88,63 @@ class Testes(unittest.TestCase):
         b = self.rodada(pagina(oferta("a", "US$ 85,00")), b, D2)
         self.enviar.assert_called_once()
         self.assertIn("alvo", self.enviar.call_args[0][0])
-        self.assertNotIn("30 dias", self.enviar.call_args[0][0])
+        self.assertNotIn("Baixou", self.enviar.call_args[0][0])
         self.rodada(pagina(oferta("a", "US$ 85,00")), b, D2)
         self.enviar.assert_not_called()
 
     def test_aviso_que_falhou_vai_na_rodada_seguinte(self):
-        a, b_ = oferta("a", "US$ 100,00"), oferta("b", "US$ 120,00")
-        banco = self.rodada(pagina(a), self.rodada(pagina(a, b_)), D2)
-        banco = self.rodada(pagina(a, b_), banco, D2, envio=(False, ["Discord: ConnectError"]))
-        banco = self.rodada(pagina(a, b_), banco, D2)
-        self.assertIn("Voltou ao estoque: B", self.enviar.call_args[0][0])
-        self.rodada(pagina(a, b_), banco, D2)
+        cem, noventa_e_cinco = pagina(oferta("a", "US$ 100,00")), pagina(oferta("a", "US$ 95,00"))
+        banco = self.rodada(noventa_e_cinco, self.rodada(cem), D2, envio=(False, ["discord: ConnectError"]))
+        banco = self.rodada(noventa_e_cinco, banco, D2)
+        self.assertIn("Baixou de US$ 100.00 para US$ 95.00", self.enviar.call_args[0][0])
+        self.assertIn("/o__a1/", self.enviar.call_args[0][0])
+        self.rodada(noventa_e_cinco, banco, D2)
         self.enviar.assert_not_called()
+
+    def test_so_avisa_queda_de_item_acompanhado(self):
+        antes = self.rodada(pagina(oferta("a", "US$ 100,00"), oferta("b", "US$ 120,00")))
+        for depois in (pagina(oferta("a", "US$ 101,00")), pagina(oferta("a", "US$ 100,00"), oferta("c", "US$ 110,00"))):
+            self.rodada(depois, antes, D2)
+            self.enviar.assert_not_called()
+        for extra in ({"watched": False}, {"target_usd": None}):
+            with patch.dict(CONFIG, {"targets": [{**CONFIG["targets"][0], **extra}]}):
+                b = self.rodada(pagina(oferta("a", "US$ 80,00")), antes, D2)
+            self.assertEqual(self.enviar.called, "target_usd" in extra)
+            self.assertEqual(b["products"][0]["watched"], "target_usd" in extra)
+        with patch.dict(CONFIG, {"alerts_config": {"enabled": False}}):
+            self.rodada(pagina(oferta("a", "US$ 80,00")), antes, D2)
+        self.enviar.assert_not_called()
+
+    def test_sobe_e_desce_nao_repete_aviso(self):
+        banco = self.rodada(pagina(oferta("a", "US$ 100,00")))
+        for preco, avisa in ((95, True), (99, False), (95, False), (94, True)):
+            banco = self.rodada(pagina(oferta("a", f"US$ {preco},00")), banco, D2)
+            self.assertEqual(self.enviar.called, avisa, preco)
+
+    def test_canais_sem_mostrar_chaves(self):
+        with patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "SEGREDO", "TELEGRAM_CHAT_ID": "7", "DISCORD_WEBHOOK_URL": ""}):
+            b = self.rodada(pagina(oferta("a", "US$ 100,00")))
+            self.assertEqual(notifier.montar_envios("oi"), [("telegram", "https://api.telegram.org/botSEGREDO/sendMessage", {"chat_id": "7", "text": "oi"})])
+        self.assertEqual(b["alerts_config"]["channels"], {"telegram": True, "discord": False})
+        self.assertNotIn("SEGREDO", str(b))
+
+    def test_cada_anuncio_e_uma_oferta_com_variacao(self):
+        banco = self.rodada(pagina(oferta("a", "US$ 100,00"), oferta("a", "US$ 120,00", 2)))
+        banco = self.rodada(pagina(oferta("a", "US$ 100,00"), oferta("a", "US$ 90,00", 2)), banco, D2)
+        um, dois = banco["products"][0]["offers"]
+        self.assertEqual((um["offer_url"], um["product_name"], um["delta_usd"], um["delta_pct"], um["changed_on"]), (s.SITE + "/o__a2/", "Fone a", -30, -25, "2026-01-11"))
+        self.assertEqual((dois["price_usd"], dois["delta_usd"]), (100, None))
+
+    def test_foto_com_problema_nao_derruba(self):
+        lido = {"image_url": None, "offers": [{"image_url": u} for u in ("https://f/boa", "https://f/ruim", "https://f/cai", "http://[quebrado")]}
+
+        def fotos(pedido):
+            if "cai" in pedido.url.path:
+                raise httpx.ConnectError("x")
+            return httpx.Response(200 if "boa" in pedido.url.path else 403)
+        with httpx.Client(transport=httpx.MockTransport(fotos)) as cliente:
+            s.conferir_imagens(cliente, lido, None)
+        self.assertEqual([i["image_status"] for i in (lido, *lido["offers"])], ["fallback", "ok", "fallback", "fallback", "fallback"])
 
     def test_gravar_espera_o_windows_soltar_o_arquivo(self):
         with tempfile.TemporaryDirectory() as pasta, patch.object(s.time, "sleep"):
@@ -119,7 +165,7 @@ class Testes(unittest.TestCase):
         self.assertEqual([o["in_stock"] for o in banco["products"][0]["offers"]], [True, False])
         banco = self.rodada(pagina(a, b), banco, D2)
         self.assertTrue(banco["products"][0]["back_in_stock"])
-        self.enviar.assert_called_once()
+        self.enviar.assert_not_called()
         banco = self.rodada(pagina(a, b), banco, D2)
         self.assertFalse(banco["products"][0]["back_in_stock"])
         self.enviar.assert_not_called()
@@ -158,11 +204,18 @@ class Testes(unittest.TestCase):
         produtos = [{"source_url": s.SITE + l, "search_term": t} for l, t in (("/fone-x_1/", "fone x"), ("/d_2/", "u"), ("/d_3/", "u"))]
         pedido = ("texto\n+ hd-ssd /ssd__9/\n+ hd-ssd /ssd__9/\n+ tv /fone-x_1/\n- /d_2/\n- /nao-tem_8/\n"
                   "+ tv https://outro.site/x_1/\n+ tv /a_1/ $(rm)\n")
-        self.assertEqual(acompanhar.aplicar(config, produtos, {"Peças de PC": {"hd-ssd": "HD"}}, pedido), (1, 1, 0))
+        self.assertEqual(acompanhar.aplicar(config, produtos, {"Peças de PC": {"hd-ssd": "HD"}}, pedido), (1, 1, 0, 0))
         self.assertEqual(config["targets"], [
             {"category_id": "c", "search_term": "fone x", "target_usd": 90}, {"category_id": "c", "product_url": s.SITE + "/d_3/"},
             {"category_id": "pecas-de-pc", "product_url": s.SITE + "/ssd__9/"}])
         self.assertEqual(config["categories"][-1], {"id": "pecas-de-pc", "name": "Peças de PC", "slug": "pecas-de-pc"})
+
+    def test_mudar_preco_alvo(self):
+        config = {"categories": [], "targets": [{"category_id": "c", "search_term": "fone x", "target_usd": 90}, {"category_id": "c", "category_url": "u"}]}
+        produtos = [{"source_url": s.SITE + l, "search_term": t} for l, t in (("/fone-x_1/", "fone x"), ("/d_2/", "u"), ("/d_3/", "u"))]
+        self.assertEqual(acompanhar.aplicar(config, produtos, {}, "= 0 /fone-x_1/\n= 50.5 /d_3/\n= 9 /nada_9/\n= x /d_2/"), (0, 0, 2, 0))
+        self.assertEqual(config["targets"], [{"category_id": "c", "search_term": "fone x"}, {"category_id": "c", "product_url": s.SITE + "/d_2/"},
+                                             {"category_id": "c", "product_url": s.SITE + "/d_3/", "target_usd": 50.5}])
 
     def test_dia_de_brasilia(self):
         b = self.rodada(pagina(oferta("a", "US$ 100,00")), agora="2026-01-11T02:00:00+00:00")
@@ -187,8 +240,8 @@ class Testes(unittest.TestCase):
 
     def test_token_nao_vaza_no_erro(self):
         with patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "SEGREDO", "TELEGRAM_CHAT_ID": "1", "DISCORD_WEBHOOK_URL": ""}), \
-                patch.object(s.httpx, "post", side_effect=httpx.ConnectError("falhou em botSEGREDO")):
-            enviado, falhas = s.enviar("oi")
+                patch.object(notifier.httpx, "post", side_effect=httpx.ConnectError("falhou em botSEGREDO")):
+            enviado, falhas = notifier.enviar("oi")
         self.assertFalse(enviado)
         self.assertNotIn("SEGREDO", str(falhas))
 

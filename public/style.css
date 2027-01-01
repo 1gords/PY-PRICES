@@ -53,13 +53,26 @@ h1 { margin: 0; font-size: 18px; }
 .card > summary::-webkit-details-marker { display: none; }
 .card > summary:hover { background: var(--alto); border-radius: 8px; }
 .foto { width: 64px; height: 64px; background: #fff; border-radius: 6px; object-fit: contain; }
-.sem-foto { display: grid; place-items: center; background: var(--alto); color: var(--fraco); font-size: 11px; text-align: center; }
-#cat-mais { display: block; margin: 16px auto; }
+.sem-foto { display: grid; place-items: center; background: var(--alto); color: var(--fraco); }
+.mais { display: block; margin: 16px auto; }
 #cat-situacao { overflow-wrap: anywhere; }
 .nome { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; font-size: 14px; color: var(--fraco); }
 .selo { padding: 0 6px; border: 1px solid currentColor; border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--texto); }
 .selo.velho { color: var(--atencao); }
+.selo.confiavel { color: var(--bom); }
+.meta.loja { gap: 0 4px; margin-top: 0; color: var(--texto); }
+.meta.loja .estrela { margin-left: -8px; }
+.botoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 12px; }
+.botoes .copiar { min-height: 36px; }
+.abrir { grid-column: 2 / -1; font-size: 14px; color: var(--fraco); text-decoration: underline; }
+.lojas-barra { padding-top: 16px; }
+#lojas { width: min(420px, calc(100vw - 32px)); max-height: 80vh; padding: 16px; background: var(--bloco); color: var(--texto); border: 1px solid var(--campo); border-radius: 8px; }
+#lojas::backdrop { background: rgb(0 0 0 / .6); }
+#lojas h2 { margin-top: 0; }
+#lojas-busca { width: 100%; }
+#lojas-lista { height: 40vh; margin: 12px 0; overflow: auto; }
+#lojas-lista label { display: flex; align-items: center; gap: 10px; min-height: 40px; }
 .valores { text-align: right; white-space: nowrap; }
 .usd { font-size: 20px; font-weight: 600; line-height: 1.25; }
 .brl, .delta { font-size: 14px; color: var(--fraco); }
@@ -87,8 +100,7 @@ table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { font-weight: 400; color: var(--fraco); text-align: left; }
 th, td { padding: 6px 8px; border-bottom: 1px solid var(--borda); }
 .num { text-align: right; white-space: nowrap; }
-.status-celular { display: none; color: var(--fraco); }
-.sem-estoque { color: var(--fraco); }
+.sem-estoque .usd, .sem-estoque .nome { color: var(--fraco); }
 .estrela { width: 36px; height: 36px; background: none; border: 0; font-size: 20px; line-height: 1; }
 .estrela[aria-pressed=false] { color: var(--fraco); }
 .vazio { padding: 32px 16px; text-align: center; color: var(--fraco); border: 1px dashed var(--borda); border-radius: 8px; }
@@ -105,13 +117,11 @@ h2 { margin: 16px 0 8px; font-size: 16px; }
   .foto { width: 48px; height: 48px; }
   .item.simples { grid-template-columns: 1fr; }
   .item.simples .valores { grid-column: 1; }
-  .acompanhar { width: 100%; justify-content: flex-start; }
+  .botoes { width: 100%; justify-content: space-between; }
   .valores { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; text-align: left; }
   .corpo { padding: 4px 12px 12px; }
   .dolar label[for=dolar-tipo] { display: none; }
   .backup button { min-height: 36px; padding: 0 8px; }
   th, td { padding: 4px; font-size: 13px; }
   .copiar { padding: 0 8px; font-size: 13px; }
-  .status { display: none; }
-  .status-celular { display: block; }
 }
