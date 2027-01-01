@@ -8,6 +8,7 @@ const prefs = {
   favoritas: [], // ids das lojas confiáveis
   produtos: {}, tirar: [], enviado: [], alvos: {}, loja: '', dolarTipo: 'commercial_brl', dolarManual: null,
   soConfiaveis: false, ocultar: true, ordem: 'preco', graficoEmReal: false,
+  menuFechado: false, filtrosAbertos: null, // null = aberto só em tela grande
 };
 try { Object.assign(prefs, JSON.parse(localStorage.getItem(CHAVE))); } catch { /* sem dados salvos ou bloqueado */ }
 function salvar() {
@@ -90,7 +91,7 @@ function desenharEnvio() {
       + (vao.length < total ? ` (vão ${vao.length} por vez)` : '');
   $('envio-botao').href = url;
   $('envio-botao').textContent = enviado ? 'Enviar de novo' : 'Enviar';
-  $('esperando').innerHTML = novos.length ? `<h2>Esperando o robô</h2>${novos.map(([chave, f]) => `<div class="card item simples">
+  $('esperando').innerHTML = novos.length ? `<h3 class="rotulo">Esperando o robô</h3>${novos.map(([chave, f]) => `<div class="card item simples">
     <div><a class="nome" href="https://www.comprasparaguai.com.br${esc(chave)}" target="_blank" rel="noopener">${esc(f.nome)}</a></div>
     <div class="valores"><div class="usd">${usd(f.preco)}</div>${caixaAcompanhar(chave, f.nome)}</div></div>`).join('')}` : '';
 }
@@ -166,11 +167,11 @@ function filtradas() {
 function desenharSaude() {
   const { last_run_utc: quando, status, errors } = banco.meta;
   const min = Math.max(0, Math.round((Date.now() - new Date(quando)) / 60000));
-  const tempo = min < 60 ? `${min} min` : min < 2880 ? `${Math.floor(min / 60)} h` : `${Math.floor(min / 1440)} dias`;
+  const tempo = min < 60 ? `${min}min` : min < 2880 ? `${Math.floor(min / 60)}h` : `${Math.floor(min / 1440)} dias`;
   const atrasado = min > HORAS_ATRASADO * 60;
   const alerta = atrasado || status !== 'ok';
   $('saude').classList.toggle('alerta', alerta);
-  $('saude-resumo').textContent = `${alerta ? '⚠ ' : ''}Atualizado há ${tempo}` + (errors.length ? ` · ${errors.length} erro${errors.length > 1 ? 's' : ''}` : '');
+  $('saude-resumo').innerHTML = `${alerta ? '⚠ ' : ''}Att há ${tempo}` + (errors.length ? `<span class="erros"> · ${errors.length} erro${errors.length > 1 ? 's' : ''}</span>` : '');
   $('saude-detalhe').innerHTML = `<p>Última leitura: ${new Date(quando).toLocaleString('pt-BR')}</p>`
     + (atrasado ? '<p>A leitura automática está atrasada.</p>' : '')
     + (errors.length ? `<ul>${errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : '<p>Sem erros.</p>')
@@ -191,15 +192,29 @@ function desenharDolar() {
     $('dolar-tipo').querySelector(`[value=${tipo}]`).textContent = nome + (v ? ` R$ ${v.toFixed(2).replace('.', ',')}${velho}` : ' (sem dados)');
   }
   $('dolar-tipo').value = prefs.dolarTipo;
+  desenharCotacao();
 }
+function desenharCotacao() {
+  $('dolar-resumo').textContent = cotacao() ? cotacao().toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '—';
+}
+// Topo do menu: os produtos acompanhados, com o menor preço de cada um.
+function desenharMenuProdutos() {
+  $('menu-produtos').innerHTML = banco.products.map((p) => `<button type="button" data-produto="${esc(p.name)}"><span>${esc(p.name)}</span><span class="numero">${usd(p.lowest_usd)}</span></button>`).join('')
+    || '<p class="nota">Marque "Acompanhar" em uma oferta do Catálogo.</p>';
+}
+// O que está filtrado agora, para ler mesmo com os filtros recolhidos.
+function desenharResumo(partes) {
+  $('filtros-resumo').textContent = [...partes, prefs.loja && (nomesLojas[prefs.loja] || prefs.loja), prefs.soConfiaveis && 'só confiáveis'].filter(Boolean).join(' · ');
+}
+const textoMarca = (v) => v === '-' ? 'sem marca' : v;
 function htmlVariacao(o) {
   const pct = mudancaRecente(o);
-  if (!pct) return '<div class="delta">sem mudança</div>';
+  if (!pct) return '<div class="delta parado">sem mudança</div>';
   return `<div class="delta ${pct < 0 ? 'caiu' : 'subiu'}">${pct < 0 ? '▼' : '▲'} ${usd(Math.abs(o.preco - o.anterior))} (${Math.abs(pct).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%) desde ${diaMes(o.mudou_em).slice(0, 5)}</div>`;
 }
 // Foto que falta ou não abre vira este quadro, do mesmo tamanho.
 const SEM_FOTO = '<div class="foto sem-foto" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg></div>';
-const htmlFoto = (url) => /^https:\/\//.test(url || '') ? `<img class="foto" src="${esc(url)}" alt="" loading="lazy" width="64" height="64">` : SEM_FOTO;
+const htmlFoto = (url) => /^https:\/\//.test(url || '') ? `<img class="foto" src="${esc(url)}" alt="" loading="lazy" width="72" height="72">` : SEM_FOTO;
 document.addEventListener('error', (e) => { if (e.target.matches?.('img.foto')) e.target.outerHTML = SEM_FOTO; }, true);
 function minimo30(p) {
   // Só vale como selo se o preço já foi maior no período; preço parado não é novidade.
@@ -220,7 +235,7 @@ function htmlOferta(o) {
   ].filter(Boolean).join('');
   const miolo = `${htmlFoto(o.foto)}
     <div><a class="nome" href="${link(o.url)}" target="_blank" rel="noopener">${esc(o.nome)}</a>
-      <div class="meta loja"><button type="button" class="estrela" data-confiavel="${esc(o.lojaId)}" aria-pressed="${ok}" aria-label="Loja confiável: ${esc(o.loja)}">${ok ? '★' : '☆'}</button><strong>${esc(o.loja)}</strong></div>
+      <div class="meta loja"><button type="button" class="estrela" data-confiavel="${esc(o.lojaId)}" aria-pressed="${ok}" aria-label="Loja confiável: ${esc(o.loja)}">${ok ? '★' : '☆'}</button><span>${esc(o.loja)}</span></div>
       <div class="meta"><span>${esc(o.categoria)}</span><span>${o.estoque ? 'Disponível' : 'Indisponível'}</span>${selos}</div></div>
     <div class="valores"><div class="usd">${usd(o.preco)}</div><div class="brl">${emReal(o.preco)}</div>${htmlVariacao(o)}
       <div class="botoes">${caixaAcompanhar(o.chave, o.nome, p?.offers.length > 1 ? 'Acompanhar todas' : 'Acompanhar')}
@@ -285,6 +300,7 @@ function preencher(card) {
 }
 function desenharLista() {
   const ofertas = filtradas();
+  if (!$('aba-acompanhados').hidden) desenharResumo([nomeCategoria(categoria) || 'Todas as categorias', textoMarca($('marca').value), prefs.ocultar && 'só disponíveis']);
   $('contagem').textContent = `${ofertas.length} oferta${ofertas.length === 1 ? '' : 's'}`;
   $('lista').innerHTML = ofertas.slice(0, mostrar).map(htmlOferta).join('')
     || `<p class="vazio">${banco.products.length ? nadaEncontrado() : 'Nenhum produto acompanhado.<br>Marque "Acompanhar" em uma oferta do Catálogo.'}</p>`;
@@ -386,17 +402,59 @@ for (const [id, pref, campo] of [['loja', 'loja', 'value'], ['ordem', 'ordem', '
 $('dolar-manual').value = prefs.dolarManual ? String(prefs.dolarManual).replace('.', ',') : '';
 $('dolar-tipo').addEventListener('change', () => {
   prefs.dolarTipo = $('dolar-tipo').value;
-  salvar(); if (banco) desenharLista();
+  salvar(); desenharCotacao(); if (banco) desenharLista();
   if (prefs.dolarTipo === 'manual' && !prefs.dolarManual) $('dolar-manual').focus();
 });
 $('dolar-manual').addEventListener('input', () => {
   prefs.dolarManual = numero($('dolar-manual').value, false);
   prefs.dolarTipo = prefs.dolarManual ? 'manual' : 'commercial_brl';
   $('dolar-tipo').value = prefs.dolarTipo;
-  salvar(); if (banco) desenharLista();
+  salvar(); desenharCotacao(); if (banco) desenharLista();
 });
 $('backup-json').addEventListener('click', () => banco && baixarArquivo('precos-paraguai.json', 'application/json', JSON.stringify({ ...banco, local: prefs }, null, 2)));
 $('backup-csv').addEventListener('click', () => banco && baixarArquivo('precos-paraguai.csv', 'text/csv;charset=utf-8', csv()));
+
+// ---------- Menu lateral, filtros e painéis ----------
+const celular = matchMedia('(max-width: 899px)');
+let gaveta = false; // no celular o menu abre por cima; no PC fica fixo ou recolhido nos ícones
+function desenharMenu() {
+  const aberto = celular.matches ? gaveta : !prefs.menuFechado;
+  document.body.classList.toggle('menu-aberto', aberto);
+  $('menu-botao').setAttribute('aria-expanded', aberto);
+  $('conteudo').inert = celular.matches && gaveta;
+}
+function fecharGaveta() {
+  if (!gaveta) return;
+  gaveta = false; desenharMenu(); $('menu-botao').focus();
+}
+$('menu-botao').addEventListener('click', () => {
+  if (celular.matches) gaveta = !gaveta; else { prefs.menuFechado = !prefs.menuFechado; salvar(); }
+  desenharMenu();
+});
+$('veu').addEventListener('click', fecharGaveta);
+celular.addEventListener('change', () => { gaveta = false; desenharMenu(); });
+$('menu-produtos').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  categoria = ''; $('marca').value = ''; $('busca').value = b.dataset.produto; mostrar = POR_VEZ;
+  desenharFiltros(); irPara('acompanhados');
+});
+desenharMenu();
+
+$('doca').open = prefs.filtrosAbertos ?? matchMedia('(min-width: 900px) and (min-height: 760px)').matches;
+$('doca').querySelector('summary').addEventListener('click', () => { prefs.filtrosAbertos = !$('doca').open; salvar(); });
+// Os filtros ficam sempre à mão, então a lista volta ao começo quando um deles muda.
+$('doca').addEventListener('change', () => scrollTo(0, 0));
+$('doca').addEventListener('click', (e) => { if (e.target.closest('.pills button')) scrollTo(0, 0); });
+
+// Os painéis do topo fecham com Esc ou ao tocar fora.
+const paineis = [$('saude'), $('dolar')];
+document.addEventListener('click', (e) => { for (const d of paineis) if (!d.contains(e.target)) d.open = false; });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  for (const d of paineis) if (d.open) { d.open = false; d.querySelector('summary').focus(); }
+  fecharGaveta();
+});
 
 async function carregar() {
   try {
@@ -406,7 +464,7 @@ async function carregar() {
     if (novo.meta.last_run_utc !== banco?.meta.last_run_utc) {
       banco = novo;
       conferirPendentes();
-      desenharFiltros(); desenharDolar(); desenharLista(); desenharEnvio();
+      desenharFiltros(); desenharDolar(); desenharMenuProdutos(); desenharLista(); desenharEnvio();
       globalThis.desenharCatalogo?.(true); // as caixas "Acompanhar" dependem da lista do robô
     }
   } catch {
@@ -419,3 +477,4 @@ async function carregar() {
 }
 carregar();
 setInterval(carregar, 5 * 60000);
+setInterval(() => banco && desenharSaude(), 60000);

@@ -5,6 +5,11 @@
 Site que mostra as ofertas das lojas do Paraguai, em dólar e em real, com histórico e avisos. **Cada card é uma oferta de uma loja só, com o link direto dela.**
 Os preços vêm do [Compras Paraguai](https://www.comprasparaguai.com.br). O GitHub faz tudo sozinho e de graça: lê os preços a cada 6 horas, salva e atualiza o site.
 
+## A tela
+- **Barra de cima:** botão do menu, há quanto tempo os preços foram lidos ("ATT HÁ 3H"; toque para ver detalhes e erros) e o dólar. Toque no dólar para trocar a cotação ou digitar a sua.
+- **Menu lateral:** produtos acompanhados (com o menor preço de cada um), catálogo e backup. No PC ele fica fixo e pode ser recolhido nos ícones; no celular abre por cima.
+- **Filtros:** painel preso embaixo. Recolhido, mostra um resumo do que está filtrado.
+
 ## As duas abas
 - **Catálogo:** todas as ofertas das categorias escolhidas (perfumes, celulares, TVs, tablets, periféricos, peças de PC, roupas, tênis e acessórios). Lido 1 vez por dia; a leitura completa leva entre 1 e 5 horas, porque o robô respeita o limite de velocidade do site. Se parar no meio, continua de onde estava. O mesmo produto aparece uma vez para cada loja.
 - **Acompanhados:** o que você escolheu, com gráfico, preço-alvo e avisos. Lidos a cada 6 horas.
@@ -95,6 +100,8 @@ Só avisa de item acompanhado, e só quando o menor preço **cai** em relação 
 | `config/targets.json` | Sua lista de produtos acompanhados |
 | `public/data/` | Os preços guardados (escrito pelos robôs; não editar) |
 | `public/index.html`, `style.css`, `app.js`, `catalogo.js` | A tela |
+| `public/icones/` | Ícones do menu usados pelo site |
+| `scr/` | Ícones originais, em PNG |
 | `public/marcas.js` | Lista de marcas e a função que acha a marca pelo nome |
 | `test_tela.js` | Testes das contas da tela |
 | `buscar_catalogo.sh`, `salvar_catalogo.sh` | Trazem e enviam o catálogo do ramo `dados` do GitHub |
@@ -118,4 +125,5 @@ Só avisa de item acompanhado, e só quando o menor preço **cai** em relação 
 - Antes do início do acompanhamento, o histórico é o menor preço de cada mês segundo o site. Valores absurdos (menos da metade do normal) são descartados.
 - Às vezes o site mistura outro produto na lista (já apareceu um controle de Xbox entre celulares). Por isso o robô ignora ofertas abaixo da metade do preço típico; uma promoção real tão grande também seria ignorada. Confirme antes de comprar.
 - Se o site pedir calma (erro 429), o robô espera e fica mais lento. Se recusar o acesso (erro 403), ele **não tenta contornar**: registra o erro e mantém os dados antigos. O navegador reserva (Playwright) só entra se a página vier vazia.
+- As fontes da tela vêm do Google Fonts. Sem elas, o site usa as do próprio aparelho.
 - R$ é só a conversão do dólar, sem imposto nem frete.

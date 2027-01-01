@@ -4,97 +4,119 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Preços do Paraguai</title>
-  <meta name="description" content="Menor preço de cada produto nas lojas do Paraguai, em dólar e em real.">
+  <meta name="description" content="Ofertas das lojas do Paraguai, em dólar e em real.">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111a20">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23f2f2f2'/><path d='M3 5l4 4 2-2 4 4' fill='none' stroke='%23121212' stroke-width='2'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Hanken+Grotesk:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topo">
-    <div class="topo-dentro">
-      <h1>Preços do Paraguai</h1>
-      <details class="saude" id="saude">
-        <summary id="saude-resumo">Carregando…</summary>
-        <div class="saude-detalhe" id="saude-detalhe"></div>
-      </details>
-      <div class="dolar">
-        <label for="dolar-tipo">Dólar</label>
+  <header class="topo vidro">
+    <button type="button" class="menu-botao" id="menu-botao" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+    <details class="saude" id="saude">
+      <summary id="saude-resumo">Carregando…</summary>
+      <div class="painel" id="saude-detalhe"></div>
+    </details>
+    <h1>Preços do Paraguai</h1>
+    <details class="dolar" id="dolar">
+      <summary><span class="rotulo">Dólar</span> <span class="numero" id="dolar-resumo">—</span></summary>
+      <div class="painel">
+        <label class="rotulo" for="dolar-tipo">Cotação</label>
         <select id="dolar-tipo">
           <option value="commercial_brl">Comercial</option>
           <option value="tourism_brl">Turismo</option>
           <option value="manual">Meu dólar</option>
         </select>
-        <label for="dolar-manual">Meu dólar R$</label>
-        <input id="dolar-manual" inputmode="decimal" autocomplete="off" placeholder="0,00">
+        <label class="rotulo" for="dolar-manual">Meu dólar em R$</label>
+        <input class="numero" id="dolar-manual" inputmode="decimal" autocomplete="off" placeholder="0,00">
       </div>
-      <div class="backup" role="group" aria-label="Backup">
-        <button type="button" id="backup-json">Backup JSON</button>
-        <button type="button" id="backup-csv">CSV</button>
-      </div>
-    </div>
+    </details>
   </header>
 
-  <main>
-    <div class="abas" id="abas" role="group" aria-label="Seções">
-      <button type="button" data-aba="catalogo">Catálogo</button>
-      <button type="button" data-aba="acompanhados">Acompanhados</button>
+  <nav class="menu vidro" id="menu" aria-label="Menu">
+    <button type="button" class="menu-item" data-aba="acompanhados" title="Produtos acompanhados"><i class="icone" style="--icone: url(icones/acompanhados.png)"></i><span>Produtos acompanhados</span></button>
+    <div class="menu-produtos" id="menu-produtos"></div>
+    <button type="button" class="menu-item" data-aba="catalogo" title="Catálogo"><i class="icone" style="--icone: url(icones/catalogo.svg)"></i><span>Catálogo</span></button>
+    <div class="menu-fim">
+      <span class="rotulo">Backup dos acompanhados</span>
+      <div class="backup"><button type="button" class="copiar" id="backup-json">JSON</button><button type="button" class="copiar" id="backup-csv">CSV</button></div>
     </div>
+  </nav>
+  <div class="veu" id="veu"></div>
 
-    <div class="linha lojas-barra" role="group" aria-label="Lojas">
-      <label>Filtrar por loja <select id="loja"></select></label>
-      <label class="marcar"><input type="checkbox" id="so-confiaveis"> Apenas lojas confiáveis</label>
-      <button type="button" class="copiar" id="lojas-abrir">Lojas confiáveis</button>
-    </div>
-
+  <main id="conteudo">
     <div id="aba-catalogo" hidden>
-      <section class="filtros" aria-label="Filtros do catálogo">
-        <input type="search" id="cat-busca" placeholder="Buscar no catálogo" aria-label="Buscar no catálogo">
-        <div class="pills" id="cat-grupos" role="group" aria-label="Grupos"></div>
-        <div class="linha">
-          <label>Categoria <select id="cat-categoria"></select></label>
-          <label>Marca <select id="cat-marca"></select></label>
-          <label>Ordenar por
-            <select id="cat-ordem">
-              <option value="queda">Maior queda (%)</option>
-              <option value="menor">Menor preço</option>
-              <option value="maior">Maior preço</option>
-              <option value="nome">Nome (A a Z)</option>
-            </select>
-          </label>
-          <span class="faixa"><label for="cat-min">US$ de</label><input id="cat-min" inputmode="decimal" autocomplete="off">
-            <label for="cat-max">até</label><input id="cat-max" inputmode="decimal" autocomplete="off"></span>
-          <label class="marcar"><input type="checkbox" id="cat-baixou"> Só os que baixaram</label>
-        </div>
-      </section>
-      <p class="contagem" id="cat-contagem" role="status">Carregando…</p>
+      <div class="cabeca">
+        <h2>Catálogo</h2>
+        <p class="contagem" id="cat-contagem" role="status">Carregando…</p>
+        <input type="search" id="cat-busca" placeholder="Buscar produto ou loja" aria-label="Buscar no catálogo">
+      </div>
       <div id="cat-lista"></div>
       <button type="button" class="copiar mais" id="cat-mais" hidden>Mostrar mais</button>
       <p class="nota" id="cat-situacao"></p>
     </div>
 
     <div id="aba-acompanhados" hidden>
-    <section class="filtros" aria-label="Filtros">
-      <input type="search" id="busca" placeholder="Buscar produto ou loja" aria-label="Buscar produto ou loja">
-      <div class="pills" id="categorias" role="group" aria-label="Categorias"></div>
-      <div class="linha">
-        <label>Marca <select id="marca"></select></label>
-        <label>Ordenar por
-          <select id="ordem">
-            <option value="preco">Menor preço</option>
-            <option value="queda">Maior queda (Δ%)</option>
-            <option value="variacao">Maior variação (US$)</option>
-            <option value="loja">Nome da loja</option>
-          </select>
-        </label>
-        <label class="marcar"><input type="checkbox" id="ocultar" checked> Ocultar indisponíveis</label>
+      <div class="cabeca">
+        <h2>Acompanhados</h2>
+        <p class="contagem" id="contagem" role="status"></p>
+        <input type="search" id="busca" placeholder="Buscar produto ou loja" aria-label="Buscar nos acompanhados">
       </div>
-    </section>
-    <div id="esperando"></div>
-    <p class="contagem" id="contagem" role="status"></p>
-    <div id="lista"></div>
-    <button type="button" class="copiar mais" id="mais" hidden>Mostrar mais</button>
+      <div id="esperando"></div>
+      <div id="lista"></div>
+      <button type="button" class="copiar mais" id="mais" hidden>Mostrar mais</button>
     </div>
     <p class="nota">Valores em R$ são só a conversão do dólar, sem imposto nem frete. Fonte: <a href="https://www.comprasparaguai.com.br" target="_blank" rel="noopener">Compras Paraguai</a>. Confirme o preço com a loja.</p>
+
+    <div class="base">
+      <div class="vidro" id="envio" hidden>
+        <span id="envio-texto" role="status"></span>
+        <a id="envio-botao" target="_blank" rel="noopener">Enviar</a>
+      </div>
+      <details class="doca vidro" id="doca">
+        <summary><span class="rotulo">Filtros</span> <span class="resumo" id="filtros-resumo"></span></summary>
+        <div class="doca-dentro">
+          <div class="faixa">
+            <label class="marcar"><input type="checkbox" class="chave" id="so-confiaveis"> Apenas lojas confiáveis</label>
+            <label class="marcar" data-so="acompanhados"><input type="checkbox" class="chave" id="ocultar" checked> Ocultar indisponíveis</label>
+            <label class="marcar" data-so="catalogo"><input type="checkbox" class="chave" id="cat-baixou"> Só os que baixaram</label>
+            <label data-so="catalogo"><span class="rotulo">Ordem</span>
+              <select id="cat-ordem">
+                <option value="queda">Maior queda (%)</option>
+                <option value="menor">Menor preço</option>
+                <option value="maior">Maior preço</option>
+                <option value="nome">Nome (A a Z)</option>
+              </select>
+            </label>
+            <label data-so="acompanhados"><span class="rotulo">Ordem</span>
+              <select id="ordem">
+                <option value="preco">Menor preço</option>
+                <option value="queda">Maior queda (Δ%)</option>
+                <option value="variacao">Maior variação (US$)</option>
+                <option value="loja">Nome da loja</option>
+              </select>
+            </label>
+            <span class="precos" data-so="catalogo"><label class="rotulo" for="cat-min">US$ de</label><input class="numero" id="cat-min" inputmode="decimal" autocomplete="off">
+              <label class="rotulo" for="cat-max">até</label><input class="numero" id="cat-max" inputmode="decimal" autocomplete="off"></span>
+          </div>
+          <div class="faixa categorias">
+            <span class="rotulo">Categorias</span>
+            <div class="pills" id="cat-grupos" role="group" aria-label="Grupos" data-so="catalogo"></div>
+            <div class="pills" id="categorias" role="group" aria-label="Categorias" data-so="acompanhados"></div>
+            <select id="cat-categoria" aria-label="Categoria do grupo" data-so="catalogo"></select>
+          </div>
+          <div class="faixa">
+            <label data-so="catalogo"><span class="rotulo">Marca</span> <select id="cat-marca"></select></label>
+            <label data-so="acompanhados"><span class="rotulo">Marca</span> <select id="marca"></select></label>
+            <label><span class="rotulo">Filtrar por loja</span> <select id="loja"></select></label>
+            <button type="button" class="copiar" id="lojas-abrir">Lojas confiáveis</button>
+          </div>
+        </div>
+      </details>
+    </div>
   </main>
   <dialog id="lojas" aria-labelledby="lojas-titulo">
     <h2 id="lojas-titulo">Lojas confiáveis</h2>
@@ -103,10 +125,6 @@
     <div id="lojas-lista"></div>
     <form method="dialog"><button class="copiar">Fechar</button></form>
   </dialog>
-  <div id="envio" hidden>
-    <span id="envio-texto" role="status"></span>
-    <a id="envio-botao" target="_blank" rel="noopener">Enviar</a>
-  </div>
   <div id="aviso" role="status"></div>
   <noscript>Esta página precisa de JavaScript ativado.</noscript>
   <script src="app.js"></script>

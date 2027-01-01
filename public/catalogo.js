@@ -81,6 +81,7 @@ function desenharCatalogo(manterQuantidade) {
   $('cat-lista').innerHTML = lista.slice(0, catalogo.mostrar).map(htmlOferta).join('')
     || `<p class="vazio">${catalogo.itens.length ? nadaEncontrado() : 'Esta parte do catálogo ainda não foi lida.'}</p>`;
   $('cat-mais').hidden = lista.length <= catalogo.mostrar;
+  if (!$('aba-catalogo').hidden) desenharResumo([catalogo.grupo, slug && catalogo.itens.find((i) => i.slug === slug)?.categoria, textoMarca(marca), baixou && 'só os que baixaram', (min > 0 || max < Infinity) && 'faixa de preço']);
 }
 async function carregarCatalogo() {
   try {
@@ -105,7 +106,8 @@ async function carregarCatalogo() {
 
 // ---------- Abas ----------
 function mostrarAba(nome) {
-  for (const b of $('abas').children) b.setAttribute('aria-pressed', b.dataset.aba === nome);
+  for (const b of document.querySelectorAll('[data-aba]')) b.setAttribute('aria-pressed', b.dataset.aba === nome);
+  for (const el of document.querySelectorAll('[data-so]')) el.hidden = el.dataset.so !== nome;
   $('aba-acompanhados').hidden = nome !== 'acompanhados';
   $('aba-catalogo').hidden = nome !== 'catalogo';
   // Redesenha ao trocar de aba: as caixas "Acompanhar" podem ter mudado na outra.
@@ -113,12 +115,13 @@ function mostrarAba(nome) {
   desenharCatalogo(true);
   carregarCatalogo();
 }
-$('abas').addEventListener('click', (e) => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  history.replaceState(null, '', `#${b.dataset.aba}`);
-  mostrarAba(b.dataset.aba);
-});
+function irPara(nome) {
+  history.replaceState(null, '', `#${nome}`);
+  mostrarAba(nome);
+  fecharGaveta();
+  scrollTo(0, 0);
+}
+for (const b of document.querySelectorAll('[data-aba]')) b.addEventListener('click', () => irPara(b.dataset.aba));
 $('cat-grupos').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (b) { $('cat-categoria').value = ''; abrirGrupo(b.dataset.grupo); }
